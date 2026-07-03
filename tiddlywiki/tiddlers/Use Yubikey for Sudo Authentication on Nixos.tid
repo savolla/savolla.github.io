@@ -1,0 +1,60 @@
+title: Use Yubikey for Sudo Authentication on Nixos
+tags: nix nixos linux sudo @zettel yubikey
+roam-id: 524f66a2-e442-403a-a0d1-c3896c9071d7
+created: 20260629164300000
+modified: 20260629164300000
+type: text/markdown
+
+``` nix
+security = {
+  sudo.extraConfig = ''
+    Defaults timestamp_timeout=0 # never cache the sudo password. always ask for it
+  '';
+  pam = {
+    # yubikey touch instead of sudo
+    u2f = {
+      enable = true;
+      control = "sufficient"; # fallback to password if yubikey is not present
+      # control = "required"; # require yubikey and password
+      settings = {
+        cue = true;
+      };
+    };
+    services = {
+      sudo = {
+        u2fAuth = true;
+      };
+      polkit-1 = {
+        u2fAuth = true;
+      };
+    };
+  };
+};
+```
+
+[[Rebuild Nixos]]
+
+create your credential mapping
+
+``` bash
+mkdir -p ~/.config/Yubico
+chmod 700 ~/.config/Yubico
+```
+
+add `stable.pam_u2f` under your system packages and [[Rebuild Nixos]]
+
+generate the mapping
+
+``` bash
+pamu2fcfg > ~/.config/Yubico/u2f_keys
+```
+
+touch your YubiKey when prompted.
+
+fix [[Error: Fido_dev_make_cred (-2) FIDO_ERR_RX]] if you get it
+
+protect the file by adjusting the permissions
+
+``` bash
+chmod 600 ~/.config/Yubico/u2f_keys
+```

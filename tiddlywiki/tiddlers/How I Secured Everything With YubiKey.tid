@@ -1,0 +1,14 @@
+title: How I Secured Everything With YubiKey
+tags: @post yubikey linux ssh git sudo gpg
+roam-id: cac63467-5f7c-4925-b216-22cc35b48b67
+created: 20260629223700000
+modified: 20260629223700000
+type: text/markdown
+
+when I first hired in [Kartaca](https://kartaca.com/) they handed me a [Yubikey 5 NFC](https://www.yubiturkey.com/urun/yubikey-5-nfc/?srsltid=AfmBOopE-kcos6tseDWr433Gg9RZ26X0SfPJ-o1GkUz_4dqmOKXEo8er). I heard about this device before but never used. They only use it for LUKS encrypted drives there. So they handed me a laptop with LUKS encrypted ssd and that one yubikey.
+
+After some time I liked the security it provided and bought myself a new one. I started tinkering with it and figured out that it could be used for too many things. like `ssh`, `git` commit signing, `sudo` authentication, locking password managers like `pass` or `gopass`. So here is the compilation of those functionalities and how to apply them on a NixOS system;
+
+- [[Sign Commits Using GPG and Yubikey]]
+- [[Use Yubikey for Sudo Authentication on Nixos]]
+- [[Use GPG for SSH Authentication]]

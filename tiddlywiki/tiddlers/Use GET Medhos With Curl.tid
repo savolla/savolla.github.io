@@ -1,0 +1,10 @@
+title: Use GET Medhos With Curl
+tags: curl @zettel _method
+roam-id: 2960b9ff-a42f-410a-8e6a-110cfcef252b
+created: 20260701154800000
+modified: 20260701154800000
+type: text/markdown
+
+``` bash
+curl -X GET http://some.url
+```
