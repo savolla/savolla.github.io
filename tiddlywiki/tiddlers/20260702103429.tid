@@ -1,8 +1,0 @@
-title: 20260702103429
-tags: gcp redis fc @zettel _fact
-roam-id: 1ef7871f-026c-4ff6-a45f-edf9def7193d
-created: 20260702103400000
-modified: 20260702103400000
-type: text/markdown
-
-memorystore is gcp's managed redis service

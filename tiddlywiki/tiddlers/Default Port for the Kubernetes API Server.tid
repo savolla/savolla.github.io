@@ -1,8 +1,0 @@
-title: Default Port for the Kubernetes API Server
-tags: fc @zettel _fact
-roam-id: 5eade23f-b553-4502-a49c-caa7d3ef635e
-created: 20260525180400000
-modified: 20260525180400000
-type: text/markdown
-
-6443
