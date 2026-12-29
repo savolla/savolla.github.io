@@ -77,12 +77,17 @@ article.focused{z-index:30}
 footer{font-size:1rem}
 #tip{max-width:380px;font-size:1rem;animation:fade .25s}
 strong,b{font-weight:700;color:#fffdf5}
+#gl{position:absolute;inset:0;pointer-events:none;overflow:hidden}#gl div{position:absolute;left:0;top:0;white-space:nowrap;font-size:1rem;text-shadow:0 0 4px #1d2021,0 0 4px #1d2021}
+#gz{display:none;position:absolute;left:12px;top:12px;bottom:12px;width:min(560px,44vw);background:var(--card);border-radius:10px;box-shadow:0 10px 40px #000c;overflow:hidden;z-index:3;animation:fade .25s}
+#gz .scroll{height:100%;padding:36px 28px}.gzx{position:absolute;right:10px;top:8px;z-index:1;background:none;font-size:1.2rem}
+@media(max-width:700px){#gz{left:6px;right:6px;top:auto;width:auto;height:55%;bottom:6px}}
+#gl .ring{position:absolute;left:0;top:0;border:3px solid var(--acc);border-radius:50%;box-shadow:0 0 14px var(--acc)}
 </style>
 <header><b id="site"></b><button id="sb">Search <small>Ctrl K</small></button><button id="gb">Graph</button></header>
 <main id="panes"></main>
 <script>addEventListener('error',e=>{document.getElementById('panes').textContent='Error: '+(e.message||'could not load a library')})</script>
 <div class="overlay" id="search"><div><input id="q" placeholder="Search…  #a|#b  !#tag  /regex/" autocomplete="off"><div id="count"></div><div id="results"></div><div class="hint">Enter opens one · Ctrl+Enter collects all results into a note</div></div></div>
-<div class="overlay" id="graph"><div id="gc"></div><div id="gp"></div></div>
+<div class="overlay" id="graph"><div id="gc"></div><div id="gl"></div><aside id="gz"></aside><div id="gp"></div></div>
 
 <script>
 const D=__DATA__,$=s=>document.querySelector(s),N=new Map(D.notes.map(n=>[n.id,n]));
@@ -195,7 +200,7 @@ let drag,moved=false;
 const tip=document.body.appendChild(Object.assign(document.createElement('div'),{id:'tip'}));
 let tipTimer,tipOn;
 const hideTip=()=>{clearTimeout(tipTimer);tipOn=null;tip.style.display=''};
-document.addEventListener('mouseover',e=>{const a=e.target.closest?.('a[data-go]');if(a&&a==tipOn)return;hideTip();
+document.addEventListener('mouseover',e=>{const a=e.target.closest?.('#panes a[data-go]');if(a&&a==tipOn)return;hideTip();
  const n=a&&N.get(a.dataset.go);if(!n?.snip||drag)return;tipOn=a;
  tipTimer=setTimeout(()=>{if(!a.isConnected)return;tip.textContent=n.snip+(n.snip.length>=140?'…':'');tip.style.display='block';const r=a.getBoundingClientRect(),h=tip.offsetHeight;
   tip.style.left=Math.max(8,Math.min(r.left,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=(r.bottom+h+10>innerHeight?r.top-h-6:r.bottom+6)+'px'},1000)});
@@ -229,9 +234,9 @@ document.addEventListener('click',e=>{const t=e.target,p=t.closest('article'),id
  if(stack.includes(to))return show(to);
  focus=to;go([...stack.slice(0,p?stack.indexOf(id)+1:stack.length),to])});
 $('#site').onclick=()=>go([home]);
-let hits=[],sel=0;
+let hits=[],cur=0;
 function find(v){close();$('#search').style.display='block';if(v)$('#q').value=v;$('#q').focus();$('#q').select();$('#count').textContent=loaded?'':'loading search index…';loadSearch().then(run)}
-function stopGraph(){if(graph){graph._destructor();graph=null}seen.clear();$('#gc').innerHTML=''}
+function stopGraph(){hover=sel=aimed=null;clearTimeout(aimTimer);path=[];cancelAnimationFrame(frame);tags.innerHTML='';pane.style.display='';pane.innerHTML='';if(graph){graph._destructor();graph=null}seen.clear();$('#gc').innerHTML=''}
 function close(){editing=null;$('.hint').textContent='Enter opens one · Ctrl+Enter collects all results into a note';stopGraph();for(const o of document.querySelectorAll('.overlay'))o.style.display='none'}
 function match(v){
  let rx=null,bad=false;
@@ -262,25 +267,26 @@ function collect(){const id=queryId($('#q').value);close();
  if(stack.includes(id))return show(id);focus=id;go([...stack,id])}
 function run(){
  if(!loaded)return;
- const {found,rx,bad,text}=match($('#q').value);hits=found.slice(0,40);sel=0;
+ const {found,rx,bad,text}=match($('#q').value);hits=found.slice(0,40);cur=0;
  $('#count').textContent=`${found.length} result${found.length==1?'':'s'}`+(found.length>hits.length?` (showing first ${hits.length})`:'');
  const re=rx||(text.length?new RegExp(text.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gi'):null);
  const mark=s=>{if(!re)return esc(s);let out='',at=0;for(const m of s.matchAll(re)){if(!m[0])continue;out+=esc(s.slice(at,m.index))+`<mark>${esc(m[0])}</mark>`;at=m.index+m[0].length}return out+esc(s.slice(at))};
  $('#results').innerHTML=hits.map(n=>{const m=re&&n.text.matchAll(re).next().value,i=m?Math.max(0,m.index-50):0;
   return `<div class="hit" data-hit="${n.id}">${mark(n.title)}<span class="tags">${n.tags.map(chip).join('')}</span><small>${mark(n.text.slice(i,i+150))}</small></div>`}).join('')||`<p>${bad?'Invalid regular expression':'No results'}</p>`;paint()}
-function paint(){[...document.querySelectorAll('.hit')].forEach((h,i)=>{h.classList.toggle('sel',i==sel);if(i==sel)h.scrollIntoView({block:'nearest'})})}
+function paint(){[...document.querySelectorAll('.hit')].forEach((h,i)=>{h.classList.toggle('sel',i==cur);if(i==cur)h.scrollIntoView({block:'nearest'})})}
 function pick(id){close();if(stack.includes(id))return show(id);focus=id;go([...stack.filter(x=>x!=id),id])}
 $('#q').oninput=run;
 $('#results').onclick=e=>{const h=e.target.closest('.hit');if(h)pick(h.dataset.hit)};
 $('#search').onclick=e=>{if(e.target.id=='search')close()};
 $('#sb').onclick=()=>find('');
 addEventListener('keydown',e=>{
- if((e.ctrlKey||e.metaKey)&&e.key=='k'){e.preventDefault();find('')}
+ if($('#graph').style.display=='block'){if(e.key=='Escape')sel?closeNote():close();else if((e.ctrlKey||e.metaKey)&&e.key=='k')e.preventDefault()}
+ else if((e.ctrlKey||e.metaKey)&&e.key=='k'){e.preventDefault();find('')}
  else if(e.key=='Escape')close();
  else if($('#search').style.display=='block'){
-  if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();sel=Math.max(0,Math.min(hits.length-1,sel+(e.key=='ArrowDown'?1:-1)));paint()}
-  if(e.key=='Enter'){if(editing){e.preventDefault();update()}else if(e.ctrlKey||e.metaKey){e.preventDefault();collect()}else if(hits[sel])pick(hits[sel].id)}}});
-const G=Object.assign({mode:'2d',arrows:false,particles:false,labels:true,node_size:3,spacing:1,hover_depth:4,hide_tags:'',local:false,orphans:true},D.graph);
+  if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();cur=Math.max(0,Math.min(hits.length-1,cur+(e.key=='ArrowDown'?1:-1)));paint()}
+  if(e.key=='Enter'){if(editing){e.preventDefault();update()}else if(e.ctrlKey||e.metaKey){e.preventDefault();collect()}else if(hits[cur])pick(hits[cur].id)}}});
+const G=Object.assign({mode:'2d',arrows:false,particles:false,labels:true,node_size:3,spacing:1,hide_tags:'',local:false,orphans:true},D.graph);
 try{Object.assign(G,JSON.parse(localStorage.graph||'{}'))}catch{}
 const color=n=>{const t=n.tags.find(x=>D.colors[x]);return t?D.colors[t]:'#8a90a0'};
 let graph;const seen=new Map();
@@ -288,25 +294,64 @@ function data(){const hide=G.hide_tags.split(/[ ,]+/).filter(Boolean);let ns=D.n
  if(G.local){const near=new Set(stack);for(const id of stack){const n=N.get(id);[...n.links,...n.back].forEach(x=>near.add(x))}ns=ns.filter(n=>near.has(n.id))}
  if(!G.orphans)ns=ns.filter(n=>n.links.length||n.back.length);
  const ids=new Set(ns.map(n=>n.id));   // reusing node objects keeps their positions
- return{nodes:ns.map(n=>{if(!seen.has(n.id))seen.set(n.id,{id:n.id,name:n.title,c:color(n),v:1+n.back.length});const o=seen.get(n.id),
-  [x,y,z]=(G.mode=='3d'?n.q:n.p).map(v=>v*G.spacing);Object.assign(o,{x,y,fx:x,fy:y},z===undefined?{}:{z,fz:z});return o}),links:ns.flatMap(n=>n.links.filter(l=>ids.has(l)).map(l=>({source:n.id,target:l})))}}
+ return{nodes:ns.map(n=>{if(!seen.has(n.id))seen.set(n.id,{id:n.id,name:n.title,c:color(n),v:(1.6+.35*Math.log2(1+n.back.length+n.links.length))**2});const o=seen.get(n.id),
+  [x,y,z]=(G.mode=='3d'?n.q:n.p).map(v=>v*G.spacing);Object.assign(o,{x,y,fx:x,fy:y},z===undefined?{}:{z,fz:z});return o}),links:[...ns.flatMap(n=>n.links.filter(l=>ids.has(l)).map(l=>({source:n.id,target:l}))),...path.slice(1).map((t,i)=>({source:path[i],target:t,path:true})).filter(l=>ids.has(l.source)&&ids.has(l.target))]}}
 // links stay hidden until a node is hovered; then they spread hop by hop, fading
-let hops=new Map(),reach=new Map(),next=null;
-const end=x=>x.id||x,pair=l=>end(l.source)+'>'+end(l.target),FADE=[.95,.55,.3,.17,.09,.05];
-function light(n){hops=new Map();reach=new Map();
- if(n){next||=new Map(D.notes.map(m=>[m.id,[...m.links.filter(x=>N.has(x)).map(x=>[x,m.id+'>'+x]),...m.back.map(x=>[x,x+'>'+m.id])]]));
-  reach.set(n.id,0);let ring=[n.id];
-  for(let d=0;d<G.hover_depth&&ring.length;d++){const out=[];for(const id of ring)for(const [to,key] of next.get(id)){
-    if(!hops.has(key))hops.set(key,d);if(!reach.has(to)){reach.set(to,d+1);out.push(to)}}ring=out}}
- style()}
-const glow=l=>`rgba(218,153,33,${FADE[Math.min(hops.get(pair(l))??5,5)]})`;
-const shade=n=>reach.size&&!reach.has(n.id)?'#45403d':stack.includes(n.id)?'#ffffff':n.c;
-function style(){graph.nodeColor(shade).nodeRelSize(+G.node_size).linkVisibility(l=>hops.has(pair(l))).linkColor(glow)
- .linkWidth(l=>G.mode=='3d'?0:Math.max(.4,1.5-.35*hops.get(pair(l)))).linkDirectionalArrowColor(glow)
- .linkDirectionalArrowLength(G.arrows?2.5:0).linkDirectionalParticles(G.particles?2:0);
- if(G.mode!='3d')graph.nodeCanvasObjectMode(()=>G.labels?'after':undefined)}
-// 3d draws every frame, so it sleeps when left alone
-let idle;function wake(){if(G.mode!='3d'||!graph)return;graph.resumeAnimation();clearTimeout(idle);idle=setTimeout(()=>graph?.pauseAnimation(),2500)}
+let hover=null,sel=null,path=[];   // path: notes visited by following links in the side note
+const end=x=>x.id||x,touches=(l,id)=>id&&(end(l.source)==id||end(l.target)==id),GREEN='#b8bb26',BLUE='#83a598',ACC='#da9921';
+const around=id=>id?[id,...N.get(id).links,...N.get(id).back]:[];
+const glow=l=>l.path?GREEN:touches(l,hover)?ACC:BLUE;
+const shown=l=>l.path||touches(l,hover)||touches(l,sel);
+const shade=n=>n.id==sel||n.id==hover?'#fffdf5':path.includes(n.id)?GREEN:hover&&!around(hover).includes(n.id)?'#45403d':n.c;
+function light(n){hover=n?n.id:null;style();labels()}
+// glide the camera so the whole path and the pointed node sit in the space beside the side note
+function frameOn(ids){const pts=ids.map(id=>seen.get(id)).filter(Boolean);if(!graph||!pts.length)return;
+ const W=$('#gc').clientWidth||innerWidth,H=$('#gc').clientHeight||innerHeight,small=innerWidth<=700,
+  left=small?0:pane.offsetWidth+12,bottom=small?pane.offsetHeight:0,w=Math.max(120,W-left-140),h=Math.max(120,H-bottom-140),ms=calm()?0:900;
+ const span=k=>{const v=pts.map(p=>p[k]||0);return[(Math.min(...v)+Math.max(...v))/2,Math.max(...v)-Math.min(...v)]};
+ const [x,dx]=span('x'),[y,dy]=span('y'),[z,dz]=span('z');
+ if(G.mode!='3d'){const k=Math.min(3,w/(dx||1),h/(dy||1));graph.zoom(k,ms);graph.centerAt(x-left/2/k,y+bottom/2/k,ms);return}
+ // 3d: keep the viewing direction, back off until everything fits, shift sideways past the panel
+ const eye=graph.cameraPosition(),t=graph.controls().target,d=[eye.x-t.x,eye.y-t.y,eye.z-t.z],len=Math.hypot(...d)||1,u=d.map(v=>v/len),
+  tan=Math.tan(25*Math.PI/180),size=Math.hypot(dx,dy,dz),far=Math.max(150,size/2/tan*Math.max(H/h,H/w)*1.15),
+  side=Math.hypot(u[2],u[0])||1,right=[u[2]/side,0,-u[0]/side],px=2*far*tan/H,
+  look={x:x-right[0]*left/2*px,y:y-bottom/2*px,z:z-right[2]*left/2*px};
+ graph.cameraPosition({x:look.x+u[0]*far,y:look.y+u[1]*far,z:look.z+u[2]*far},look,ms)}
+let aimed=null,aimTimer;
+function aim(n,fly){const id=n?n.id:null;if(id==aimed)return;aimed=id;clearTimeout(aimTimer);if(hover)light(null);
+ if(id)aimTimer=setTimeout(()=>{if(graph&&aimed==id){light(n);if(fly)frameOn([...path,id]);wake()}},500)}
+function style(){graph.nodeColor(shade).nodeRelSize(+G.node_size).linkVisibility(shown).linkColor(glow)
+ .linkWidth(l=>G.mode=='3d'?(l.path?1:0):l.path?2.2:touches(l,hover)?1.4:.9).linkDirectionalArrowColor(glow)
+ .linkDirectionalArrowLength(l=>l.path?9:G.arrows?2.5:0).linkDirectionalArrowRelPos(l=>l.path?.6:1).linkDirectionalParticles(l=>l.path?4:touches(l,sel)||G.particles?2:0)
+ .linkDirectionalParticleWidth(l=>l.path?6:2).linkDirectionalParticleColor(glow)}
+// labels are plain text laid over the canvas, the same way in 2d and 3d
+const tags=$('#gl');let frame;
+function labels(){cancelAnimationFrame(frame);const ids=new Set([...around(hover),...path,...(sel?[sel]:[])]);
+ tags.innerHTML='';const items=[...ids].map(id=>seen.get(id)).filter(Boolean).map(n=>{const d=tags.appendChild(document.createElement('div'));
+  d.textContent=n.name;d.style.color=path.includes(n.id)&&n.id!=sel?GREEN:n.c;return[n,d]});
+ const centre=seen.get(hover),ring=centre&&tags.appendChild(Object.assign(document.createElement('span'),{className:'ring'}));
+ const radius=n=>G.mode=='3d'?8:Math.sqrt(n.v)*G.node_size*(graph.zoom()||1);
+ const place=()=>{if(!graph)return;const at=n=>graph.graph2ScreenCoords(n.x,n.y,n.z||0);
+  for(const [n,d] of items){const p=at(n);d.style.transform=`translate(${p.x}px,${p.y+Math.max(radius(n),n.id==hover?17:4)+4}px) translateX(-50%)`}
+  if(ring){const p=at(centre),size=Math.max(34,2*radius(centre)+14);Object.assign(ring.style,{width:size+'px',height:size+'px',transform:`translate(${p.x-size/2}px,${p.y-size/2}px)`})}
+  frame=requestAnimationFrame(place)};if(items.length)place()}
+// the side note: the graph stays on screen, nothing touches the stack
+const pane=$('#gz');
+async function openNote(id,trail){path=trail;sel=id;hover=aimed=null;clearTimeout(aimTimer);await load(id);if(sel!=id)return;const n=N.get(id);
+ const el=card(id);el.querySelector('.tools').remove();el.querySelector('.spine').remove();
+ pane.innerHTML='<button class="gzx" title="Back / close">✕</button>';pane.append(el.querySelector('.scroll'));pane.style.display='block';pane.querySelector('.scroll').scrollTop=0;
+ graph.graphData(data());style();labels();wake()}
+// a connected note extends the path, a visited one rewinds it, anything else starts a new one
+function visit(id){if(id==sel||!N.has(id))return;const at=path.indexOf(id);
+ openNote(id,at>=0?path.slice(0,at+1):sel&&around(sel).includes(id)?[...path,id]:[id])}
+function closeNote(){if(path.length>1)return openNote(path.at(-2),path.slice(0,-1));sel=null;path=[];pane.style.display='';pane.innerHTML='';if(graph){graph.graphData(data());style();labels()}}
+pane.addEventListener('click',e=>{e.stopPropagation();const t=e.target;if(t.closest('.gzx'))return closeNote();
+ if(t.classList.contains('copy')){navigator.clipboard.writeText((t.parentNode.querySelector('code')||t.parentNode).textContent);return t.textContent='copied'}
+ const a=t.closest('[data-go]');if(a){e.preventDefault();visit(a.dataset.go)}});
+// hovering a link in the side note lights the graph exactly like hovering its node
+pane.addEventListener('mouseover',e=>{const a=e.target.closest('a[data-go]'),id=a&&N.has(a.dataset.go)?a.dataset.go:null;if(graph)aim(id&&{id},true)});
+pane.addEventListener('mouseleave',()=>{if(graph)aim(null)});
+let idle;function wake(){if(G.mode!='3d'||!graph)return;graph.resumeAnimation();clearTimeout(idle);idle=setTimeout(()=>{if(!sel)graph?.pauseAnimation()},2500)}
 for(const ev of ['pointermove','pointerdown','wheel','pointerup'])$('#gc').addEventListener(ev,wake,{passive:true});
 function need(name,url){if(window[name])return true;
  if(!document.querySelector(`script[src="${url}"]`)){const s=document.createElement('script');s.src=url;s.onload=draw;document.head.append(s)}return false}
@@ -315,10 +360,12 @@ function draw(){if($('#graph').style.display!='block')return;   // closed while 
  const three=G.mode=='3d';
  if(!(three?need('ForceGraph3D','https://cdn.jsdelivr.net/npm/3d-force-graph@1.79.1/dist/3d-force-graph.min.js'):need('ForceGraph','https://cdn.jsdelivr.net/npm/force-graph@1.43.5/dist/force-graph.min.js')))return;
  graph=(three?ForceGraph3D():ForceGraph())(box).backgroundColor('#1d2021').width(innerWidth).height(innerHeight-$('header').offsetHeight)
-  .cooldownTicks(0).enableNodeDrag(false).graphData(data()).nodeLabel(n=>esc(n.name)).nodeVal('v').linkDirectionalArrowRelPos(1).linkDirectionalParticleWidth(1.5).onNodeHover(light).onNodeClick(n=>pick(n.id));
- hops=new Map();reach=new Map();if(three)graph.linkOpacity(1);
- else graph.nodeCanvasObject((n,c,k)=>{const on=reach.has(n.id)&&reach.get(n.id)<2,a=on?1:reach.size?0:Math.min(1,Math.max(0,(k-1)/1.2));if(!a)return;
-  c.globalAlpha=a;c.font=`${11/k}px Iosevka,monospace`;c.fillStyle='#d5c4a1';c.textAlign='center';c.fillText(n.name,n.x,n.y+Math.sqrt(n.v)*G.node_size+10/k);c.globalAlpha=1});
+  .cooldownTicks(0).enableNodeDrag(false).graphData(data()).nodeLabel(()=>'').nodeVal('v').onNodeHover(aim).onNodeClick(n=>visit(n.id));
+ hover=null;if(three)graph.linkOpacity(1);
+ else graph.nodePointerAreaPaint((n,colour,c,k)=>{c.fillStyle=colour;c.beginPath();c.arc(n.x,n.y,Math.max(Math.sqrt(n.v)*G.node_size,10/k),0,7);c.fill()})
+  .nodeCanvasObjectMode(()=>'after').nodeCanvasObject((n,c,k)=>{c.beginPath();c.arc(n.x,n.y,Math.sqrt(n.v)*G.node_size,0,7);
+  c.lineWidth=1.6/k;c.strokeStyle='#1d2021';c.stroke();   // a rim keeps overlapping nodes apart
+  if(n.id==sel||path.includes(n.id)){c.beginPath();c.arc(n.x,n.y,Math.sqrt(n.v)*G.node_size+3/k,0,7);c.strokeStyle=n.id==sel?'#fffdf5':GREEN;c.stroke()}});
  style();
  setTimeout(()=>graph?.zoomToFit(0,40),50);wake()}
 function apply(k){if(k=='mode'||!graph)return draw();
@@ -326,8 +373,8 @@ function apply(k){if(k=='mode'||!graph)return draw();
  style();wake()}
 function panel(){const box=(k,l)=>`<label>${l}<input type="checkbox" data-k="${k}" ${G[k]?'checked':''}></label>`,range=(k,l,a,b)=>`<label>${l}<input type="range" data-k="${k}" min="${a}" max="${b}" step="${k=='spacing'?.1:1}" value="${G[k]}"></label>`;
  $('#gp').innerHTML=`<label>view<select data-k="mode"><option ${G.mode=='2d'?'selected':''}>2d</option><option ${G.mode=='3d'?'selected':''}>3d</option></select></label>`+
- box('arrows','arrows')+box('particles','animate links')+box('labels','labels (2d, zoom in)')+box('local','only near open notes')+box('orphans','show unlinked')+
- range('node_size','node size',1,12)+range('spacing','spacing',0.5,4)+range('hover_depth','hover depth',1,6)+
+ box('arrows','arrows')+box('particles','animate links')+box('local','only near open notes')+box('orphans','show unlinked')+
+ range('node_size','node size',1,12)+range('spacing','spacing',0.5,4)+
  `<label>hide tags<input type="text" data-k="hide_tags" value="${esc(G.hide_tags)}"></label><button id="gx">close</button>`;
  $('#gx').onclick=close}
 $('#gp').oninput=e=>{const t=e.target,k=t.dataset.k;G[k]=t.type=='checkbox'?t.checked:t.value;try{localStorage.graph=JSON.stringify(G)}catch{}apply(k)};
