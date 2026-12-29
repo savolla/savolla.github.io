@@ -1,0 +1,1271 @@
+<p>Maybe I'm not that kid who hacked and coded on Commodore systems but
+I played bunch of NES, SNES and SEGA games. I miss those days and I
+decided why not creating the most authentic retro gaming experience on
+NixOS using retroarch and shaders? the following is my opinions about
+what is "the best". I promise you a very high quality retro gaming
+experience once you do all those things.</p>
+<p>first off here are my recommended cores for <strong>best accuracy and
+performance</strong></p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode nix"><code class="sourceCode nix"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>systemPackages = <span class="kw">with</span> pkgs<span class="op">;</span> <span class="op">[</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span>stable<span class="op">.</span>retroarch<span class="op">.</span>withCores <span class="op">(</span><span class="va">cores</span><span class="op">:</span> <span class="kw">with</span> cores<span class="op">;</span> <span class="op">[</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    mesen              <span class="co"># nes</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    snes9x             <span class="co"># snes</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    beetle-psx-hw      <span class="co"># ps1</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    pcsx2              <span class="co"># ps2</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    fbneo              <span class="co"># arcade (MAME)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    mgba               <span class="co"># gba</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    genesis-plus-gx    <span class="co"># sega genesis/megadrive</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    sameboy            <span class="co"># gb + gbc</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    mupen64plus        <span class="co"># n64</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    melonds            <span class="co"># nds</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="op">]))</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="op">]</span>;</span></code></pre></div>
+<h1 id="what-games-stand-out-for-each-system">what games stand out for
+each system</h1>
+<p>distilled results according to three AI responses; claude, gemini and
+chatgpt</p>
+<p>here are three playlists; gold, silver and bronze</p>
+<p>GOLD</p>
+<table>
+<thead>
+<tr>
+<th>game</th>
+<th>claude</th>
+<th>gemini</th>
+<th>chatgpt</th>
+<th>platform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Super Mario Bros. 3</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>nes</td>
+</tr>
+<tr>
+<td>Mega Man 2</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>nes</td>
+</tr>
+<tr>
+<td>Castlevania III</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>nes</td>
+</tr>
+<tr>
+<td>The Legend of Zelda</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>nes</td>
+</tr>
+<tr>
+<td>Contra</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>nes</td>
+</tr>
+<tr>
+<td>Ninja Gaiden 1,2,3</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>nes</td>
+</tr>
+<tr>
+<td>Super Mario World</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>snes</td>
+</tr>
+<tr>
+<td>Mega Man X</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>snes</td>
+</tr>
+<tr>
+<td>Donkey Kong Country 2</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>snes</td>
+</tr>
+<tr>
+<td>Final Fantasy VI</td>
+<td>x++</td>
+<td>x</td>
+<td>x</td>
+<td>snes</td>
+</tr>
+<tr>
+<td>Chrono Trigger</td>
+<td>x++</td>
+<td>x</td>
+<td>x</td>
+<td>snes</td>
+</tr>
+<tr>
+<td>EarthBound</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>snes</td>
+</tr>
+<tr>
+<td>Super Metroid</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>snes</td>
+</tr>
+<tr>
+<td>A Link to the Past</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>snes</td>
+</tr>
+<tr>
+<td>Street Fighter II Turbo</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>snes</td>
+</tr>
+<tr>
+<td>Sonic the Hedgehog 2</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>megadrive</td>
+</tr>
+<tr>
+<td>Sonic &amp; Knuckles</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>megadrive</td>
+</tr>
+<tr>
+<td>Streets of Rage 2</td>
+<td>x</td>
+<td>x++ (soundtrack)</td>
+<td>x</td>
+<td>megadrive</td>
+</tr>
+<tr>
+<td>Gunstar Heroes</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>megadrive</td>
+</tr>
+<tr>
+<td>Comix Zone</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>megadrive</td>
+</tr>
+<tr>
+<td>Phantasy Star IV</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>megadrive</td>
+</tr>
+<tr>
+<td>Pokémon Crystal</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>gb</td>
+</tr>
+<tr>
+<td>The Legend of Zelda: Link's Awakening DX</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>gb</td>
+</tr>
+<tr>
+<td>Golden Sun</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>gba</td>
+</tr>
+<tr>
+<td>Pokémon Emerald</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>gba</td>
+</tr>
+<tr>
+<td>Advance Wars</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>gba</td>
+</tr>
+<tr>
+<td>Fire Emblem</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>gba</td>
+</tr>
+<tr>
+<td>Castlevania: Aria of Sorrow</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>gba</td>
+</tr>
+<tr>
+<td>Super Mario 64</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>n64</td>
+</tr>
+<tr>
+<td>Banjo-Kazooie</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>n64</td>
+</tr>
+<tr>
+<td>The Legend of Zelda: Ocarina of Time</td>
+<td>x++</td>
+<td>x++</td>
+<td>x</td>
+<td>n64</td>
+</tr>
+<tr>
+<td>The Legend of Zelda: Majora's Mask</td>
+<td>x++</td>
+<td>x</td>
+<td>x</td>
+<td>n64</td>
+</tr>
+<tr>
+<td>Perfect Dark</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>n64</td>
+</tr>
+<tr>
+<td>Mario Kart 64</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>n64</td>
+</tr>
+<tr>
+<td>Paper Mario</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>n64</td>
+</tr>
+<tr>
+<td>Gran Turismo 2</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>Final Fantasy VIII</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>Final Fantasy IX</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>Castlevania: Symphony of the Night</td>
+<td>x</td>
+<td>x++</td>
+<td>x</td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>Metal Gear Solid</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>Tony Hawk's Pro Skater 2</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>The World Ends With You</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>nds</td>
+</tr>
+<tr>
+<td>Ghost Trick: Phantom Detective</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>nds</td>
+</tr>
+<tr>
+<td>Chrono Trigger DS port (best version)</td>
+<td>x++</td>
+<td>x++ (play this instead snes)</td>
+<td>x</td>
+<td>nds</td>
+</tr>
+<tr>
+<td>Shadow of the Colossus</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>God of War II</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>Okami</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>GTA: San Andreas</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>Devil May Cry 3</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>DoDonPachi</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>arcade</td>
+</tr>
+<tr>
+<td>The King of Fighters '98</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>arcade</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>SILVER</p>
+<table>
+<thead>
+<tr>
+<th>game</th>
+<th>claude</th>
+<th>gemini</th>
+<th>chatgpt</th>
+<th>platform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DuckTales</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+<td>nes</td>
+</tr>
+<tr>
+<td>Kirby's Adventure</td>
+<td>x</td>
+<td></td>
+<td>x</td>
+<td>nes</td>
+</tr>
+<tr>
+<td>Punch-Out</td>
+<td></td>
+<td>x</td>
+<td>x</td>
+<td>nes</td>
+</tr>
+<tr>
+<td>Super Mario World 2: Yoshi</td>
+<td></td>
+<td>x</td>
+<td>x</td>
+<td>snes</td>
+</tr>
+<tr>
+<td>Shinobi III: Return of Ninja Master</td>
+<td></td>
+<td>x</td>
+<td>x</td>
+<td>megadrive</td>
+</tr>
+<tr>
+<td>Wario Land 2</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+<td>gb</td>
+</tr>
+<tr>
+<td>Wario Land 3</td>
+<td>x</td>
+<td></td>
+<td>x</td>
+<td>gb</td>
+</tr>
+<tr>
+<td>Metal Gear Solid (GBC)</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+<td>gb</td>
+</tr>
+<tr>
+<td>Super Mario Land 2: 6 Golden Coins</td>
+<td></td>
+<td>x</td>
+<td>x</td>
+<td>gb</td>
+</tr>
+<tr>
+<td>Tetris</td>
+<td></td>
+<td>x++</td>
+<td>x</td>
+<td>gb</td>
+</tr>
+<tr>
+<td>Metroid Fusion</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+<td>gba</td>
+</tr>
+<tr>
+<td>The Legend of Zelda: Minish Cap</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+<td>gba</td>
+</tr>
+<tr>
+<td>Mario &amp; Luigi: Superstar Saga</td>
+<td></td>
+<td>x</td>
+<td>x</td>
+<td>gba</td>
+</tr>
+<tr>
+<td>GoldenEye 007</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+<td>n64</td>
+</tr>
+<tr>
+<td>F-Zero X</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+<td>n64</td>
+</tr>
+<tr>
+<td>Star Fox 64</td>
+<td>x</td>
+<td></td>
+<td>x</td>
+<td>n64</td>
+</tr>
+<tr>
+<td>Resident Evil 2</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>Silent Hill</td>
+<td></td>
+<td>x</td>
+<td>x</td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>Tekken 3</td>
+<td></td>
+<td>x</td>
+<td>x</td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>Chrono Cross</td>
+<td>x</td>
+<td></td>
+<td>x</td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>Pokémon HeartGold/SoulSilver</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+<td>nds</td>
+</tr>
+<tr>
+<td>Dragon Quest IX</td>
+<td>x</td>
+<td></td>
+<td>x</td>
+<td>nds</td>
+</tr>
+<tr>
+<td>Mario Kart DS</td>
+<td></td>
+<td>x</td>
+<td>x</td>
+<td>nds</td>
+</tr>
+<tr>
+<td>Advance Wars: Dual Strike</td>
+<td></td>
+<td>x</td>
+<td>x</td>
+<td>nds</td>
+</tr>
+<tr>
+<td>Final Fantasy X</td>
+<td></td>
+<td>x</td>
+<td>x</td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>Persona 4</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>Kingdom Hearts II</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>Burnout 3</td>
+<td>x</td>
+<td></td>
+<td>x</td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>Silent Hill 2</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>Metal Gear Solid 3: Snake Eater</td>
+<td></td>
+<td>x</td>
+<td>x</td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>Cadillacs and Dinosaurs</td>
+<td></td>
+<td>x</td>
+<td>x</td>
+<td>arcade</td>
+</tr>
+<tr>
+<td>Metal Slug 3</td>
+<td>x</td>
+<td>x++</td>
+<td></td>
+<td>arcade</td>
+</tr>
+<tr>
+<td>Metal Slug X</td>
+<td>x</td>
+<td></td>
+<td>x</td>
+<td>arcade</td>
+</tr>
+<tr>
+<td>Street Fighter III: 3rd Strike</td>
+<td></td>
+<td>x</td>
+<td>x</td>
+<td>arcade</td>
+</tr>
+<tr>
+<td>Progear</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+<td>arcade</td>
+</tr>
+<tr>
+<td>Alien vs. Predator</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+<td>arcade</td>
+</tr>
+<tr>
+<td>Marvel vs. Capcom 2</td>
+<td>x</td>
+<td></td>
+<td>x</td>
+<td>arcade</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>BRONZE</p>
+<table>
+<thead>
+<tr>
+<th>game</th>
+<th>claude</th>
+<th>gemini</th>
+<th>chatgpt</th>
+<th>platform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metroid</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>nes</td>
+</tr>
+<tr>
+<td>Secret of Mana</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>snes</td>
+</tr>
+<tr>
+<td>Contra III</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>snes</td>
+</tr>
+<tr>
+<td>F-Zero</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>snes</td>
+</tr>
+<tr>
+<td>Aladdin</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>megadrive</td>
+</tr>
+<tr>
+<td>Shining Force II</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>megadrive</td>
+</tr>
+<tr>
+<td>Castlevania Bloodlines</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>megadrive</td>
+</tr>
+<tr>
+<td>Thunder Force IV</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>megadrive</td>
+</tr>
+<tr>
+<td>ToeJam &amp; Earl</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>megadrive</td>
+</tr>
+<tr>
+<td>Contra: Hard Corps</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>megadrive</td>
+</tr>
+<tr>
+<td>Beyond Oasis</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>megadrive</td>
+</tr>
+<tr>
+<td>Alien Soldier</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>megadrive</td>
+</tr>
+<tr>
+<td>Kirby's Dream Land 2</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>gameboy</td>
+</tr>
+<tr>
+<td>Metroid II</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>gameboy</td>
+</tr>
+<tr>
+<td>Pokémon Gold/Silver</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>gameboy</td>
+</tr>
+<tr>
+<td>Pokémon trading card game</td>
+<td></td>
+<td></td>
+<td>x</td>
+<td>gameboy</td>
+</tr>
+<tr>
+<td>Shantae</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>gameboy</td>
+</tr>
+<tr>
+<td>Dragon Warrior Monster</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>gameboy</td>
+</tr>
+<tr>
+<td>Metroid: Zero Mission</td>
+<td></td>
+<td></td>
+<td>x</td>
+<td>gba</td>
+</tr>
+<tr>
+<td>Mega Man Zero 2</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>gba</td>
+</tr>
+<tr>
+<td>Final Fantasy VI Advance</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>gba</td>
+</tr>
+<tr>
+<td>Mother 3</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>gba</td>
+</tr>
+<tr>
+<td>Kirby &amp; The Amazing Mirror</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>gba</td>
+</tr>
+<tr>
+<td>Tactics Ogre</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>gba</td>
+</tr>
+<tr>
+<td>Wario Land 4</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>gba</td>
+</tr>
+<tr>
+<td>Mega Man Zero 3</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>gba</td>
+</tr>
+<tr>
+<td>Donkey Kong 64</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>n64</td>
+</tr>
+<tr>
+<td>Conker's Bad Fur Day</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>n64</td>
+</tr>
+<tr>
+<td>Super Smash Bros.</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>n64</td>
+</tr>
+<tr>
+<td>Final Fantasy VII</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>Vagrant Story</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>Suikoden II</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>Crash Bandicoot 2</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>Spyro 2</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>Crash Team Racing</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>Ape Escape</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>ps1</td>
+</tr>
+<tr>
+<td>Final Fantasy Tactics A2</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>nds</td>
+</tr>
+<tr>
+<td>Radiant Historia</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>nds</td>
+</tr>
+<tr>
+<td>Castlevania: Dawn of Sorrow</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>nds</td>
+</tr>
+<tr>
+<td>Zelda: Phantom Hourglass</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>nds</td>
+</tr>
+<tr>
+<td>Ace Attorney series (all 3)</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>nds</td>
+</tr>
+<tr>
+<td>Professor Layton and the Curious Village</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>nds</td>
+</tr>
+<tr>
+<td>New Super Mario Bros.</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>nds</td>
+</tr>
+<tr>
+<td>Castlevania: Order of Ecclesia</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>nds</td>
+</tr>
+<tr>
+<td>Radiant Historia</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>nds</td>
+</tr>
+<tr>
+<td>Pokemon Black 2</td>
+<td></td>
+<td></td>
+<td>x</td>
+<td>nds</td>
+</tr>
+<tr>
+<td>999: Nine Hours, Nine Persons, Nine Doors</td>
+<td></td>
+<td></td>
+<td>x</td>
+<td>nds</td>
+</tr>
+<tr>
+<td>ICO</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>GTA: Vice City</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>Final Fantasy XII</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>Persona 3</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>Dragon Quest VIII</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>Jak &amp; Daxter</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>Ratchet &amp; Clank 3</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>Sly Cooper 2</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>Resident Evil 4</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>Katamari Damacy</td>
+<td></td>
+<td></td>
+<td>x</td>
+<td>ps2</td>
+</tr>
+<tr>
+<td>The Simpsons Arcade Game</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>arcade</td>
+</tr>
+<tr>
+<td>Garou: Mark of the Wolves</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>arcade</td>
+</tr>
+<tr>
+<td>Garou: Mark of the Wolves</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>arcade</td>
+</tr>
+<tr>
+<td>TMNT: Turtles in Time</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>arcade</td>
+</tr>
+<tr>
+<td>Puzzle Bobble</td>
+<td></td>
+<td></td>
+<td>x</td>
+<td>arcade</td>
+</tr>
+<tr>
+<td>Outrun</td>
+<td></td>
+<td></td>
+<td>x</td>
+<td>arcade</td>
+</tr>
+<tr>
+<td>Final Fight</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>arcade</td>
+</tr>
+<tr>
+<td>Dungeons &amp; Dragons: Shadow over Mystara</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>arcade</td>
+</tr>
+</tbody>
+</table>
+<p>I'm using <code
+class="verbatim">shaders_slang/bazel/koko-aio/Presets-ng/Monitor-Ambilight-immersive.slangp</code>
+shader</p>
+<p><del>CRT shaders are what blows life to those games. not all CRTs
+work for every platform. so we need some cherry picking. in my opinion
+the best shader for SNES and Megadrive is <code
+class="verbatim">shaders/crt/crt-royale.slangp</code>. this is the gold
+standard. accurately simulates phosphor glow, bloom, scanlines, and
+aperture grille.^</del></p>
+<p>when you first launch retroarch you'd not see the <code
+class="verbatim">shader_slang</code>. slang shaders are GPU friendly.
+not like <code class="verbatim">glsl</code> shaders. so you'd need to
+update your shaders from retroarch menu and restart the application.</p>
+<p>now load a game and press <code class="verbatim">F1</code>. locate to
+the "shaders" select "shader<sub>slang</sub>". then "crt" and find <code
+class="verbatim">crt-royale.slangp</code>. select it.</p>
+<p>now go to "save preset" -&gt; "save core preset". now this shader
+will be applied for all games that associated with this core. <code
+class="verbatim">snes9x</code> and <code
+class="verbatim">genesis-plus-gx</code>. remember this shader is best
+for SNES and Megadrive</p>
+<p>if your GPU struggles with <code
+class="verbatim">crt-royale.slangp</code> you can also try a faster
+option which is <code class="verbatim">crt-geom</code></p>
+<h1 id="nes-mesen-core">NES (Mesen Core)</h1>
+<p>go to core options</p>
+<ul>
+<li>enable NTSC filter and select <strong>Composite Blargg</strong> in
+Display</li>
+<li></li>
+</ul>
+<h1 id="skyscraper-config">Skyscraper Config</h1>
+<p>in <code class="verbatim">~/.skyscraper/config.ini</code> put the
+following</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode conf"><code class="sourceCode toml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[main]</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">frontend</span><span class="op">=</span><span class="dt">pegasus</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">unattend</span><span class="op">=</span><span class="cn">true</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="dt">relativePaths</span><span class="op">=</span><span class="cn">true</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="dt">lang</span><span class="op">=</span><span class="dt">en</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="dt">region</span><span class="op">=</span><span class="dt">us</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">[snes]</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="dt">inputFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">snes</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="dt">gameListFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">snes</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="dt">mediaFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">snes</span><span class="er">/</span><span class="dt">media</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="dt">emulator</span><span class="op">=</span><span class="dt">retroarch</span> <span class="dt">-L</span> <span class="er">/</span><span class="dt">run</span><span class="er">/</span><span class="dt">current-system</span><span class="er">/</span><span class="dt">sw</span><span class="er">/</span><span class="dt">lib</span><span class="er">/</span><span class="dt">retroarch</span><span class="er">/</span><span class="dt">cores</span><span class="er">/</span><span class="dt">snes9x_libretro.so</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="kw">[nes]</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="dt">inputFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">nes</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="dt">gameListFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">nes</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="dt">mediaFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">nes</span><span class="er">/</span><span class="dt">media</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="dt">emulator</span><span class="op">=</span><span class="dt">retroarch</span> <span class="dt">-L</span> <span class="er">/</span><span class="dt">run</span><span class="er">/</span><span class="dt">current-system</span><span class="er">/</span><span class="dt">sw</span><span class="er">/</span><span class="dt">lib</span><span class="er">/</span><span class="dt">retroarch</span><span class="er">/</span><span class="dt">cores</span><span class="er">/</span><span class="dt">mesen_libretro.so</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="kw">[megadrive]</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="dt">inputFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">megadrive</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="dt">gameListFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">megadrive</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="dt">mediaFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">megadrive</span><span class="er">/</span><span class="dt">media</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="dt">emulator</span><span class="op">=</span><span class="dt">retroarch</span> <span class="dt">-L</span> <span class="er">/</span><span class="dt">run</span><span class="er">/</span><span class="dt">current-system</span><span class="er">/</span><span class="dt">sw</span><span class="er">/</span><span class="dt">lib</span><span class="er">/</span><span class="dt">retroarch</span><span class="er">/</span><span class="dt">cores</span><span class="er">/</span><span class="dt">genesis_plus_gx_libretro.so</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="kw">[gba]</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="dt">inputFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">gba</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="dt">gameListFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">gba</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="dt">mediaFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">gba</span><span class="er">/</span><span class="dt">media</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="dt">emulator</span><span class="op">=</span><span class="dt">retroarch</span> <span class="dt">-L</span> <span class="er">/</span><span class="dt">run</span><span class="er">/</span><span class="dt">current-system</span><span class="er">/</span><span class="dt">sw</span><span class="er">/</span><span class="dt">lib</span><span class="er">/</span><span class="dt">retroarch</span><span class="er">/</span><span class="dt">cores</span><span class="er">/</span><span class="dt">mgba_libretro.so</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="kw">[gb]</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="dt">inputFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">gb</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="dt">gameListFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">gb</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="dt">mediaFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">gb</span><span class="er">/</span><span class="dt">media</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="dt">emulator</span><span class="op">=</span><span class="dt">retroarch</span> <span class="dt">-L</span> <span class="er">/</span><span class="dt">run</span><span class="er">/</span><span class="dt">current-system</span><span class="er">/</span><span class="dt">sw</span><span class="er">/</span><span class="dt">lib</span><span class="er">/</span><span class="dt">retroarch</span><span class="er">/</span><span class="dt">cores</span><span class="er">/</span><span class="dt">sameboy_libretro.so</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="kw">[gbc]</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="dt">inputFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">gbc</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="dt">gameListFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">gbc</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="dt">mediaFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">gbc</span><span class="er">/</span><span class="dt">media</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="dt">emulator</span><span class="op">=</span><span class="dt">retroarch</span> <span class="dt">-L</span> <span class="er">/</span><span class="dt">run</span><span class="er">/</span><span class="dt">current-system</span><span class="er">/</span><span class="dt">sw</span><span class="er">/</span><span class="dt">lib</span><span class="er">/</span><span class="dt">retroarch</span><span class="er">/</span><span class="dt">cores</span><span class="er">/</span><span class="dt">sameboy_libretro.so</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="kw">[nds]</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="dt">inputFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">nds</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="dt">gameListFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">nds</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a><span class="dt">mediaFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">nds</span><span class="er">/</span><span class="dt">media</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="dt">emulator</span><span class="op">=</span><span class="dt">retroarch</span> <span class="dt">-L</span> <span class="er">/</span><span class="dt">run</span><span class="er">/</span><span class="dt">current-system</span><span class="er">/</span><span class="dt">sw</span><span class="er">/</span><span class="dt">lib</span><span class="er">/</span><span class="dt">retroarch</span><span class="er">/</span><span class="dt">cores</span><span class="er">/</span><span class="dt">melonds_libretro.so</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a><span class="kw">[n64]</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a><span class="dt">inputFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">n64</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="dt">gameListFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">n64</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="dt">mediaFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">n64</span><span class="er">/</span><span class="dt">media</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="dt">emulator</span><span class="op">=</span><span class="dt">retroarch</span> <span class="dt">-L</span> <span class="er">/</span><span class="dt">run</span><span class="er">/</span><span class="dt">current-system</span><span class="er">/</span><span class="dt">sw</span><span class="er">/</span><span class="dt">lib</span><span class="er">/</span><span class="dt">retroarch</span><span class="er">/</span><span class="dt">cores</span><span class="er">/</span><span class="dt">mupen64plus_next_libretro.so</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a><span class="kw">[psx]</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="dt">inputFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">psx</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="dt">gameListFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">psx</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a><span class="dt">mediaFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">psx</span><span class="er">/</span><span class="dt">media</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a><span class="dt">emulator</span><span class="op">=</span><span class="dt">retroarch</span> <span class="dt">-L</span> <span class="er">/</span><span class="dt">run</span><span class="er">/</span><span class="dt">current-system</span><span class="er">/</span><span class="dt">sw</span><span class="er">/</span><span class="dt">lib</span><span class="er">/</span><span class="dt">retroarch</span><span class="er">/</span><span class="dt">cores</span><span class="er">/</span><span class="dt">mednafen_psx_hw_libretro.so</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="kw">[ps2]</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="dt">inputFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">ps2</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="dt">gameListFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">ps2</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="dt">mediaFolder</span><span class="op">=</span><span class="er">/</span><span class="dt">home</span><span class="er">/</span><span class="dt">savolla</span><span class="er">/</span><span class="dt">resource</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">games</span><span class="er">/</span><span class="dt">ps2</span><span class="er">/</span><span class="dt">media</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="dt">emulator</span><span class="op">=</span><span class="dt">retroarch</span> <span class="dt">-L</span> <span class="er">/</span><span class="dt">run</span><span class="er">/</span><span class="dt">current-system</span><span class="er">/</span><span class="dt">sw</span><span class="er">/</span><span class="dt">lib</span><span class="er">/</span><span class="dt">retroarch</span><span class="er">/</span><span class="dt">cores</span><span class="er">/</span><span class="dt">pcsx2_libretro.so</span></span></code></pre></div>
+<p>downloading metadata</p>
+<div class="sourceCode" id="cb3" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env bash</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="va">SYSTEMS</span><span class="op">=</span><span class="va">(</span>snes nes megadrive gba gb gbc nds n64 psx ps2<span class="va">)</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> system <span class="kw">in</span> <span class="st">&quot;</span><span class="va">${SYSTEMS</span><span class="op">[@]</span><span class="va">}</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&quot;=== Scraping </span><span class="va">$system</span><span class="st"> ===&quot;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="ex">Skyscraper</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$system</span><span class="st">&quot;</span> <span class="at">-s</span> screenscraper <span class="at">--flags</span> unpack</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="ex">Skyscraper</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$system</span><span class="st">&quot;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;All done. Open Pegasus and reload game lists.&quot;</span></span></code></pre></div>

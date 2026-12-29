@@ -3,7 +3,12 @@ title = "savolla's zetteltrack"
 home = "Welcome"
 output = "docs/index.html"
 favicon = "favicon.png"
-sources = ["~/resource/notes/org/roam/zettels/**", "~/resource/notes/org/roam/biblio/notes/**"]
+sources = [
+  "~/resource/notes/org/roam/zettels/general/**",
+  "~/resource/notes/org/roam/biblio/notes/**",
+  "~/resource/notes/org/roam/posts/**",
+  "~/resource/notes/org/roam/machine/**",
+]
 blocked_tags = ["@cred","@journal","kartaca","genyazilim","_jlog","_j","hopi","_job","_r","_f","resource","contact","location","_p","_wlog","_fleeting","_b"]
 
 [ui]
@@ -14,10 +19,10 @@ accent = "#da9921"
 
 [graph]
 mode = "2d"                # "2d" or "3d"
-arrows = true
+arrows = false
 particles = false          # animated dots moving along links
 labels = true              # 2d only
-node_size = 4
+node_size = 3
 link_distance = 40
 repulsion = 60
 

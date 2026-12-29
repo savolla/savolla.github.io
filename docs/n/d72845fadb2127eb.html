@@ -1,0 +1,52 @@
+<p>We're going to use a Kubernetes Deployment Example as a base file.
+Our goal is to derive 3 more deployments but with different specs.
+Things like replica sets, container ports, resources etc.</p>
+<p>We can do this by copying and pasting that deployment 3 more times
+but it is not efficient and not very maintainable (for some). That's
+we're going to use <a href="https://kustomize.io/">Kustomize</a>.</p>
+<h1 id="create-a-directory-structure-for-kustomize">Create a Directory
+Structure for Kustomize</h1>
+<p>We need the following sturcture as a starting point.</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kustomize/</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">└──</span> base/</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> deployment.yaml</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="ex">└──</span> kustomization.yaml</span></code></pre></div>
+<p>This is going to be our BASE and this directory will be used by other
+environments that we'll create in a moment. We have Kubernetes
+Deployment Example in the <code
+class="verbatim">deployment.yaml</code>.</p>
+<p>The structure of our <code class="verbatim">kustomization.yaml</code>
+is the following;</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">resources</span><span class="kw">:</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> deployment.yaml</span></span></code></pre></div>
+<p>So our <code class="verbatim">kustomization.yaml</code> has the
+attribute called <code class="verbatim">resources:</code>. That
+attribute will tell Kustomize "Hey! These are the files that will be
+used when generating other overlays!"</p>
+<blockquote>
+<p>If you don't put your files under <code
+class="verbatim">resources:</code> then Kustomize will never see
+them.</p>
+</blockquote>
+<h1 id="overlays-are-coming">Overlays are Coming!</h1>
+<p>Overlays are actually "derivatives" of base deployments,services and
+other resources. Since we have 3 environments, let's add three more
+directories under our tree. But we also tell Kustomize that "These are
+overlays!". That's why we put them in <code
+class="verbatim">overlays/</code> directory</p>
+<pre class="ascii"><code>kustomize
+├── base
+│   ├── deployment.yaml
+│   └── kustomization.yaml
+└── overlays
+    ├── prod
+    │   └── kustomization.yaml
+    ├── staging
+    │   └── kustomization.yaml
+    └── test
+        └── kustomization.yaml
+</code></pre>
+<p>We add <code class="verbatim">kustomization.yaml</code> for each
+environment. But they're empty for now :yaml:k8s:kustomize:@post:</p>
