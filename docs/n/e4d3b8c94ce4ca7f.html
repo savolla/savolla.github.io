@@ -1,0 +1,768 @@
+<p>Samsung Galaxy Tab S6 Lite</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"
+dir="&quot;/ssh:s6:&quot;" data-results="output"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fastfetch</span> <span class="at">--logo</span> none <span class="at">--pipe</span> <span class="at">--structure-disabled</span> title:separator:colors</span></code></pre></div>
+<h1 id="system-settings">system settings</h1>
+<h2 id="network">network</h2>
+<ul>
+<li>add static ip as <code class="verbatim">192.168.1.249</code></li>
+</ul>
+<h1 id="termux">termux</h1>
+<h2 id="install-emacs-compatible-termux">install emacs compatible
+termux</h2>
+<ul>
+<li><p>if you want to install android-emacs later then you'll need to
+get the termux binary from a special place</p></li>
+<li><p>download <a
+href="https://sourceforge.net/projects/android-ports-for-gnu-emacs/files/termux/termux-app_apt-android-7-release_universal.apk/download">https://sourceforge.net/projects/android-ports-for-gnu-emacs/files/termux/termux-app_apt-android-7-release_universal.apk/download</a></p></li>
+<li><p>otherwise you can download termux from f-droid etc.</p></li>
+</ul>
+<h2 id="manual-bootstrap">manual bootstrap</h2>
+<h3 id="adb-operations">adb operations</h3>
+<ul>
+<li><a
+href="https://zk.invalid/d372a1eb-2257-4869-bd0a-b0fb2b9758a0">disable
+android's phantom process killer</a></li>
+</ul>
+<h3 id="on-termux-machine-no-ssh-yet">on termux machine (no ssh
+yet)</h3>
+<h4 id="enable-ssh">enable ssh</h4>
+<p>select a stable repo. select default repo (on the top)</p>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">termux-change-repo</span></span></code></pre></div>
+<p>install packages</p>
+<div class="sourceCode" id="cb3" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pkg</span> update <span class="at">-y</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pkg</span> upgrade <span class="at">-y</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pkg</span> install <span class="at">-y</span> openssh termux-services</span></code></pre></div>
+<p>restart termux since you installed <code
+class="verbatim">runit</code> with termux-services</p>
+<div class="sourceCode" id="cb4" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">exit</span></span></code></pre></div>
+<p>open termux again and enable ssh service</p>
+<div class="sourceCode" id="cb5" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sv-enable</span> ssh-agent</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sv-enable</span> sshd</span></code></pre></div>
+<p>see who your user is</p>
+<div class="sourceCode" id="cb6" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">whoami</span></span></code></pre></div>
+<p>currently <code class="verbatim">u0_a244</code></p>
+<p>set password for ssh auth (we'll use key auth later)</p>
+<div class="sourceCode" id="cb7" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">passwd</span></span></code></pre></div>
+<h3 id="on-ssh-session">on ssh session</h3>
+<h4 id="connect-via-ssh-on-your-other-machine">connect via ssh on your
+other machine</h4>
+<div class="sourceCode" id="cb8" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-p</span> 8022 u0_a244@192.168.1.249</span></code></pre></div>
+<p>exit ssh session</p>
+<div class="sourceCode" id="cb9" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">exit</span></span></code></pre></div>
+<p>add your public key to the termux</p>
+<div class="sourceCode" id="cb10" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ssh-copy-id</span> <span class="at">-p</span> 8022 u0_a244@192.168.1.249</span></code></pre></div>
+<p>connect again</p>
+<div class="sourceCode" id="cb11" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-p</span> 8022 u0_a244@192.168.1.249</span></code></pre></div>
+<h4 id="install-packages">install packages</h4>
+<div class="sourceCode" id="cb12" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">termux-wake-lock</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pkg</span> upgrade <span class="at">-y</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pkg</span> install <span class="at">-y</span> git wget curl neovim termux-api syncthing ranger tmux ripgrep cmake mu isync msmtp zip tar fd gnutls hunspell cmake make fontconfig fd shellcheck htop cmake direnv graphviz shfmt yt-dlp mpv mu imagemagick jq tealdeer fish fzf zoxide eza starship</span></code></pre></div>
+<p>do these while the device screen is on. it will prompt you</p>
+<div class="sourceCode" id="cb13" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">termux-setup-storage</span></span></code></pre></div>
+<h4 id="create-folder-structure">create folder structure</h4>
+<div class="sourceCode" id="cb14" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/archive</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/area/sync</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/project</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/resource/notes/org</span></code></pre></div>
+<h4 id="desktop-setup-for-termuxx11">desktop setup for termux:x11</h4>
+<ul>
+<li><p>install the repo</p>
+<div class="sourceCode" id="cb15" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pkg</span> install x11-repo <span class="at">-y</span></span></code></pre></div></li>
+<li><p>X server + GL</p>
+<div class="sourceCode" id="cb16" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pkg</span> install termux-x11-nightly mesa mesa-demos virglrenderer-android pulseaudio <span class="at">-y</span></span></code></pre></div></li>
+<li><p>toolchain for building dwm, st etc</p>
+<div class="sourceCode" id="cb17" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pkg</span> install clang make pkg-config git binutils ncurses-utils libx11 libxft libxinerama xorgproto fontconfig freetype <span class="at">-y</span></span></code></pre></div>
+<div class="sourceCode" id="cb18" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pkg</span> install dwm st dmenu</span></code></pre></div></li>
+<li><p>Xorg helpers for better QoL</p>
+<div class="sourceCode" id="cb19" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pkg</span> install xorg-xrdb xorg-xsetroot xorg-xrandr xclip xsel dunst xorg-setxkbmap picom <span class="at">-y</span></span></code></pre></div></li>
+<li><p>install the termux x11 apk</p>
+<div class="sourceCode" id="cb20" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-P</span> /tmp https://github.com/termux/termux-x11/releases/download/nightly/termux-x11-universal-release.apk</span></code></pre></div>
+<div class="sourceCode" id="cb21" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> devices</span></code></pre></div>
+<div class="sourceCode" id="cb22" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> install /tmp/termux-x11-universal-release.apk</span></code></pre></div></li>
+</ul>
+<h4 id="install-iosevkaterm-font">install IosevkaTerm font</h4>
+<div class="sourceCode" id="cb23" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-LO</span> https://github.com/ryanoasis/nerd-fonts/releases/latest/download/IosevkaTerm.zip</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> IosevkaTerm.zip <span class="at">-d</span> iosevkaterm</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> ~/fonts</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> iosevkaterm/IosevkaTermNerdFontMono-<span class="pp">*</span>.ttf ~/fonts</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> iosevkaterm</span></code></pre></div>
+<h2 id="syncthing">syncthing</h2>
+<h3 id="adding-sync-directory">adding sync directory</h3>
+<ul>
+<li>run <code class="verbatim">syncthing</code> from terminal</li>
+<li>go back to <code class="verbatim">xkarna</code> and open <a
+href="http://localhost:8384/">http://localhost:8384/</a></li>
+<li>click "add remote device"</li>
+<li>you'll see <code class="verbatim">s6</code>'s UUID. click on it</li>
+<li>click on "sharing" tab</li>
+<li>check "sync" folder and click save</li>
+<li>back to <code class="verbatim">s6</code> side</li>
+<li>accept the <code class="verbatim">xkarna</code>'s request</li>
+<li>name it as <code class="verbatim">xkarna</code> and save</li>
+<li>accept the "new folder" request</li>
+<li>under "folder path" input <code
+class="verbatim">~/area/sync</code></li>
+<li>disable global relays. go to "gear icon" -&gt; settings -&gt;
+connection</li>
+<li>uncheck everything but "Local Discovery"</li>
+</ul>
+<h3 id="symlinks">symlinks</h3>
+<p>symlink your roam notes</p>
+<div class="sourceCode" id="cb24" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ln</span> <span class="at">-s</span> ~/area/sync/roam ~/resource/notes/org/</span></code></pre></div>
+<h2 id="fish">fish</h2>
+<p>change your default shell from <code class="verbatim">bash</code> to
+<code class="verbatim">fish</code></p>
+<div class="sourceCode" id="cb25" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pkg</span> install fish <span class="at">-y</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">chsh</span> <span class="at">-s</span> fish</span></code></pre></div>
+<h2 id="dotfiles">dotfiles</h2>
+<h3 id="termux-1">termux</h3>
+<h4 id="termux.properties">termux.properties</h4>
+<div class="sourceCode" id="cb26" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">extra-keys</span> = [[],<span class="pp">[]</span>]</span></code></pre></div>
+<h3 id="emacs">emacs</h3>
+<h4 id="early-init.el">early-init.el</h4>
+<h4 id="post-init.el">post-init.el</h4>
+<h3 id="tmux">tmux</h3>
+<h4 id="tmux.conf">tmux.conf</h4>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode conf"><code class="sourceCode toml"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co">####################################################################</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="co">#                             </span><span class="al">WARNING</span><span class="co">:                             #</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="co">####################################################################</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="co">#                 THIS IS A LITERAL CONFIGURATION                  #</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="co">#                  DO NOT EDIT THIS FILE BY HAND                   #</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="co">#          IT WILL BE OVERRIDEN BY THE NEXT ORB BABEL TANGLE       #</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="co">####################################################################</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">input-buffer-size</span> <span class="dt">10000000</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a><span class="co"># general settings</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a><span class="dt">setw</span> <span class="dt">-g</span> <span class="dt">mode-keys</span> <span class="dt">vi</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="dt">set-window-option</span> <span class="dt">-g</span> <span class="dt">xterm-keys</span> <span class="dt">on</span> <span class="co"># for vim</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a><span class="dt">set-option</span> <span class="dt">-g</span> <span class="dt">status-keys</span> <span class="dt">vi</span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">-Tcopy-mode-vi</span> <span class="dt">&#39;v&#39;</span> <span class="dt">send</span> <span class="dt">-X</span> <span class="dt">begin-selection</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">-Tcopy-mode-vi</span> <span class="dt">&#39;y&#39;</span> <span class="dt">send</span> <span class="dt">-X</span> <span class="dt">copy-pipe-and-cancel</span> <span class="dt">&quot;xclip -i -sel c&quot;</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">mode-style</span> <span class="dt">bg</span><span class="op">=</span><span class="st">&quot;#a89984&quot;</span><span class="er">,</span><span class="dt">fg</span><span class="op">=</span><span class="st">&quot;#282828&quot;</span></span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a><span class="dt">unbind</span> <span class="dt">C-b</span> <span class="co"># unbind default leader key</span></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a><span class="dt">unbind</span> <span class="dt">C-d</span> <span class="co"># prevent accidental window closes</span></span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">prefix</span> <span class="dt">M-o</span> <span class="co"># Alt + o prefix</span></span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a><span class="dt">set-option</span> <span class="dt">-g</span> <span class="dt">history-limit</span> <span class="dt">10000</span> <span class="co"># large history</span></span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a><span class="dt">set-option</span> <span class="dt">-g</span> <span class="dt">detach-on-destroy</span> <span class="dt">off</span> <span class="co"># ability to kill session without exiting tmux</span></span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">default-terminal</span> <span class="dt">&quot;xterm-256color&quot;</span></span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-as</span> <span class="dt">terminal-overrides</span> <span class="dt">&#39;,xterm*:RGB&#39;</span></span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a><span class="dt">setw</span> <span class="dt">-q</span> <span class="dt">-g</span> <span class="dt">utf8</span> <span class="dt">on</span> <span class="co"># utf8 support</span></span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">mouse</span> <span class="dt">on</span></span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">terminal-overrides</span> <span class="dt">&#39;xterm*:smcup@:rmcup@&#39;</span></span>
+<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-sg</span> <span class="dt">escape-time</span> <span class="dt">10</span></span>
+<span id="cb27-28"><a href="#cb27-28" aria-hidden="true" tabindex="-1"></a><span class="dt">bind</span> <span class="dt">R</span> <span class="dt">source-file</span> <span class="er">~/</span><span class="dt">.config</span><span class="er">/</span><span class="dt">tmux</span><span class="er">/</span><span class="dt">tmux.conf</span> <span class="co"># reload tmux conf</span></span>
+<span id="cb27-29"><a href="#cb27-29" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">status-interval</span> <span class="dt">5</span> <span class="co"># Refresh &#39;status-left&#39; and &#39;status-right&#39; more often</span></span>
+<span id="cb27-30"><a href="#cb27-30" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">-n</span> <span class="dt">C-u</span> <span class="dt">copy-mode</span></span>
+<span id="cb27-31"><a href="#cb27-31" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">set-clipboard</span> <span class="dt">on</span> <span class="co"># make pasting in tmux easier</span></span>
+<span id="cb27-32"><a href="#cb27-32" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">display-time</span> <span class="dt">4000</span> <span class="co"># Increase tmux messages display duration from 750ms to 4s</span></span>
+<span id="cb27-33"><a href="#cb27-33" aria-hidden="true" tabindex="-1"></a><span class="co"># fix for emacs ctrl+enter key not working in terminal mode tmux</span></span>
+<span id="cb27-34"><a href="#cb27-34" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">allow-passthrough</span> <span class="dt">on</span></span>
+<span id="cb27-35"><a href="#cb27-35" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">focus-events</span> <span class="dt">on</span> <span class="co"># focus on events</span></span>
+<span id="cb27-36"><a href="#cb27-36" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">buffer-limit</span> <span class="dt">50</span></span>
+<span id="cb27-37"><a href="#cb27-37" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">terminal-features</span> <span class="dt">&quot;xterm-256color:sixel&quot;</span></span>
+<span id="cb27-38"><a href="#cb27-38" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">status-style</span> <span class="dt">&quot;bg=terminal&quot;</span></span>
+<span id="cb27-39"><a href="#cb27-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-40"><a href="#cb27-40" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">input-buffer-size</span> <span class="dt">10485760</span> <span class="co"># view covert arts that are more than 1MB in rmpc</span></span>
+<span id="cb27-41"><a href="#cb27-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-42"><a href="#cb27-42" aria-hidden="true" tabindex="-1"></a><span class="co"># session management</span></span>
+<span id="cb27-43"><a href="#cb27-43" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">Space</span> <span class="dt">switch-client</span> <span class="dt">-l</span> <span class="co"># switch previous session</span></span>
+<span id="cb27-44"><a href="#cb27-44" aria-hidden="true" tabindex="-1"></a><span class="dt">bind</span> <span class="dt">-n</span> <span class="dt">C-M-p</span> <span class="dt">run-shell</span> <span class="dt">&quot;tmux switch-client -p&quot;</span>  <span class="co"># switch to next session</span></span>
+<span id="cb27-45"><a href="#cb27-45" aria-hidden="true" tabindex="-1"></a><span class="dt">bind</span> <span class="dt">-n</span> <span class="dt">C-M-n</span> <span class="dt">run-shell</span> <span class="dt">&quot;tmux switch-client -n&quot;</span>  <span class="co"># switch to prev session</span></span>
+<span id="cb27-46"><a href="#cb27-46" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">-n</span> <span class="dt">C-M-r</span> <span class="dt">command-prompt</span> <span class="dt">-p</span> <span class="dt">&quot;rename session:&quot;</span> <span class="dt">&quot;rename-session &#39;%%&#39;&quot;</span></span>
+<span id="cb27-47"><a href="#cb27-47" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">-n</span> <span class="dt">C-M-c</span> <span class="dt">new-session</span></span>
+<span id="cb27-48"><a href="#cb27-48" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">-n</span> <span class="dt">C-M-x</span> <span class="dt">confirm-before</span> <span class="dt">-p</span> <span class="dt">&quot;really kill session?&quot;</span> <span class="dt">kill-session</span></span>
+<span id="cb27-49"><a href="#cb27-49" aria-hidden="true" tabindex="-1"></a><span class="co"># bind-key -n C-M-l choose-session # choose session from list</span></span>
+<span id="cb27-50"><a href="#cb27-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-51"><a href="#cb27-51" aria-hidden="true" tabindex="-1"></a><span class="co"># window management</span></span>
+<span id="cb27-52"><a href="#cb27-52" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">allow-rename</span> <span class="dt">off</span> <span class="co"># disable auto renaming windows and panes</span></span>
+<span id="cb27-53"><a href="#cb27-53" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">automatic-rename</span> <span class="dt">off</span> <span class="co"># disable auto renaming windows and panes</span></span>
+<span id="cb27-54"><a href="#cb27-54" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">renumber-windows</span> <span class="dt">off</span> <span class="co"># disable window reordering</span></span>
+<span id="cb27-55"><a href="#cb27-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-56"><a href="#cb27-56" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">base-index</span> <span class="dt">1</span></span>
+<span id="cb27-57"><a href="#cb27-57" aria-hidden="true" tabindex="-1"></a><span class="dt">bind</span> <span class="dt">-n</span> <span class="dt">C-p</span> <span class="dt">previous-window</span>    <span class="co"># switch to prev window</span></span>
+<span id="cb27-58"><a href="#cb27-58" aria-hidden="true" tabindex="-1"></a><span class="dt">bind</span> <span class="dt">-n</span> <span class="dt">C-n</span> <span class="dt">next-window</span>        <span class="co"># switch to next window</span></span>
+<span id="cb27-59"><a href="#cb27-59" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">w</span> <span class="dt">new-window</span> <span class="dt">-a</span> <span class="dt">-t</span> <span class="er">:$</span> <span class="dt">-n</span> <span class="dt">&quot; &quot;</span> <span class="co"># create a new window with default name</span></span>
+<span id="cb27-60"><a href="#cb27-60" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">b</span> <span class="dt">choose-window</span>  <span class="co"># choose window from list</span></span>
+<span id="cb27-61"><a href="#cb27-61" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">C-x</span> <span class="dt">kill-window</span>  <span class="co"># close the current window</span></span>
+<span id="cb27-62"><a href="#cb27-62" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">r</span> <span class="dt">command-prompt</span> <span class="dt">-I</span> <span class="dt">&quot;#{window_name}&quot;</span> <span class="dt">-p</span> <span class="dt">&quot;rename window:&quot;</span> <span class="dt">&quot;rename-window &#39;%%&#39;&quot;</span></span>
+<span id="cb27-63"><a href="#cb27-63" aria-hidden="true" tabindex="-1"></a><span class="dt">set-window-option</span> <span class="dt">-g</span> <span class="dt">window-status-activity-style</span> <span class="dt">&#39;&#39;</span>  <span class="co"># disable highlights on events</span></span>
+<span id="cb27-64"><a href="#cb27-64" aria-hidden="true" tabindex="-1"></a><span class="dt">set-window-option</span> <span class="dt">-g</span> <span class="dt">window-status-bell-style</span> <span class="dt">&#39;&#39;</span>      <span class="co"># disable highlights on events</span></span>
+<span id="cb27-65"><a href="#cb27-65" aria-hidden="true" tabindex="-1"></a><span class="co"># set -g window-status-current-format &quot;#[fg=#504945,bg=default]#[fg=#bdae93,bg=#504945,nobold]#W#{?window_zoomed_flag, 󰍉 ,}#[fg=#504945,bg=default,nobold] &quot;</span></span>
+<span id="cb27-66"><a href="#cb27-66" aria-hidden="true" tabindex="-1"></a><span class="co"># set -g window-status-format &quot; #[fg=#a89984,bg=default]#W#{?window_zoomed_flag, 󰍉 ,}  &quot;</span></span>
+<span id="cb27-67"><a href="#cb27-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-68"><a href="#cb27-68" aria-hidden="true" tabindex="-1"></a><span class="co"># set -g window-status-current-format &quot; #[fg=#fbf1c7,bg=default,nobold]#W#{?window_zoomed_flag, 󰍉 ,} &quot;</span></span>
+<span id="cb27-69"><a href="#cb27-69" aria-hidden="true" tabindex="-1"></a><span class="co"># set -g window-status-format &quot; #[fg=#a89984,bg=default]#W#{?window_zoomed_flag, 󰍉 ,} &quot;</span></span>
+<span id="cb27-70"><a href="#cb27-70" aria-hidden="true" tabindex="-1"></a><span class="co"># set -g window-status-separator &quot;&quot;</span></span>
+<span id="cb27-71"><a href="#cb27-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-72"><a href="#cb27-72" aria-hidden="true" tabindex="-1"></a><span class="co"># set -g window-status-current-format &quot; #[fg=#fbf1c7,bg=default,nobold]#I:#W#{?window_zoomed_flag, 󰍉 ,}  &quot;</span></span>
+<span id="cb27-73"><a href="#cb27-73" aria-hidden="true" tabindex="-1"></a><span class="co"># set -g window-status-format &quot; #[fg=#a89984,bg=default]#I:#W#{?window_zoomed_flag, 󰍉 ,}  &quot;</span></span>
+<span id="cb27-74"><a href="#cb27-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-75"><a href="#cb27-75" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">window-status-current-format</span> <span class="dt">&quot; #[fg=#fbf1c7,bg=default,nobold]#W#{?window_zoomed_flag, 󰍉 ,}  &quot;</span></span>
+<span id="cb27-76"><a href="#cb27-76" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">window-status-format</span> <span class="dt">&quot; #[fg=#a89984,bg=default]#W#{?window_zoomed_flag, 󰍉 ,}  &quot;</span></span>
+<span id="cb27-77"><a href="#cb27-77" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">window-status-separator</span> <span class="dt">&quot;&quot;</span></span>
+<span id="cb27-78"><a href="#cb27-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-79"><a href="#cb27-79" aria-hidden="true" tabindex="-1"></a><span class="co"># pane management</span></span>
+<span id="cb27-80"><a href="#cb27-80" aria-hidden="true" tabindex="-1"></a><span class="dt">setw</span> <span class="dt">-g</span> <span class="dt">pane-base-index</span> <span class="dt">1</span>  <span class="co"># start pane numbering from 1 instead of 0</span></span>
+<span id="cb27-81"><a href="#cb27-81" aria-hidden="true" tabindex="-1"></a><span class="dt">setw</span> <span class="dt">-g</span> <span class="dt">aggressive-resize</span> <span class="dt">on</span></span>
+<span id="cb27-82"><a href="#cb27-82" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">-n</span> <span class="dt">C-Left</span> <span class="dt">resize-pane</span> <span class="dt">-L</span> <span class="dt">1</span>   <span class="co"># resize pane</span></span>
+<span id="cb27-83"><a href="#cb27-83" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">-n</span> <span class="dt">C-Right</span> <span class="dt">resize-pane</span> <span class="dt">-R</span> <span class="dt">1</span>  <span class="co"># resize pane</span></span>
+<span id="cb27-84"><a href="#cb27-84" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">-n</span> <span class="dt">C-Up</span> <span class="dt">resize-pane</span> <span class="dt">-U</span> <span class="dt">1</span>     <span class="co"># resize pane</span></span>
+<span id="cb27-85"><a href="#cb27-85" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">-n</span> <span class="dt">C-Down</span> <span class="dt">resize-pane</span> <span class="dt">-D</span> <span class="dt">1</span>   <span class="co"># resize pane</span></span>
+<span id="cb27-86"><a href="#cb27-86" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">j</span> <span class="dt">select-pane</span> <span class="dt">-D</span>  <span class="co"># select pane below</span></span>
+<span id="cb27-87"><a href="#cb27-87" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">k</span> <span class="dt">select-pane</span> <span class="dt">-U</span>  <span class="co"># select pane above</span></span>
+<span id="cb27-88"><a href="#cb27-88" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">l</span> <span class="dt">select-pane</span> <span class="dt">-R</span>  <span class="co"># select pane on the right</span></span>
+<span id="cb27-89"><a href="#cb27-89" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">h</span> <span class="dt">select-pane</span> <span class="dt">-L</span>  <span class="co"># select pane on the left</span></span>
+<span id="cb27-90"><a href="#cb27-90" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">v</span> <span class="dt">split-window</span> <span class="dt">-h</span> <span class="dt">-c</span> <span class="dt">&quot;#{pane_current_path}&quot;</span><span class="er">\;</span> <span class="dt">select-layout</span> <span class="dt">-E</span></span>
+<span id="cb27-91"><a href="#cb27-91" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">s</span> <span class="dt">split-window</span> <span class="dt">-c</span> <span class="dt">&quot;#{pane_current_path}&quot;</span><span class="er">\;</span> <span class="dt">select-layout</span> <span class="dt">-E</span></span>
+<span id="cb27-92"><a href="#cb27-92" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">f</span> <span class="dt">run-shell</span> <span class="dt">&quot;tmux resize-pane -Z&quot;</span>  <span class="co"># zoom into pane</span></span>
+<span id="cb27-93"><a href="#cb27-93" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">S-Right</span> <span class="dt">swap-pane</span> <span class="dt">-D</span> <span class="co"># move pane down</span></span>
+<span id="cb27-94"><a href="#cb27-94" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">S-Left</span> <span class="dt">swap-pane</span> <span class="dt">-U</span> <span class="co"># move pane up</span></span>
+<span id="cb27-95"><a href="#cb27-95" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">x</span> <span class="dt">confirm-before</span> <span class="dt">-p</span> <span class="dt">&quot;kill this pane? (y/n)&quot;</span> <span class="dt">kill-pane</span></span>
+<span id="cb27-96"><a href="#cb27-96" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">C-g</span> <span class="dt">break-pane</span> <span class="dt">-a</span> <span class="dt">-d</span> <span class="co"># break pane into new window</span></span>
+<span id="cb27-97"><a href="#cb27-97" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">t</span> <span class="dt">command-prompt</span> <span class="dt">-p</span> <span class="dt">&quot;window number to join:&quot;</span> <span class="dt">&quot;join-pane -s &#39;%%&#39;&quot;</span></span>
+<span id="cb27-98"><a href="#cb27-98" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">1</span> <span class="dt">setw</span> <span class="dt">synchronize-panes</span> <span class="co"># toggle synchronizing input between panes</span></span>
+<span id="cb27-99"><a href="#cb27-99" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">display-panes-time</span> <span class="dt">5000</span> <span class="co"># time (in milliseconds) that pane numbers stay visible</span></span>
+<span id="cb27-100"><a href="#cb27-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-101"><a href="#cb27-101" aria-hidden="true" tabindex="-1"></a><span class="co"># Set pane border colors</span></span>
+<span id="cb27-102"><a href="#cb27-102" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">pane-active-border-style</span> <span class="dt">&quot;fg=#504945&quot;</span> <span class="co"># gruvbox bg3 (inactive)</span></span>
+<span id="cb27-103"><a href="#cb27-103" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">pane-border-style</span> <span class="dt">&quot;fg=#504945&quot;</span>        <span class="co"># gruvbox bg3 (inactive)</span></span>
+<span id="cb27-104"><a href="#cb27-104" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">pane-border-format</span> <span class="dt">&quot;#{?pane_active,#[fg=#b8bb26],#[fg=#a89984]}&quot;</span></span>
+<span id="cb27-105"><a href="#cb27-105" aria-hidden="true" tabindex="-1"></a><span class="co">#                                              gruvbox green  gruvbox gray</span></span>
+<span id="cb27-106"><a href="#cb27-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-107"><a href="#cb27-107" aria-hidden="true" tabindex="-1"></a><span class="co"># auto hide pane-border-status line when only one pane is displayed (see tmux/tmux#566)</span></span>
+<span id="cb27-108"><a href="#cb27-108" aria-hidden="true" tabindex="-1"></a><span class="dt">set-hook</span> <span class="dt">-g</span> <span class="dt">&#39;after-new-window&#39;</span>   <span class="dt">&#39;run-shell -b &quot;if [ \#{window_panes} -eq 1 ]; then tmux set pane-border-status off; fi&quot;&#39;</span></span>
+<span id="cb27-109"><a href="#cb27-109" aria-hidden="true" tabindex="-1"></a><span class="dt">set-hook</span> <span class="dt">-g</span> <span class="dt">&#39;after-kill-pane&#39;</span>    <span class="dt">&#39;run-shell -b &quot;if [ \#{window_panes} -eq 1 ]; then tmux set pane-border-status off; fi&quot;&#39;</span></span>
+<span id="cb27-110"><a href="#cb27-110" aria-hidden="true" tabindex="-1"></a><span class="dt">set-hook</span> <span class="dt">-g</span> <span class="dt">&#39;pane-exited&#39;</span>        <span class="dt">&#39;run-shell -b &quot;if [ \#{window_panes} -eq 1 ]; then tmux set pane-border-status off; fi&quot;&#39;</span></span>
+<span id="cb27-111"><a href="#cb27-111" aria-hidden="true" tabindex="-1"></a><span class="dt">set-hook</span> <span class="dt">-g</span> <span class="dt">&#39;after-split-window&#39;</span> <span class="dt">&#39;run-shell -b &quot;if [ \#{window_panes} -gt 1 ]; then tmux set pane-border-status bottom; fi&quot;&#39;</span></span>
+<span id="cb27-112"><a href="#cb27-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-113"><a href="#cb27-113" aria-hidden="true" tabindex="-1"></a><span class="co"># bar</span></span>
+<span id="cb27-114"><a href="#cb27-114" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">status-right</span> <span class="dt">&quot;&quot;</span></span>
+<span id="cb27-115"><a href="#cb27-115" aria-hidden="true" tabindex="-1"></a><span class="dt">set-option</span> <span class="dt">-g</span> <span class="dt">status-fg</span> <span class="dt">&quot;#a89984&quot;</span> <span class="co"># gruvbox fg4 (muted foreground)</span></span>
+<span id="cb27-116"><a href="#cb27-116" aria-hidden="true" tabindex="-1"></a><span class="dt">set-option</span> <span class="dt">-g</span> <span class="dt">status-bg</span> <span class="dt">&quot;default&quot;</span> <span class="co"># gruvbox bg0 (main background)</span></span>
+<span id="cb27-117"><a href="#cb27-117" aria-hidden="true" tabindex="-1"></a><span class="dt">set-option</span> <span class="dt">-g</span> <span class="dt">status-justify</span> <span class="dt">left</span></span>
+<span id="cb27-118"><a href="#cb27-118" aria-hidden="true" tabindex="-1"></a><span class="dt">set-option</span> <span class="dt">-g</span> <span class="dt">status-position</span> <span class="dt">bottom</span></span>
+<span id="cb27-119"><a href="#cb27-119" aria-hidden="true" tabindex="-1"></a><span class="dt">set-option</span> <span class="dt">-g</span> <span class="dt">status-interval</span> <span class="dt">1</span></span>
+<span id="cb27-120"><a href="#cb27-120" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">status-right-length</span> <span class="dt">100</span></span>
+<span id="cb27-121"><a href="#cb27-121" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">status-right</span> <span class="dt">&quot;#[fg=#bdae93,bg=default,nobold] 󱏒  #S #[fg=#1d2021,bg=default,nobold]#[default]&quot;</span></span>
+<span id="cb27-122"><a href="#cb27-122" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="dt">status-left</span> <span class="dt">&quot;&quot;</span></span>
+<span id="cb27-123"><a href="#cb27-123" aria-hidden="true" tabindex="-1"></a><span class="co">#                                                       gruvbox red             bg0</span></span>
+<span id="cb27-124"><a href="#cb27-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-125"><a href="#cb27-125" aria-hidden="true" tabindex="-1"></a><span class="co"># tmux-fzf config</span></span>
+<span id="cb27-126"><a href="#cb27-126" aria-hidden="true" tabindex="-1"></a><span class="dt">TMUX_FZF_MENU_POPUP_WIDTH</span><span class="op">=</span><span class="dv">60</span><span class="er">%</span></span>
+<span id="cb27-127"><a href="#cb27-127" aria-hidden="true" tabindex="-1"></a><span class="dt">TMUX_FZF_MENU_POPUP_HEIGHT</span><span class="op">=</span><span class="dv">30</span><span class="er">%</span></span>
+<span id="cb27-128"><a href="#cb27-128" aria-hidden="true" tabindex="-1"></a><span class="dt">TMUX_FZF_LAUNCH_KEY</span><span class="op">=</span><span class="st">&quot;C-f&quot;</span></span>
+<span id="cb27-129"><a href="#cb27-129" aria-hidden="true" tabindex="-1"></a><span class="dt">TMUX_FZF_PREVIEW</span><span class="op">=</span><span class="dv">1</span></span>
+<span id="cb27-130"><a href="#cb27-130" aria-hidden="true" tabindex="-1"></a><span class="dt">TMUX_FZF_ORDER</span><span class="op">=</span><span class="st">&quot;pane|window|session&quot;</span></span>
+<span id="cb27-131"><a href="#cb27-131" aria-hidden="true" tabindex="-1"></a><span class="dt">TMUX_FZF_PANE_FORMAT</span><span class="op">=</span><span class="st">&quot;#{window_name} #{pane_name}&quot;</span></span>
+<span id="cb27-132"><a href="#cb27-132" aria-hidden="true" tabindex="-1"></a><span class="dt">TMUX_FZF_SESSION_FORMAT</span><span class="op">=</span><span class="st">&quot;&quot;</span></span>
+<span id="cb27-133"><a href="#cb27-133" aria-hidden="true" tabindex="-1"></a><span class="dt">TMUX_FZF_SWITCH_CURRENT</span><span class="op">=</span><span class="dv">1</span></span>
+<span id="cb27-134"><a href="#cb27-134" aria-hidden="true" tabindex="-1"></a><span class="dt">TMUX_FZF_OPTIONS</span><span class="op">=</span><span class="st">&quot;-p -w 62% -h 38% -m --exit-0 --bind one:accept&quot;</span> <span class="co"># auto select if only one candidate available</span></span>
+<span id="cb27-135"><a href="#cb27-135" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">-n</span> <span class="dt">C-M-l</span> <span class="dt">run-shell</span> <span class="dt">-b</span> <span class="dt">&quot;~/.config/tmux/plugins/tmux-fzf/scripts/session.sh switch&quot;</span></span>
+<span id="cb27-136"><a href="#cb27-136" aria-hidden="true" tabindex="-1"></a><span class="dt">bind-key</span> <span class="dt">M-o</span> <span class="dt">run-shell</span> <span class="dt">-b</span> <span class="dt">&quot;~/.config/tmux/plugins/tmux-fzf/scripts/pane.sh switch&quot;</span></span>
+<span id="cb27-137"><a href="#cb27-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-138"><a href="#cb27-138" aria-hidden="true" tabindex="-1"></a><span class="co"># tmux-pad scratchpad config</span></span>
+<span id="cb27-139"><a href="#cb27-139" aria-hidden="true" tabindex="-1"></a><span class="co"># simple scratchpad</span></span>
+<span id="cb27-140"><a href="#cb27-140" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="er">@</span><span class="dt">tpad-scratchpad-bind</span>   <span class="dt">&quot;F1&quot;</span></span>
+<span id="cb27-141"><a href="#cb27-141" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="er">@</span><span class="dt">tpad-scratchpad-opts</span>   <span class="dt">&quot;status on&quot;</span></span>
+<span id="cb27-142"><a href="#cb27-142" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="er">@</span><span class="dt">tpad-scratchpad-dir</span>    <span class="dt">&quot;#{pane_current_path}&quot;</span></span>
+<span id="cb27-143"><a href="#cb27-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-144"><a href="#cb27-144" aria-hidden="true" tabindex="-1"></a><span class="co"># List of plugins</span></span>
+<span id="cb27-145"><a href="#cb27-145" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="er">@</span><span class="dt">plugin</span> <span class="dt">&#39;tmux-plugins/tpm&#39;</span> <span class="co"># tmux plugin manager</span></span>
+<span id="cb27-146"><a href="#cb27-146" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="er">@</span><span class="dt">plugin</span> <span class="dt">&#39;sainnhe/tmux-fzf&#39;</span> <span class="co"># fzf magic</span></span>
+<span id="cb27-147"><a href="#cb27-147" aria-hidden="true" tabindex="-1"></a><span class="dt">set</span> <span class="dt">-g</span> <span class="er">@</span><span class="dt">plugin</span> <span class="dt">&#39;Subbeh/tmux-tpad&#39;</span> <span class="co"># toggle scratchpad</span></span>
+<span id="cb27-148"><a href="#cb27-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-149"><a href="#cb27-149" aria-hidden="true" tabindex="-1"></a><span class="co"># Initialize TMUX plugin manager (keep this line at the very bottom of tmux.conf)</span></span>
+<span id="cb27-150"><a href="#cb27-150" aria-hidden="true" tabindex="-1"></a><span class="dt">run</span> <span class="dt">&#39;~/.config/tmux/plugins/tpm/tpm&#39;</span></span>
+<span id="cb27-151"><a href="#cb27-151" aria-hidden="true" tabindex="-1"></a></span></code></pre></div>
+<h3 id="fish-1">fish</h3>
+<h4 id="config.fish">config.fish</h4>
+<div class="sourceCode" id="cb28" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co">####################################################################</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="co">#                             </span><span class="al">WARNING</span><span class="co">:                             #</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="co">####################################################################</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="co">#                 THIS IS A LITERAL CONFIGURATION                  #</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="co">#                  DO NOT EDIT THIS FILE BY HAND                   #</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="co">#          IT WILL BE OVERRIDEN BY THE NEXT ORB BABEL TANGLE       #</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="co">####################################################################</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> fish_greeting</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-U</span> fish_history_limit 10000000</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-x</span> GPG_TTY <span class="er">(</span><span class="fu">tty</span><span class="kw">)</span> <span class="co"># make sure gpg agent promts you in terminal when needed</span></span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-gx</span> FZF_DEFAULT_OPTS <span class="st">&quot;--height=10% --layout=reverse --preview-window=top,1,wrap --preview-window=border-none --no-list-border --no-input-border --ansi --bind=esc:abort --bind=tab:accept --bind=ctrl-space:toggle+down&quot;</span></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a><span class="co"># aliases</span></span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> r=<span class="st">&quot;ranger&quot;</span></span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> f=<span class="st">&quot;clear&quot;</span></span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> clar=<span class="st">&quot;clear&quot;</span></span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> cler=<span class="st">&quot;clear&quot;</span></span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> claer=<span class="st">&quot;clear&quot;</span></span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> x=<span class="st">&quot;exit&quot;</span></span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> b=<span class="st">&quot;cd ..&quot;</span></span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> cd=<span class="st">&quot;z&quot;</span></span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> pg=<span class="st">&quot;ping gnu.org&quot;</span></span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> ls=<span class="st">&quot;eza --icons --git&quot;</span></span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> c=<span class="st">&quot;qalc -i&quot;</span></span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a><span class="co"># abbreviations</span></span>
+<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a><span class="co">## kubernetes</span></span>
+<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a><span class="ex">abbr</span> <span class="at">-a</span> k kubectl</span>
+<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1"></a><span class="ex">abbr</span> <span class="at">-a</span> kgp kubectl get pod</span>
+<span id="cb28-31"><a href="#cb28-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-32"><a href="#cb28-32" aria-hidden="true" tabindex="-1"></a><span class="co">## grep/sed/awk</span></span>
+<span id="cb28-33"><a href="#cb28-33" aria-hidden="true" tabindex="-1"></a><span class="ex">abbr</span> <span class="at">-a</span> <span class="at">--set-cursor</span> <span class="at">--position</span> anywhere G <span class="st">&#39;| rg -i &quot;%&quot;&#39;</span></span>
+<span id="cb28-34"><a href="#cb28-34" aria-hidden="true" tabindex="-1"></a><span class="ex">abbr</span> <span class="at">-a</span> <span class="at">--set-cursor</span> <span class="at">--position</span> anywhere A <span class="st">&quot;| awk &#39;{ print </span><span class="dt">\$</span><span class="st">% }&#39;&quot;</span></span>
+<span id="cb28-35"><a href="#cb28-35" aria-hidden="true" tabindex="-1"></a><span class="ex">abbr</span> <span class="at">-a</span> <span class="at">--set-cursor</span> <span class="at">--position</span> anywhere S <span class="st">&quot;| sed &#39;s/%//g&#39;&quot;</span></span>
+<span id="cb28-36"><a href="#cb28-36" aria-hidden="true" tabindex="-1"></a><span class="ex">abbr</span> <span class="at">-a</span> <span class="at">--set-cursor</span> <span class="at">--position</span> anywhere B <span class="st">&quot;| bat -l %&quot;</span></span>
+<span id="cb28-37"><a href="#cb28-37" aria-hidden="true" tabindex="-1"></a><span class="ex">abbr</span> <span class="at">-a</span> <span class="at">--set-cursor</span> <span class="at">--position</span> anywhere W <span class="st">&quot;| wc -l %&quot;</span></span>
+<span id="cb28-38"><a href="#cb28-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-39"><a href="#cb28-39" aria-hidden="true" tabindex="-1"></a><span class="co"># cursor settings (block for every mode)</span></span>
+<span id="cb28-40"><a href="#cb28-40" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> fish_cursor_default block</span>
+<span id="cb28-41"><a href="#cb28-41" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> fish_cursor_insert block</span>
+<span id="cb28-42"><a href="#cb28-42" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> fish_cursor_replace_one block</span>
+<span id="cb28-43"><a href="#cb28-43" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> fish_cursor_visual block</span>
+<span id="cb28-44"><a href="#cb28-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-45"><a href="#cb28-45" aria-hidden="true" tabindex="-1"></a><span class="co"># fish functions</span></span>
+<span id="cb28-46"><a href="#cb28-46" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span><span class="fu"> fzf_history_search</span></span>
+<span id="cb28-47"><a href="#cb28-47" aria-hidden="true" tabindex="-1"></a>    <span class="bu">set</span> current_input <span class="er">(</span><span class="ex">commandline</span><span class="kw">)</span></span>
+<span id="cb28-48"><a href="#cb28-48" aria-hidden="true" tabindex="-1"></a>    <span class="bu">set</span> selected <span class="er">(</span><span class="bu">history</span> <span class="kw">|</span> <span class="fu">awk</span> <span class="st">&#39;!seen[$0]++&#39;</span> <span class="kw">|</span> <span class="ex">fzf</span> <span class="at">--query</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$current_input</span><span class="st">&quot;</span><span class="kw">)</span></span>
+<span id="cb28-49"><a href="#cb28-49" aria-hidden="true" tabindex="-1"></a>    <span class="bu">test</span> <span class="at">-z</span> <span class="st">&quot;</span><span class="va">$selected</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span> <span class="ex">commandline</span> <span class="at">-f</span> repaint <span class="kw">&amp;&amp;</span> <span class="cf">return</span></span>
+<span id="cb28-50"><a href="#cb28-50" aria-hidden="true" tabindex="-1"></a>    <span class="ex">commandline</span> <span class="at">--replace</span> <span class="st">&quot;</span><span class="va">$selected</span><span class="st">&quot;</span></span>
+<span id="cb28-51"><a href="#cb28-51" aria-hidden="true" tabindex="-1"></a>    <span class="ex">commandline</span> <span class="at">-f</span> repaint</span>
+<span id="cb28-52"><a href="#cb28-52" aria-hidden="true" tabindex="-1"></a><span class="ex">end</span></span>
+<span id="cb28-53"><a href="#cb28-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-54"><a href="#cb28-54" aria-hidden="true" tabindex="-1"></a><span class="co"># fish keybinds</span></span>
+<span id="cb28-55"><a href="#cb28-55" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span><span class="fu"> fish_user_key_bindings</span></span>
+<span id="cb28-56"><a href="#cb28-56" aria-hidden="true" tabindex="-1"></a>    <span class="ex">fish_vi_key_bindings</span> <span class="co"># ← add this; initializes insert/normal modes</span></span>
+<span id="cb28-57"><a href="#cb28-57" aria-hidden="true" tabindex="-1"></a>    <span class="bu">bind</span> <span class="at">-M</span> insert <span class="dt">\c</span>r fzf_history_search</span>
+<span id="cb28-58"><a href="#cb28-58" aria-hidden="true" tabindex="-1"></a>    <span class="bu">bind</span> <span class="at">-M</span> normal <span class="dt">\c</span>r fzf_history_search</span>
+<span id="cb28-59"><a href="#cb28-59" aria-hidden="true" tabindex="-1"></a>    <span class="bu">bind</span> <span class="at">-M</span> insert <span class="dt">\c</span>l accept-autosuggestion</span>
+<span id="cb28-60"><a href="#cb28-60" aria-hidden="true" tabindex="-1"></a>    <span class="bu">bind</span> <span class="at">-M</span> insert <span class="dt">\c</span>k clear-screen</span>
+<span id="cb28-61"><a href="#cb28-61" aria-hidden="true" tabindex="-1"></a>    <span class="bu">bind</span> <span class="at">-M</span> insert shift-tab fzf_complete</span>
+<span id="cb28-62"><a href="#cb28-62" aria-hidden="true" tabindex="-1"></a>    <span class="bu">bind</span> <span class="at">-M</span> insert tab complete</span>
+<span id="cb28-63"><a href="#cb28-63" aria-hidden="true" tabindex="-1"></a><span class="ex">end</span></span>
+<span id="cb28-64"><a href="#cb28-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-65"><a href="#cb28-65" aria-hidden="true" tabindex="-1"></a><span class="co">## termux startup</span></span>
+<span id="cb28-66"><a href="#cb28-66" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span><span class="fu"> termux_startup</span> <span class="ex">--description</span> <span class="st">&quot;Start sshd, wake lock, tmux sessions and dwm once&quot;</span></span>
+<span id="cb28-67"><a href="#cb28-67" aria-hidden="true" tabindex="-1"></a>    <span class="bu">set</span> <span class="at">-l</span> main main</span>
+<span id="cb28-68"><a href="#cb28-68" aria-hidden="true" tabindex="-1"></a>    <span class="bu">set</span> <span class="at">-l</span> services services</span>
+<span id="cb28-69"><a href="#cb28-69" aria-hidden="true" tabindex="-1"></a>    <span class="bu">set</span> <span class="at">-l</span> x11 x11</span>
+<span id="cb28-70"><a href="#cb28-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-71"><a href="#cb28-71" aria-hidden="true" tabindex="-1"></a>    <span class="ex">termux-wake-lock</span> <span class="co"># safe to call repeatedly</span></span>
+<span id="cb28-72"><a href="#cb28-72" aria-hidden="true" tabindex="-1"></a>    <span class="ex">pgrep</span> <span class="at">-x</span> sshd <span class="op">&gt;</span>/dev/null<span class="kw">;</span> <span class="ex">or</span> sshd</span>
+<span id="cb28-73"><a href="#cb28-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-74"><a href="#cb28-74" aria-hidden="true" tabindex="-1"></a>    <span class="ex">tmux</span> has-session <span class="at">-t</span> <span class="va">$main</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null<span class="kw">;</span> <span class="ex">or</span> tmux new-session <span class="at">-d</span> <span class="at">-s</span> <span class="va">$main</span></span>
+<span id="cb28-75"><a href="#cb28-75" aria-hidden="true" tabindex="-1"></a>    <span class="ex">tmux</span> has-session <span class="at">-t</span> <span class="va">$services</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null<span class="kw">;</span> <span class="ex">or</span> tmux new-session <span class="at">-d</span> <span class="at">-s</span> <span class="va">$services</span> <span class="at">-n</span> syncthing <span class="st">&quot;syncthing --no-browser&quot;</span></span>
+<span id="cb28-76"><a href="#cb28-76" aria-hidden="true" tabindex="-1"></a>    <span class="ex">tmux</span> has-session <span class="at">-t</span> <span class="va">$x11</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null<span class="kw">;</span> <span class="ex">or</span> tmux new-session <span class="at">-d</span> <span class="at">-s</span> <span class="va">$x11</span> <span class="at">-n</span> dwm <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.scripts/start-dwm.sh&quot;</span></span>
+<span id="cb28-77"><a href="#cb28-77" aria-hidden="true" tabindex="-1"></a><span class="ex">end</span></span>
+<span id="cb28-78"><a href="#cb28-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-79"><a href="#cb28-79" aria-hidden="true" tabindex="-1"></a><span class="co"># Run it only for interactive, top-level local shells</span></span>
+<span id="cb28-80"><a href="#cb28-80" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="ex">status</span> is-interactive<span class="kw">;</span> <span class="ex">and</span> not set <span class="at">-q</span> TMUX<span class="kw">;</span> <span class="ex">and</span> not set <span class="at">-q</span> SSH_CONNECTION</span>
+<span id="cb28-81"><a href="#cb28-81" aria-hidden="true" tabindex="-1"></a>    <span class="ex">termux_startup</span></span>
+<span id="cb28-82"><a href="#cb28-82" aria-hidden="true" tabindex="-1"></a><span class="ex">end</span></span>
+<span id="cb28-83"><a href="#cb28-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-84"><a href="#cb28-84" aria-hidden="true" tabindex="-1"></a><span class="co"># init</span></span>
+<span id="cb28-85"><a href="#cb28-85" aria-hidden="true" tabindex="-1"></a><span class="ex">zoxide</span> init fish <span class="kw">|</span> <span class="bu">source</span></span>
+<span id="cb28-86"><a href="#cb28-86" aria-hidden="true" tabindex="-1"></a><span class="ex">starship</span> init fish <span class="kw">|</span> <span class="bu">source</span></span>
+<span id="cb28-87"><a href="#cb28-87" aria-hidden="true" tabindex="-1"></a><span class="ex">fzf</span> <span class="at">--fish</span> <span class="kw">|</span> <span class="bu">source</span> <span class="co"># shift+tab opens up fzf menu</span></span></code></pre></div>
+<h3 id="starship">starship</h3>
+<h4 id="starship.toml">starship.toml</h4>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode toml"><code class="sourceCode toml"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co">####################################################################</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="co">#                             </span><span class="al">WARNING</span><span class="co">:                             #</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="co">####################################################################</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="co">#                 THIS IS A LITERAL CONFIGURATION                  #</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="co">#                  DO NOT EDIT THIS FILE BY HAND                   #</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="co">#          IT WILL BE OVERRIDEN BY THE NEXT ORB BABEL TANGLE       #</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="co">####################################################################</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a><span class="dt">add_newline</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a><span class="co"># A minimal left prompt</span></span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a><span class="dt">format</span> <span class="op">=</span> <span class="st">&quot;&quot;&quot;$directory</span><span class="sc">\n</span><span class="st">$os$username$hostname &quot;&quot;&quot;</span></span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a><span class="co"># move the rest of the prompt to the right</span></span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a><span class="dt">right_format</span> <span class="op">=</span> <span class="st">&quot;&quot;&quot;$git_branch$git_status$all$status$kubernetes $gcloud&quot;&quot;&quot;</span></span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a><span class="kw">[username]</span></span>
+<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a><span class="dt">style_user</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">white bold</span><span class="st">&#39;</span></span>
+<span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a><span class="dt">style_root</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">black bold</span><span class="st">&#39;</span></span>
+<span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a><span class="dt">format</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[ $user@]($style)</span><span class="st">&#39;</span></span>
+<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a><span class="dt">disabled</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb29-22"><a href="#cb29-22" aria-hidden="true" tabindex="-1"></a><span class="dt">show_always</span> <span class="op">=</span> <span class="cn">true</span></span>
+<span id="cb29-23"><a href="#cb29-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-24"><a href="#cb29-24" aria-hidden="true" tabindex="-1"></a><span class="kw">[hostname]</span></span>
+<span id="cb29-25"><a href="#cb29-25" aria-hidden="true" tabindex="-1"></a><span class="dt">ssh_only</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb29-26"><a href="#cb29-26" aria-hidden="true" tabindex="-1"></a><span class="dt">style</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">white bold</span><span class="st">&#39;</span></span>
+<span id="cb29-27"><a href="#cb29-27" aria-hidden="true" tabindex="-1"></a><span class="dt">format</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[$hostname]($style)</span><span class="st">&#39;</span></span>
+<span id="cb29-28"><a href="#cb29-28" aria-hidden="true" tabindex="-1"></a><span class="dt">disabled</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb29-29"><a href="#cb29-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-30"><a href="#cb29-30" aria-hidden="true" tabindex="-1"></a><span class="kw">[character]</span></span>
+<span id="cb29-31"><a href="#cb29-31" aria-hidden="true" tabindex="-1"></a><span class="dt">disabled</span> <span class="op">=</span> <span class="cn">true</span></span>
+<span id="cb29-32"><a href="#cb29-32" aria-hidden="true" tabindex="-1"></a><span class="dt">success_symbol</span> <span class="op">=</span> <span class="st">&quot;[❯](green)&quot;</span></span>
+<span id="cb29-33"><a href="#cb29-33" aria-hidden="true" tabindex="-1"></a><span class="dt">error_symbol</span> <span class="op">=</span> <span class="st">&quot;[❯](red)&quot;</span></span>
+<span id="cb29-34"><a href="#cb29-34" aria-hidden="true" tabindex="-1"></a><span class="dt">vicmd_symbol</span> <span class="op">=</span> <span class="st">&quot;[❮](yellow)&quot;</span></span>
+<span id="cb29-35"><a href="#cb29-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-36"><a href="#cb29-36" aria-hidden="true" tabindex="-1"></a><span class="kw">[git_branch]</span></span>
+<span id="cb29-37"><a href="#cb29-37" aria-hidden="true" tabindex="-1"></a><span class="dt">format</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[$symbol$branch(:$remote_branch)]($style) </span><span class="st">&#39;</span></span>
+<span id="cb29-38"><a href="#cb29-38" aria-hidden="true" tabindex="-1"></a><span class="dt">style</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">green</span><span class="st">&#39;</span></span>
+<span id="cb29-39"><a href="#cb29-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-40"><a href="#cb29-40" aria-hidden="true" tabindex="-1"></a><span class="kw">[python]</span></span>
+<span id="cb29-41"><a href="#cb29-41" aria-hidden="true" tabindex="-1"></a><span class="co"># format = &#39;[(\($virtualenv\) )]($style)&#39;</span></span>
+<span id="cb29-42"><a href="#cb29-42" aria-hidden="true" tabindex="-1"></a><span class="co"># style = &#39;white&#39;</span></span>
+<span id="cb29-43"><a href="#cb29-43" aria-hidden="true" tabindex="-1"></a><span class="dt">symbol</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs"> </span><span class="st">&#39;</span></span>
+<span id="cb29-44"><a href="#cb29-44" aria-hidden="true" tabindex="-1"></a><span class="dt">format</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[${symbol} ${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)</span><span class="st">&#39;</span></span>
+<span id="cb29-45"><a href="#cb29-45" aria-hidden="true" tabindex="-1"></a><span class="dt">style</span> <span class="op">=</span> <span class="st">&quot;#9dc847&quot;</span></span>
+<span id="cb29-46"><a href="#cb29-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-47"><a href="#cb29-47" aria-hidden="true" tabindex="-1"></a><span class="kw">[terraform]</span></span>
+<span id="cb29-48"><a href="#cb29-48" aria-hidden="true" tabindex="-1"></a><span class="co"># format = &#39;[(\($virtualenv\) )]($style)&#39;</span></span>
+<span id="cb29-49"><a href="#cb29-49" aria-hidden="true" tabindex="-1"></a><span class="co"># style = &#39;white&#39;</span></span>
+<span id="cb29-50"><a href="#cb29-50" aria-hidden="true" tabindex="-1"></a><span class="dt">symbol</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs"> </span><span class="st">&#39;</span></span>
+<span id="cb29-51"><a href="#cb29-51" aria-hidden="true" tabindex="-1"></a><span class="dt">format</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[${symbol} ${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)</span><span class="st">&#39;</span></span>
+<span id="cb29-52"><a href="#cb29-52" aria-hidden="true" tabindex="-1"></a><span class="dt">style</span> <span class="op">=</span> <span class="st">&quot;#8787ff&quot;</span></span>
+<span id="cb29-53"><a href="#cb29-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-54"><a href="#cb29-54" aria-hidden="true" tabindex="-1"></a><span class="kw">[git_status]</span></span>
+<span id="cb29-55"><a href="#cb29-55" aria-hidden="true" tabindex="-1"></a><span class="dt">format</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">$all_status$ahead_behind </span><span class="st">&#39;</span></span>
+<span id="cb29-56"><a href="#cb29-56" aria-hidden="true" tabindex="-1"></a><span class="dt">ahead</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[ $count](bold #ff00ff) </span><span class="st">&#39;</span></span>
+<span id="cb29-57"><a href="#cb29-57" aria-hidden="true" tabindex="-1"></a><span class="dt">behind</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[ $count](bold #ff00ff) </span><span class="st">&#39;</span></span>
+<span id="cb29-58"><a href="#cb29-58" aria-hidden="true" tabindex="-1"></a><span class="dt">staged</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[ $count](#00c310) </span><span class="st">&#39;</span></span>
+<span id="cb29-59"><a href="#cb29-59" aria-hidden="true" tabindex="-1"></a><span class="dt">deleted</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[✖$count](#e10051) </span><span class="st">&#39;</span></span>
+<span id="cb29-60"><a href="#cb29-60" aria-hidden="true" tabindex="-1"></a><span class="dt">renamed</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[ $count](#d100d8) </span><span class="st">&#39;</span></span>
+<span id="cb29-61"><a href="#cb29-61" aria-hidden="true" tabindex="-1"></a><span class="dt">stashed</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[ $count](#d74b14) </span><span class="st">&#39;</span></span>
+<span id="cb29-62"><a href="#cb29-62" aria-hidden="true" tabindex="-1"></a><span class="dt">untracked</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[ $count](#ffffff) </span><span class="st">&#39;</span></span>
+<span id="cb29-63"><a href="#cb29-63" aria-hidden="true" tabindex="-1"></a><span class="dt">modified</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[ $count](#14ced7) </span><span class="st">&#39;</span></span>
+<span id="cb29-64"><a href="#cb29-64" aria-hidden="true" tabindex="-1"></a><span class="dt">conflicted</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[  $count](#ff0000) </span><span class="st">&#39;</span></span>
+<span id="cb29-65"><a href="#cb29-65" aria-hidden="true" tabindex="-1"></a><span class="dt">diverged</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs"> </span><span class="st">&#39;</span></span>
+<span id="cb29-66"><a href="#cb29-66" aria-hidden="true" tabindex="-1"></a><span class="dt">up_to_date</span> <span class="op">=</span> <span class="st">&#39;&#39;</span></span>
+<span id="cb29-67"><a href="#cb29-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-68"><a href="#cb29-68" aria-hidden="true" tabindex="-1"></a><span class="kw">[direnv]</span></span>
+<span id="cb29-69"><a href="#cb29-69" aria-hidden="true" tabindex="-1"></a><span class="dt">disabled</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb29-70"><a href="#cb29-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-71"><a href="#cb29-71" aria-hidden="true" tabindex="-1"></a><span class="kw">[directory]</span></span>
+<span id="cb29-72"><a href="#cb29-72" aria-hidden="true" tabindex="-1"></a><span class="dt">format</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[$read_only]($read_only_style) [$path]($style) </span><span class="st">&#39;</span></span>
+<span id="cb29-73"><a href="#cb29-73" aria-hidden="true" tabindex="-1"></a><span class="co"># style = &quot;#00d7d7&quot;</span></span>
+<span id="cb29-74"><a href="#cb29-74" aria-hidden="true" tabindex="-1"></a><span class="dt">fish_style_pwd_dir_length</span> <span class="op">=</span> <span class="dv">999</span></span>
+<span id="cb29-75"><a href="#cb29-75" aria-hidden="true" tabindex="-1"></a><span class="dt">read_only</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">󰌾 </span><span class="st">&#39;</span></span>
+<span id="cb29-76"><a href="#cb29-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-77"><a href="#cb29-77" aria-hidden="true" tabindex="-1"></a><span class="kw">[cmd_duration]</span></span>
+<span id="cb29-78"><a href="#cb29-78" aria-hidden="true" tabindex="-1"></a><span class="dt">format</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[$duration]($style) </span><span class="st">&#39;</span></span>
+<span id="cb29-79"><a href="#cb29-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-80"><a href="#cb29-80" aria-hidden="true" tabindex="-1"></a><span class="kw">[line_break]</span></span>
+<span id="cb29-81"><a href="#cb29-81" aria-hidden="true" tabindex="-1"></a><span class="dt">disabled</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb29-82"><a href="#cb29-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-83"><a href="#cb29-83" aria-hidden="true" tabindex="-1"></a><span class="kw">[status]</span></span>
+<span id="cb29-84"><a href="#cb29-84" aria-hidden="true" tabindex="-1"></a><span class="dt">disabled</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb29-85"><a href="#cb29-85" aria-hidden="true" tabindex="-1"></a><span class="dt">symbol</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">✘ </span><span class="st">&#39;</span></span>
+<span id="cb29-86"><a href="#cb29-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-87"><a href="#cb29-87" aria-hidden="true" tabindex="-1"></a><span class="kw">[gcloud]</span></span>
+<span id="cb29-88"><a href="#cb29-88" aria-hidden="true" tabindex="-1"></a><span class="dt">disabled</span> <span class="op">=</span> <span class="cn">true</span></span>
+<span id="cb29-89"><a href="#cb29-89" aria-hidden="true" tabindex="-1"></a><span class="dt">symbol</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[󱇶 ](#f3b605) </span><span class="st">&#39;</span></span>
+<span id="cb29-90"><a href="#cb29-90" aria-hidden="true" tabindex="-1"></a><span class="dt">format</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[$symbol($project) ($region)](#f3b605) </span><span class="st">&#39;</span></span>
+<span id="cb29-91"><a href="#cb29-91" aria-hidden="true" tabindex="-1"></a><span class="kw">[gcloud.project_aliases]</span></span>
+<span id="cb29-92"><a href="#cb29-92" aria-hidden="true" tabindex="-1"></a><span class="dt">hopi-pretest-kartaca</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">hopi-pret</span><span class="st">&#39;</span></span>
+<span id="cb29-93"><a href="#cb29-93" aria-hidden="true" tabindex="-1"></a><span class="dt">hopi-program-test</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">hopi-test</span><span class="st">&#39;</span></span>
+<span id="cb29-94"><a href="#cb29-94" aria-hidden="true" tabindex="-1"></a><span class="dt">hopi-program-staging</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">hopi-stag</span><span class="st">&#39;</span></span>
+<span id="cb29-95"><a href="#cb29-95" aria-hidden="true" tabindex="-1"></a><span class="dt">hopi-program</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">hopi-prod</span><span class="st">&#39;</span></span>
+<span id="cb29-96"><a href="#cb29-96" aria-hidden="true" tabindex="-1"></a><span class="kw">[gcloud.region_aliases]</span></span>
+<span id="cb29-97"><a href="#cb29-97" aria-hidden="true" tabindex="-1"></a><span class="dt">europe-west1</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">🇧🇪</span><span class="st">&#39;</span></span>
+<span id="cb29-98"><a href="#cb29-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-99"><a href="#cb29-99" aria-hidden="true" tabindex="-1"></a><span class="kw">[nix_shell]</span></span>
+<span id="cb29-100"><a href="#cb29-100" aria-hidden="true" tabindex="-1"></a><span class="dt">format</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[$symbol$state( \($name\))]($style) </span><span class="st">&#39;</span></span>
+<span id="cb29-101"><a href="#cb29-101" aria-hidden="true" tabindex="-1"></a><span class="dt">symbol</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs"> </span><span class="st">&#39;</span></span>
+<span id="cb29-102"><a href="#cb29-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-103"><a href="#cb29-103" aria-hidden="true" tabindex="-1"></a><span class="kw">[kubernetes]</span></span>
+<span id="cb29-104"><a href="#cb29-104" aria-hidden="true" tabindex="-1"></a><span class="dt">disabled</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb29-105"><a href="#cb29-105" aria-hidden="true" tabindex="-1"></a><span class="dt">symbol</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[󰠳 ](#6dbaff)</span><span class="st">&#39;</span></span>
+<span id="cb29-106"><a href="#cb29-106" aria-hidden="true" tabindex="-1"></a><span class="dt">format</span> <span class="op">=</span> <span class="st">&#39;</span><span class="vs">[$symbol](bright-black) [$context(\($namespace\))]($style)</span><span class="st">&#39;</span></span>
+<span id="cb29-107"><a href="#cb29-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-108"><a href="#cb29-108" aria-hidden="true" tabindex="-1"></a><span class="dt">kubernetes.contexts</span></span>
+<span id="cb29-109"><a href="#cb29-109" aria-hidden="true" tabindex="-1"></a><span class="dt">context_pattern</span> <span class="op">=</span> <span class="st">&quot;hopi-prod&quot;</span></span>
+<span id="cb29-110"><a href="#cb29-110" aria-hidden="true" tabindex="-1"></a><span class="dt">context_alias</span> <span class="op">=</span> <span class="st">&quot;PROD &quot;</span></span>
+<span id="cb29-111"><a href="#cb29-111" aria-hidden="true" tabindex="-1"></a><span class="dt">style</span> <span class="op">=</span> <span class="st">&quot;#ff0000&quot;</span></span>
+<span id="cb29-112"><a href="#cb29-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-113"><a href="#cb29-113" aria-hidden="true" tabindex="-1"></a><span class="dt">kubernetes.contexts</span></span>
+<span id="cb29-114"><a href="#cb29-114" aria-hidden="true" tabindex="-1"></a><span class="dt">context_pattern</span> <span class="op">=</span> <span class="st">&quot;hopi-stag&quot;</span></span>
+<span id="cb29-115"><a href="#cb29-115" aria-hidden="true" tabindex="-1"></a><span class="dt">context_alias</span> <span class="op">=</span> <span class="st">&quot;STAG &quot;</span></span>
+<span id="cb29-116"><a href="#cb29-116" aria-hidden="true" tabindex="-1"></a><span class="dt">style</span> <span class="op">=</span> <span class="st">&quot;#f75c1e&quot;</span></span>
+<span id="cb29-117"><a href="#cb29-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-118"><a href="#cb29-118" aria-hidden="true" tabindex="-1"></a><span class="dt">kubernetes.contexts</span></span>
+<span id="cb29-119"><a href="#cb29-119" aria-hidden="true" tabindex="-1"></a><span class="dt">context_pattern</span> <span class="op">=</span> <span class="st">&quot;hopi-test&quot;</span></span>
+<span id="cb29-120"><a href="#cb29-120" aria-hidden="true" tabindex="-1"></a><span class="dt">context_alias</span> <span class="op">=</span> <span class="st">&quot;TEST &quot;</span></span>
+<span id="cb29-121"><a href="#cb29-121" aria-hidden="true" tabindex="-1"></a><span class="dt">style</span> <span class="op">=</span> <span class="st">&quot;#00ffff&quot;</span></span>
+<span id="cb29-122"><a href="#cb29-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-123"><a href="#cb29-123" aria-hidden="true" tabindex="-1"></a><span class="dt">kubernetes.contexts</span></span>
+<span id="cb29-124"><a href="#cb29-124" aria-hidden="true" tabindex="-1"></a><span class="dt">context_pattern</span> <span class="op">=</span> <span class="st">&quot;hopi-pret&quot;</span></span>
+<span id="cb29-125"><a href="#cb29-125" aria-hidden="true" tabindex="-1"></a><span class="dt">context_alias</span> <span class="op">=</span> <span class="st">&quot;PRET &quot;</span></span>
+<span id="cb29-126"><a href="#cb29-126" aria-hidden="true" tabindex="-1"></a><span class="dt">style</span> <span class="op">=</span> <span class="st">&quot;#00ff00&quot;</span></span>
+<span id="cb29-127"><a href="#cb29-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-128"><a href="#cb29-128" aria-hidden="true" tabindex="-1"></a><span class="kw">[os]</span></span>
+<span id="cb29-129"><a href="#cb29-129" aria-hidden="true" tabindex="-1"></a><span class="dt">disabled</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="cb29-130"><a href="#cb29-130" aria-hidden="true" tabindex="-1"></a><span class="kw">[os.symbols]</span></span>
+<span id="cb29-131"><a href="#cb29-131" aria-hidden="true" tabindex="-1"></a><span class="dt">Ubuntu</span> <span class="op">=</span> <span class="st">&quot;[ ](#d64613)&quot;</span></span>
+<span id="cb29-132"><a href="#cb29-132" aria-hidden="true" tabindex="-1"></a><span class="dt">NixOS</span> <span class="op">=</span> <span class="st">&quot;[ ](#8ebee1)&quot;</span></span>
+<span id="cb29-133"><a href="#cb29-133" aria-hidden="true" tabindex="-1"></a><span class="dt">Android</span> <span class="op">=</span> <span class="st">&quot;[ ](#3DDC84)&quot;</span></span></code></pre></div>
+<h3 id="sxhkd">sxhkd</h3>
+<h4 id="sxhkdrc">sxhkdrc</h4>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode conf"><code class="sourceCode toml"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env bash</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="co">####################################################################</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="co">#                             </span><span class="al">WARNING</span><span class="co">:                             #</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="co">####################################################################</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="co">#                 THIS IS A LITERAL CONFIGURATION                  #</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="co">#                  DO NOT EDIT THIS FILE BY HAND                   #</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a><span class="co">#          IT WILL BE OVERRIDEN BY THE NEXT ORB BABEL TANGLE       #</span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="co">####################################################################</span></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a><span class="co"># alt + g</span></span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a><span class="co"># &quot;$HOME&quot;/project/repos/legolas/legolas</span></span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a><span class="dt">alt</span> <span class="er">+</span> <span class="dt">Escape</span></span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">lock-screen-xorg</span></span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a><span class="dt">alt</span> <span class="er">+</span> <span class="dt">shift</span> <span class="er">+</span> <span class="dt">p</span></span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">gopass-menu</span></span></code></pre></div>
+<h5 id="volume-control">volume control</h5>
+<div class="sourceCode" id="cb31"><pre
+class="sourceCode conf"><code class="sourceCode toml"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># increase volume by 2%</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="dt">alt</span> <span class="er">+</span> <span class="dt">F12</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">wpctl</span> <span class="dt">set-volume</span> <span class="dt">-l</span> <span class="dt">1.0</span> <span class="er">@</span><span class="dt">DEFAULT_AUDIO_SINK</span><span class="er">@</span> <span class="dt">1</span><span class="er">%+</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="co"># decrease volume by 2%</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="dt">alt</span> <span class="er">+</span> <span class="dt">F11</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">wpctl</span> <span class="dt">set-volume</span> <span class="dt">-l</span> <span class="dt">1.0</span> <span class="er">@</span><span class="dt">DEFAULT_AUDIO_SINK</span><span class="er">@</span> <span class="dt">1</span><span class="er">%</span><span class="dt">-</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a><span class="co"># mute volume</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a><span class="dt">alt</span> <span class="er">+</span> <span class="dt">F10</span></span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">wpctl</span> <span class="dt">set-mute</span> <span class="er">@</span><span class="dt">DEFAULT_AUDIO_SINK</span><span class="er">@</span> <span class="dt">toggle</span></span></code></pre></div>
+<h5 id="music-control">music control</h5>
+<div class="sourceCode" id="cb32"><pre
+class="sourceCode conf"><code class="sourceCode toml"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># play next song</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="dt">alt</span> <span class="er">+</span> <span class="dt">F9</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">mpc</span> <span class="dt">next</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="co"># start/stop current song</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="dt">alt</span> <span class="er">+</span> <span class="dt">F8</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">mpc</span> <span class="dt">toggle</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a><span class="co"># play previous song</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a><span class="dt">alt</span> <span class="er">+</span> <span class="dt">F7</span></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">mpc</span> <span class="dt">prev</span></span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a><span class="co"># seek through +5 seconds</span></span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a><span class="dt">alt</span> <span class="er">+</span> <span class="dt">shift</span> <span class="er">+</span> <span class="dt">F9</span></span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">mpc</span> <span class="dt">seek</span> <span class="er">+</span><span class="dt">5</span></span>
+<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a><span class="co"># seek through -5 seconds</span></span>
+<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a><span class="dt">alt</span> <span class="er">+</span> <span class="dt">shift</span> <span class="er">+</span> <span class="dt">F7</span></span>
+<span id="cb32-19"><a href="#cb32-19" aria-hidden="true" tabindex="-1"></a>    <span class="dt">mpc</span> <span class="dt">seek</span> <span class="dt">-5</span></span></code></pre></div>
+<h5 id="mouse-control-with-keyboard">mouse control with keyboard</h5>
+<div class="sourceCode" id="cb33"><pre
+class="sourceCode conf"><code class="sourceCode toml"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="dt">super</span> <span class="er">+</span> <span class="dt">h</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">xdotool</span> <span class="dt">mousemove_relative</span> <span class="dt">--</span> <span class="dt">-25</span> <span class="dt">0</span> <span class="co"># 󰁅</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="dt">super</span> <span class="er">+</span> <span class="dt">j</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">xdotool</span> <span class="dt">mousemove_relative</span> <span class="dt">0</span> <span class="dt">25</span> <span class="co"># 󰁅</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="dt">super</span> <span class="er">+</span> <span class="dt">k</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">xdotool</span> <span class="dt">mousemove_relative</span> <span class="dt">0</span> <span class="dt">-25</span> <span class="co"># 󰁝</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a><span class="dt">super</span> <span class="er">+</span> <span class="dt">l</span></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">xdotool</span> <span class="dt">mousemove_relative</span> <span class="dt">25</span> <span class="dt">0</span> <span class="co"># 󰁔</span></span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a><span class="dt">super</span> <span class="er">+</span> <span class="dt">u</span></span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">xdotool</span> <span class="dt">mousemove_relative</span> <span class="dt">--</span> <span class="dt">-25</span> <span class="dt">-15</span> <span class="co"># 󰁛</span></span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a><span class="dt">super</span> <span class="er">+</span> <span class="dt">idotless</span></span>
+<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">xdotool</span> <span class="dt">mousemove_relative</span> <span class="dt">--</span> <span class="dt">25</span> <span class="dt">-15</span> <span class="co"># 󰁜</span></span>
+<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-19"><a href="#cb33-19" aria-hidden="true" tabindex="-1"></a><span class="dt">super</span> <span class="er">+</span> <span class="dt">n</span></span>
+<span id="cb33-20"><a href="#cb33-20" aria-hidden="true" tabindex="-1"></a>    <span class="dt">xdotool</span> <span class="dt">mousemove_relative</span> <span class="dt">--</span> <span class="dt">-25</span> <span class="dt">15</span> <span class="co"># 󰁂</span></span>
+<span id="cb33-21"><a href="#cb33-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-22"><a href="#cb33-22" aria-hidden="true" tabindex="-1"></a><span class="dt">super</span> <span class="er">+</span> <span class="dt">m</span></span>
+<span id="cb33-23"><a href="#cb33-23" aria-hidden="true" tabindex="-1"></a>    <span class="dt">xdotool</span> <span class="dt">mousemove_relative</span> <span class="dt">--</span> <span class="dt">25</span> <span class="dt">15</span> <span class="co"># 󰁃</span></span>
+<span id="cb33-24"><a href="#cb33-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-25"><a href="#cb33-25" aria-hidden="true" tabindex="-1"></a><span class="dt">super</span> <span class="er">+</span> <span class="dt">space</span></span>
+<span id="cb33-26"><a href="#cb33-26" aria-hidden="true" tabindex="-1"></a>    <span class="dt">xdotool</span> <span class="dt">click</span> <span class="dt">--clearmodifiers</span> <span class="dt">1</span> <span class="co"># 󰳽  (left)</span></span>
+<span id="cb33-27"><a href="#cb33-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-28"><a href="#cb33-28" aria-hidden="true" tabindex="-1"></a><span class="dt">super</span> <span class="er">+</span> <span class="dt">shift</span> <span class="er">+</span> <span class="dt">space</span></span>
+<span id="cb33-29"><a href="#cb33-29" aria-hidden="true" tabindex="-1"></a>    <span class="dt">xdotool</span> <span class="dt">click</span> <span class="dt">--clearmodifiers</span> <span class="dt">3</span> <span class="co"># 󰳽  (right)</span></span>
+<span id="cb33-30"><a href="#cb33-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-31"><a href="#cb33-31" aria-hidden="true" tabindex="-1"></a><span class="dt">super</span> <span class="er">+</span> <span class="dt">shift</span> <span class="er">+</span> <span class="dt">k</span></span>
+<span id="cb33-32"><a href="#cb33-32" aria-hidden="true" tabindex="-1"></a>    <span class="dt">xdotool</span> <span class="dt">click</span> <span class="dt">--clearmodifiers</span> <span class="dt">4</span> <span class="co">#   (scroll)</span></span>
+<span id="cb33-33"><a href="#cb33-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-34"><a href="#cb33-34" aria-hidden="true" tabindex="-1"></a><span class="dt">super</span> <span class="er">+</span> <span class="dt">shift</span> <span class="er">+</span> <span class="dt">j</span></span>
+<span id="cb33-35"><a href="#cb33-35" aria-hidden="true" tabindex="-1"></a>    <span class="dt">xdotool</span> <span class="dt">click</span> <span class="dt">--clearmodifiers</span> <span class="dt">5</span> <span class="co"># 󰁅  (scroll)</span></span>
+<span id="cb33-36"><a href="#cb33-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-37"><a href="#cb33-37" aria-hidden="true" tabindex="-1"></a><span class="dt">super</span> <span class="er">+</span> <span class="dt">shift</span> <span class="er">+</span> <span class="dt">h</span></span>
+<span id="cb33-38"><a href="#cb33-38" aria-hidden="true" tabindex="-1"></a>    <span class="dt">xdotool</span> <span class="dt">click</span> <span class="dt">--clearmodifiers</span> <span class="dt">6</span> <span class="co">#   (scroll)</span></span>
+<span id="cb33-39"><a href="#cb33-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-40"><a href="#cb33-40" aria-hidden="true" tabindex="-1"></a><span class="dt">super</span> <span class="er">+</span> <span class="dt">shift</span> <span class="er">+</span> <span class="dt">l</span></span>
+<span id="cb33-41"><a href="#cb33-41" aria-hidden="true" tabindex="-1"></a>    <span class="dt">xdotool</span> <span class="dt">click</span> <span class="dt">--clearmodifiers</span> <span class="dt">7</span> <span class="co">#   (scroll)</span></span></code></pre></div>
+<h3 id="xprofile">xprofile</h3>
+<h4 id="xprofile-1">.xprofile</h4>
+<h5 id="introduction">introduction</h5>
+<p>use this xprofile file for autostarting application on session
+startup. this can also be used for setting session variables
+:@dotfile:</p>
+<h5 id="literate-config-warning">literate config warning</h5>
+<div class="sourceCode" id="cb34" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env bash</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="co">####################################################################</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="co">#                             </span><span class="al">WARNING</span><span class="co">:                             #</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="co">####################################################################</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="co">#                 THIS IS A LITERAL CONFIGURATION                  #</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="co">#                  DO NOT EDIT THIS FILE BY HAND                   #</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="co">#          IT WILL BE OVERRIDEN BY THE NEXT ORB BABEL TANGLE       #</span></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a><span class="co">####################################################################</span></span></code></pre></div>
+<h5 id="handling-some-xorg-problems">handling some xorg problems</h5>
+<p>fix double execution of xprofile or xinit files problem</p>
+<div class="sourceCode" id="cb35" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> <span class="ot">-n</span> <span class="st">&quot;</span><span class="va">$XPROFILE_SOURCED</span><span class="st">&quot;</span> <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="cf">return</span> <span class="dv">0</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">XPROFILE_SOURCED</span><span class="op">=</span>1</span></code></pre></div>
+<p>make xdg-desktop-portal work with dwm</p>
+<div class="sourceCode" id="cb36" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">XDG_SESSION_TYPE</span><span class="op">=</span>x11</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">XDG_CURRENT_DESKTOP</span><span class="op">=</span>dwm</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">DESKTOP_SESSION</span><span class="op">=</span>dwm</span></code></pre></div>
+<p>tell systemd &amp; d-bus about x11 display context</p>
+<div class="sourceCode" id="cb37" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">[</span> <span class="ot">-n</span> <span class="st">&quot;</span><span class="va">$DISPLAY</span><span class="st">&quot;</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>    <span class="ex">systemctl</span> <span class="at">--user</span> import-environment DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">command</span> <span class="at">-v</span> dbus-update-activation-environment <span class="op">&gt;</span>/dev/null <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>    <span class="ex">dbus-update-activation-environment</span> <span class="at">--systemd</span> DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span></code></pre></div>
+<h5 id="session-variables">session variables</h5>
+<p>define some session variables ( this can go to home-manager or
+configuration.nix later )</p>
+<div class="sourceCode" id="cb38" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PATH</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.scripts:</span><span class="va">$PATH</span><span class="st">&quot;</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">BROWSER</span><span class="op">=</span><span class="st">&quot;firefox&quot;</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">GNUPGHOME</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.gnupg&quot;</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">EDITOR</span><span class="op">=</span><span class="st">&quot;nvim&quot;</span></span></code></pre></div>
+<h5 id="autostart">autostart</h5>
+<p>swap ESC with CAPS-LOCK</p>
+<div class="sourceCode" id="cb39" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="ex">setxkbmap</span> <span class="at">-option</span> caps:swapescape <span class="kw">&amp;</span></span></code></pre></div>
+<p>increase keyboard responsiveness</p>
+<div class="sourceCode" id="cb40" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">xset</span> r rate 150 90 <span class="kw">&amp;</span></span></code></pre></div>
+<p>disable screen saver</p>
+<div class="sourceCode" id="cb41" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">xset</span> s off <span class="kw">&amp;</span></span></code></pre></div>
+<p>disable monitor shutdown. prevent screen from going black on
+inactivity</p>
+<div class="sourceCode" id="cb42" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">xset</span> <span class="at">-dpms</span> <span class="kw">&amp;</span></span></code></pre></div>
+<p>disable annoying desktop bell sounds</p>
+<div class="sourceCode" id="cb43" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">xset</span> <span class="at">-b</span> <span class="kw">&amp;</span></span></code></pre></div>
+<p>start xshkd</p>
+<div class="sourceCode" id="cb44" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sxhkd</span> <span class="at">-m</span> 1 <span class="kw">&amp;</span></span></code></pre></div>
+<p>hide mouse cursor</p>
+<div class="sourceCode" id="cb45" data-org-language="sh"
+data-tangle="no"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="ex">unclutter</span> <span class="at">-idle</span> 2 <span class="kw">&amp;</span></span></code></pre></div>
+<p>start compositor for opacity/fading stuff</p>
+<div class="sourceCode" id="cb46" data-org-language="sh"
+data-tangle="no"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="ex">picom</span> <span class="at">-b</span> <span class="kw">&amp;</span></span></code></pre></div>
+<p>start notification daemon</p>
+<div class="sourceCode" id="cb47" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="ex">dunst</span> <span class="kw">&amp;</span></span></code></pre></div>
+<p>start mpd as normal user. I could also use a systemd service but this
+gives me more control and does not require root. which is an important
+factor when it comes to use home-manager on other machines</p>
+<div class="sourceCode" id="cb48" data-org-language="sh"
+data-tangle="no"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mpd</span> <span class="kw">&amp;</span></span></code></pre></div>
+<p>blue light filter</p>
+<div class="sourceCode" id="cb49" data-org-language="sh"
+data-tangle="no"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="ex">xsct</span> 3500 <span class="kw">&amp;</span></span></code></pre></div>
+<p>start synching files and don't launch synthing the web interface on
+startup</p>
+<div class="sourceCode" id="cb50" data-org-language="sh"
+data-tangle="no"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="ex">syncthing</span> <span class="at">--no-browser</span> <span class="kw">&amp;</span></span></code></pre></div>
+<p>suckless status bar</p>
+<div class="sourceCode" id="cb51" data-org-language="sh"
+data-tangle="no"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="ex">slstatus</span> <span class="kw">&amp;</span></span></code></pre></div>
+<p>my own wallpaper script. new wallpaper on every 15 mins</p>
+<div class="sourceCode" id="cb52" data-org-language="sh"
+data-tangle="no"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="ex">periodic-random-wallpaper-switcher</span> <span class="kw">&amp;</span></span></code></pre></div>
+<p>auto mount drives</p>
+<div class="sourceCode" id="cb53" data-org-language="sh"
+data-tangle="no"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="ex">udiskie</span> <span class="kw">&amp;</span></span></code></pre></div>
+<p>autstart qutebrowser with some great optimizations</p>
+<div class="sourceCode" id="cb54" data-org-language="sh"
+data-tangle="no"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="ex">qutebrowser</span> <span class="at">--qt-flag</span> enable-gpu-rasterization <span class="at">--qt-flag</span> enable-zero-copy <span class="at">--qt-flag</span> disable-gpu-driver-workarounds <span class="at">--qt-flag</span> use-vulkan <span class="at">--qt-flag</span> disable-features=UseChromeOSDirectVideoDecoder <span class="kw">&amp;</span></span></code></pre></div>
+<p>auto start emacs (graphical)</p>
+<div class="sourceCode" id="cb55" data-org-language="sh"
+data-tangle="no"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="ex">emacs</span> <span class="at">--debug-init</span> <span class="kw">&amp;</span></span></code></pre></div>
+<h2 id="scripts">scripts</h2>
+<p><strong>NOTICE: don't forget to make the scripts executable
+!</strong></p>
+<h3 id="start-dwm">start-dwm</h3>
+<div class="sourceCode" id="cb56" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/data/data/com.termux/files/usr/bin/bash</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pkill</span> <span class="at">-f</span> com.termux.x11 <span class="dv">2</span><span class="op">&gt;</span>/dev/null</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pkill</span> <span class="at">-f</span> virgl_test_server <span class="dv">2</span><span class="op">&gt;</span>/dev/null</span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a><span class="ex">pulseaudio</span> <span class="at">--start</span> <span class="at">--exit-idle-time</span><span class="op">=</span>-1 <span class="dt">\</span></span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">--load</span><span class="op">=</span><span class="st">&quot;module-native-protocol-tcp auth-ip-acl=127.0.0.1 auth-anonymous=1&quot;</span></span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a><span class="ex">termux-x11</span> :0 <span class="kw">&amp;</span></span>
+<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a><span class="fu">sleep</span> 2</span>
+<span id="cb56-10"><a href="#cb56-10" aria-hidden="true" tabindex="-1"></a><span class="ex">virgl_test_server_android</span> <span class="kw">&amp;</span></span>
+<span id="cb56-11"><a href="#cb56-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-12"><a href="#cb56-12" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">DISPLAY</span><span class="op">=</span>:0</span>
+<span id="cb56-13"><a href="#cb56-13" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PULSE_SERVER</span><span class="op">=</span>127.0.0.1</span>
+<span id="cb56-14"><a href="#cb56-14" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">GALLIUM_DRIVER</span><span class="op">=</span>virpipe</span>
+<span id="cb56-15"><a href="#cb56-15" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">MESA_GL_VERSION_OVERRIDE</span><span class="op">=</span>4.0</span>
+<span id="cb56-16"><a href="#cb56-16" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">vblank_mode</span><span class="op">=</span>0</span>
+<span id="cb56-17"><a href="#cb56-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-18"><a href="#cb56-18" aria-hidden="true" tabindex="-1"></a><span class="ex">xsetroot</span> <span class="at">-solid</span> <span class="st">&#39;#111111&#39;</span></span>
+<span id="cb56-19"><a href="#cb56-19" aria-hidden="true" tabindex="-1"></a><span class="ex">xrdb</span> <span class="at">-merge</span> ~/.Xresources <span class="dv">2</span><span class="op">&gt;</span>/dev/null</span>
+<span id="cb56-20"><a href="#cb56-20" aria-hidden="true" tabindex="-1"></a><span class="bu">exec</span> dwm</span></code></pre></div>
+<h1 id="apps">apps</h1>
+<h2 id="obtainium">obtainium</h2>
+<p>settings and repos for obtainium</p>
+<div class="sourceCode" id="cb57"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a></span></code></pre></div>
+<h2 id="ironfox">ironfox</h2>
+<h2 id="artemis">artemis</h2>
+<p>moonlight fork with more features</p>
+<h2 id="invisible-pro">invisible pro</h2>
+<h2 id="android-emacs">android emacs</h2>
+<p>see <a
+href="https://zk.invalid/52c8ee43-9da7-447d-ae37-2be70b2e1150">Use GUI
+Emacs on Android</a></p>
+<h2 id="retroarch">retroarch</h2>

@@ -1,0 +1,41 @@
+<p>so you <a
+href="https://zk.invalid/8e99485c-2efa-44a5-9c2a-b41ae78a63e2">create
+gpg key pair</a> and use it on one machine. you <a
+href="https://zk.invalid/c9794783-d013-4748-a90e-9c82f17fd5cb">encrypt
+files with gpg</a> or <a
+href="https://zk.invalid/25f565fa-edf4-4a3f-8eb2-8a702d96918f">decrypt
+files with gpg</a> or maybe even <a
+href="https://zk.invalid/4a027d30-4b49-44a3-a2dd-c0b9b742a56d">Use GPG
+for SSH authentication</a>. you're not using GPG but wielding it
+now!</p>
+<p>let's say one day you get another machine or joined a new company
+where they gave you a laptop. because you already using GPG and it is so
+embedded in your workflow, you will want to put your keys on those
+machines as well. doing this is very easy and here is how to do it step
+by step;</p>
+<p>first off GPG is a key"pair". that means we need to <a
+href="https://zk.invalid/0b458d02-071d-4b2e-bd20-3729e4da193e">export
+public gpg key</a> and <a
+href="https://zk.invalid/47d65082-6bc5-448e-889c-ef2f1547776f">export
+private gpg key</a> first. once you have those keys in your local
+directory</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">public.asc</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">private.asc</span></span></code></pre></div>
+<p>you can use <code class="verbatim">scp</code> or other methods to
+copy those files to your other machine. and when I say "copy" I
+literally mean it! you <code class="verbatim">cp</code> those keys and
+not <code class="verbatim">mv</code>. why? because we will <a
+href="https://zk.invalid/b9382281-92b9-4c96-aa89-a98aa8ee6bcb">securely
+remove files or directories</a> after we copy our key.</p>
+<p>now I assume you put the <code class="verbatim">public.asc</code> and
+<code class="verbatim">private.asc</code> files on another machine. now
+you'll need to <a
+href="https://zk.invalid/5d35e80f-5b3d-4963-8752-acc105209589">import
+gpg public key into your keyring</a> and <a
+href="https://zk.invalid/6a0fdba9-1fc7-4ec5-badd-9e02690e5385">import
+private gpg key into keyring</a> once you do all of these then you'll
+want to again <a
+href="https://zk.invalid/b9382281-92b9-4c96-aa89-a98aa8ee6bcb">securely
+remove files or directories</a> that include your private and public
+keys. just to be safe.</p>

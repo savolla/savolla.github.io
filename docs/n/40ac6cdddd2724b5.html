@@ -1,0 +1,87 @@
+<ul>
+<li><p>uninstalled my current termux app</p></li>
+<li><p>disable play protect annoyance temporarily</p>
+<ul>
+<li>play store &gt; settings &gt; play protect -&gt; gear icon -&gt;
+pause scan apps with play protect</li>
+</ul></li>
+<li><p>if you use Android version 15 or later</p>
+<ul>
+<li>downloaded android emacs compatible termux apk from <a
+href="https://github.com/johanwiden/termux-for-android-emacs/raw/refs/heads/main/com.termux_1022.apk?download=true">https://github.com/johanwiden/termux-for-android-emacs/raw/refs/heads/main/com.termux_1022.apk?download=true</a></li>
+</ul></li>
+<li><p>if you use Android version less than 15</p>
+<ul>
+<li>download termux from <a
+href="https://sourceforge.net/projects/android-ports-for-gnu-emacs/files/termux/termux-app_apt-android-7-release_universal.apk/download">https://sourceforge.net/projects/android-ports-for-gnu-emacs/files/termux/termux-app_apt-android-7-release_universal.apk/download</a></li>
+</ul></li>
+<li><p>install downloaded <code class="verbatim">termux</code></p></li>
+<li><p>if you have some other termux related applications like
+<strong>termux x11</strong> it may complain about it and refuse to
+install your new termux apk. uninstall those packages as well before
+continuing</p></li>
+<li><p>downloaded android-emacs from (don't install it yet): <a
+href="https://sourceforge.net/projects/android-ports-for-gnu-emacs/files/termux/emacs-32.0.50-35-arm64-v8a.apk/download">https://sourceforge.net/projects/android-ports-for-gnu-emacs/files/termux/emacs-32.0.50-35-arm64-v8a.apk/download</a></p></li>
+<li><p><a
+href="https://zk.invalid/7342f3df-c832-4154-b5a8-048ff5e2fa2d">fix
+"there was a problem parsing the package" error on android</a> if you
+get it. I solved my problem by downloading the <code
+class="verbatim">armeabi-v7a</code> version instead of <code
+class="verbatim">arm64-v8a</code></p></li>
+<li><p>restart the device</p></li>
+<li><p>if you can't install the termux app or other apks then see <a
+href="https://zk.invalid/e660ccc7-65f9-4cfd-9f72-9a3e1f684881">install
+apk on android using adb</a></p></li>
+<li><p>install the emacs apk</p></li>
+<li><p>open termux and do</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pkg</span> update <span class="at">-y</span> <span class="kw">&amp;&amp;</span> <span class="ex">pkg</span> upgrade <span class="at">-y</span></span></code></pre></div></li>
+<li><p>accept the confirmation dialog by pressing <code
+class="verbatim">Y</code> in the upgrade process</p></li>
+<li><p>make emacs know about termux. put this into your <code
+class="verbatim">early-init.el</code></p>
+<ul>
+<li><p>open android emacs and do <code class="verbatim">C-x C-f</code>
+type <code class="verbatim">~/.emacs.d/early-init.el</code></p></li>
+<li><p>add the following into the file</p>
+<div class="sourceCode" id="cb2" data-org-language="emacs-lisp"><pre
+class="sourceCode commonlisp"><code class="sourceCode commonlisp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">;; -*- lexical-binding: t; -*-</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>(setenv <span class="st">&quot;PATH&quot;</span> (<span class="kw">format</span> <span class="st">&quot;%s:%s&quot;</span> <span class="st">&quot;/data/data/com.termux/files/usr/bin&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>               (getenv <span class="st">&quot;PATH&quot;</span>)))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>(<span class="kw">push</span> <span class="st">&quot;/data/data/com.termux/files/usr/bin&quot;</span> exec-path)</span></code></pre></div></li>
+<li><p>save the file with <code class="verbatim">C-x C-s</code></p></li>
+<li><p>exit emacs <code class="verbatim">C-x C-c</code></p></li>
+</ul></li>
+<li><p>restart android emacs and open <code
+class="verbatim">eshell</code> with <code
+class="verbatim">M-x eshell</code></p></li>
+<li><p>install <code class="verbatim">git</code> with <code
+class="verbatim">pkg install git</code>. if it works then you're good to
+go</p></li>
+<li><p>you may want to make your emacs' home directory as termux's home.
+the following command will make your android emacs see termux's home
+directory</p>
+<div class="sourceCode" id="cb3" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /data/data/org.gnu.emacs/</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mv</span> files files.back</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ln</span> <span class="at">-s</span> /data/data/com.termux/files/home /data/data/org.gnu.emacs/files</span></code></pre></div></li>
+<li><p>restart your emacs on android and now your shell should start in
+the termux home</p></li>
+<li><p>you can also see my system configurations where I install android
+emacs on;</p>
+<ul>
+<li><a
+href="https://zk.invalid/ac2135c4-08ea-46cf-becb-afe3f4fdb1cd">s6</a></li>
+<li><a
+href="https://zk.invalid/836b7eab-bc24-4b2b-85a0-e0598e3fa832">a24</a></li>
+</ul></li>
+</ul>
+<h1 id="references">references</h1>
+<ul>
+<li><a
+href="https://mstempl.netlify.app/post/emacs-on-android/">https://mstempl.netlify.app/post/emacs-on-android/</a></li>
+<li><a
+href="https://snow-dev.com/posts/Emacs/bring_your_emacs_to_android">https://snow-dev.com/posts/Emacs/bring_your_emacs_to_android</a></li>
+<li><a
+href="http://yuchen-lea.github.io/2024-02-04-android-emacs-with-doom-emacs-en/">http://yuchen-lea.github.io/2024-02-04-android-emacs-with-doom-emacs-en/</a></li>
+</ul>
