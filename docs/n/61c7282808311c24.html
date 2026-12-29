@@ -1,6 +1,8 @@
 <p>clients must wait until an earlier transaction on the same resource
-has finished, and the protocol waits for a node's answer even if that
-node has died; a timeout lets the coordinator give up and abort, but if
-the coordinator itself dies after a node has agreed to commit, that node
-may wait forever for a commit or rollback message.</p>
+has finished, and the protocol waits for a <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>'s
+answer even if that node has died; a timeout lets the coordinator give
+up and abort, but if the coordinator itself dies after a node has agreed
+to commit, that node may wait forever for a commit or rollback
+message.</p>
 <ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 8</li></ul>
