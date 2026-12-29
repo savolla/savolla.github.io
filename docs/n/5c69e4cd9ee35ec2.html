@@ -1,0 +1,21 @@
+<ol>
+<li>start a busybox <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+with a shell:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> run <span class="at">-i</span> <span class="at">--tty</span> load-generator <span class="at">--image</span><span class="op">=</span>busybox /bin/sh</span></code></pre></div>
+<ol>
+<li>hit enter for the command prompt, then run the load loop against the
+<a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="fu">true</span><span class="kw">;</span> <span class="cf">do</span> <span class="fu">wget</span> <span class="at">-q</span> <span class="at">-O-</span> http://frontend.default.svc.cluster.local<span class="kw">;</span> <span class="cf">done</span></span></code></pre></div>
+<ol>
+<li>watch the replicas:</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> get hpa</span></code></pre></div>
+<p>it can take several minutes before the new replicas appear.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 170</li></ul>

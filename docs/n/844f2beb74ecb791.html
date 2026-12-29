@@ -1,0 +1,7 @@
+<p>remove the ip from known hosts</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh-keygen</span> <span class="at">-R</span> 192.168.1.250</span></code></pre></div>
+<p>if you also having a custom port like <code
+class="verbatim">8022</code> for termux for example then do;</p>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh-keygen</span> <span class="at">-R</span> <span class="st">&#39;[192.168.1.250]:8022&#39;</span></span></code></pre></div>

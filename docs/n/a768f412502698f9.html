@@ -1,0 +1,12 @@
+<p>setting <code>hostNetwork: true</code> in the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+spec means the pod no longer has a dedicated network: it shares the
+host's devices, protocol stacks and ports, exactly like a process
+running directly on the <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>.
+it gets no ip of its own and uses the node's addresses instead, so <a
+href="https://zk.invalid/b12f01b2-be0c-465b-b1ac-0df5f6a5cb4d">kube-proxy</a>
+pods show up with the same ips as their host nodes. this is the right
+choice when a process in the pod must be reachable through a port at the
+node's ip address.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 584</li></ul>

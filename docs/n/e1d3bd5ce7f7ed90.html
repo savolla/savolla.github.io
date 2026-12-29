@@ -1,0 +1,23 @@
+<p>when converting between versions involves schema changes or custom
+logic, point the <a
+href="https://zk.invalid/2f54dd7d-1aec-492a-b1f9-8067e68022c3">crd</a>'s
+<code>spec.conversion</code> at a webhook: set <code>strategy</code> to
+<code>Webhook</code> and give <code>webhook.clientConfig.service</code>
+the namespace, name, path and port of the <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+that listens for the resource. when no schema change or custom logic is
+needed, the default <code>None</code> strategy is enough, because only
+the <code>apiVersion</code> field changes.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spec</span><span class="kw">:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">conversion</span><span class="kw">:</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">strategy</span><span class="kw">:</span><span class="at"> Webhook</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">webhook</span><span class="kw">:</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">clientConfig</span><span class="kw">:</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">service</span><span class="kw">:</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">namespace</span><span class="kw">:</span><span class="at"> egapp-conversion</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">name</span><span class="kw">:</span><span class="at"> egapp</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">path</span><span class="kw">:</span><span class="at"> /egapp-conversion</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="dv">8081</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">caBundle</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;Hf8j0Kw...&lt;base64-encoded PEM bundle&gt;...tLS0K&quot;</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 374</li></ul>

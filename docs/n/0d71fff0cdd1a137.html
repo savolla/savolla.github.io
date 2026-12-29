@@ -1,0 +1,10 @@
+<p><code class="verbatim">cd</code> into the forlder where your <code
+class="verbatim">.flac</code> files are located</p>
+<p>zsh/bash version</p>
+<pre><code>for file in *.flac; do ffmpeg -i &quot;$file&quot; -q:a 0 &quot;${file%.flac}.mp3&quot;; done
+</code></pre>
+<p>fish version</p>
+<pre class="fish"><code>for file in *.flac
+    ffmpeg -i &quot;$file&quot; -q:a 0 &quot;$(string replace -r &#39;\.flac$&#39; &#39;.mp3&#39; -- $file)&quot;
+end
+</code></pre>

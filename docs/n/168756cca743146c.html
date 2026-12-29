@@ -1,0 +1,15 @@
+<p>giving every replica its own <a
+href="https://zk.invalid/aa9c6da4-b8fd-4ebd-a8ba-12b95b554bca">deployment</a>,
+<a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>,
+and pvc provides a dedicated <a
+href="https://zk.invalid/3d7f46de-6837-4327-a98a-872261cf1bee">volume</a>
+and a stable address, so the setup works, but it is complex to operate:
+<code>kubectl scale</code> cannot grow it, and increasing the replica
+count means hand-creating more deployments, services, and claims. a
+single <a
+href="https://zk.invalid/53660a30-16da-4798-a790-d81fe57744ac">statefulset</a>
+with one <a
+href="https://zk.invalid/98e73802-ea30-4611-a082-fb5bee1453c0">headless
+service</a> replaces the whole apparatus.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 525</li></ul>

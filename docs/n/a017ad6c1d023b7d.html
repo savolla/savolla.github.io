@@ -1,0 +1,4 @@
+<p>in this example we prevent docker service from auto starting. put the
+following in <code class="verbatim">configuration.nix</code></p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode nix"><code class="sourceCode nix"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>systemd<span class="op">.</span>services<span class="op">.</span>docker<span class="op">.</span>wantedBy = lib<span class="op">.</span>mkForce <span class="op">[</span> <span class="op">]</span>;</span></code></pre></div>

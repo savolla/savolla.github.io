@@ -1,0 +1,9 @@
+<p>if a custom resource creates other resources that it does not
+directly own, implement a <a
+href="https://zk.invalid/0450682e-7f3e-4171-af7b-f1e3e7a7140d">finalizer</a>
+that cleans them up and blocks the cr's deletion until the finalizer
+completes — common for resources created on a cloud provider and for <a
+href="https://zk.invalid/f7c303ca-6c2f-4103-ab18-a466d3a5bc98">persistentvolumes</a>
+whose reclaim policy must be honored before the pv counts as
+deleted.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. [365, 376]</li></ul>

@@ -1,0 +1,16 @@
+<p>there is no dedicated kubectl command, so patch the
+<code>suspend</code> field:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> patch cj <span class="op">&lt;</span>cronjob_name<span class="op">&gt;</span> -p <span class="st">&#39;{&quot;spec&quot;:{&quot;suspend&quot;: true}}&#39;</span></span></code></pre></div>
+<p>while suspended, the <a
+href="https://zk.invalid/96133d35-5406-459b-9af1-1abb5534114d">controller</a>
+starts no new <a
+href="https://zk.invalid/112817af-05cd-4568-b9ab-9ccfdb408f1a">jobs</a>
+but lets the already-running ones finish. resume by setting the field
+back to false:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> patch cj <span class="op">&lt;</span>cronjob_name<span class="op">&gt;</span> -p <span class="st">&#39;{&quot;spec&quot;:{&quot;suspend&quot;: false}}&#39;</span></span></code></pre></div>
+<p>you can also create a <a
+href="https://zk.invalid/29058323-73b6-4694-9b39-ed0fe9615dfa">cronjob</a>
+suspended from the start and resume it later.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 638</li></ul>

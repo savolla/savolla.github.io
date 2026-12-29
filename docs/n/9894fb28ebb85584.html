@@ -1,0 +1,12 @@
+<p>ondelete trades effort for control: after deleting each daemon <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+you can check that the other pods on the <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+still work before updating the next node. this matters because a <a
+href="https://zk.invalid/cbc28efb-3622-46e5-a1af-f951b188a8d5">readiness
+probe</a> can't detect every problem — an updated daemon can be ready
+while breaking the node's other pods, and the <a
+href="https://zk.invalid/96133d35-5406-459b-9af1-1abb5534114d">controller</a>
+would then proceed to the next node, potentially cascading failures
+across the cluster.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 580</li></ul>

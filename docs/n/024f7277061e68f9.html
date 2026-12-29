@@ -1,0 +1,10 @@
+<ul>
+<li>say you want to backup your <code class="verbatim">consul</code>
+chart</li>
+</ul>
+<pre class="shell"><code>cd /path/to/chart/repo
+mkdir .backup
+cd .backup
+helm get manifest consul-agent &gt; consul-manifest.yaml
+helm get values consul-agent -o yaml &gt; consul-values.yaml
+</code></pre>

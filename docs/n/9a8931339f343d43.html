@@ -1,0 +1,8 @@
+<p>an object that grants permission for one object in a namespace to
+reference objects in another: each <code>from</code> entry names the api
+group, kind and namespace of the referrers allowed, and each
+<code>to</code> entry specifies the api group and kind of the referents,
+with an optional <code>name</code>. leaving the referent name out lets
+the referrers reference any object of the given kind. for example, a
+referencegrant can let an httproute in one namespace reference a service
+in another.</p>

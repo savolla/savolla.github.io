@@ -1,0 +1,18 @@
+<ol>
+<li>deploy first to a production region that resembles the canary and
+has light user traffic, so a bad release hurts as few users as
+possible.</li>
+<li>wait between regions long enough for monitoring to reveal problems —
+see <a
+href="https://zk.invalid/4ff2440f-65c2-4494-9c54-883365c8636f">wait
+double the average time-to-smoke between rollouts</a>.</li>
+<li>roll out next to a canary-like region with heavy traffic; at this
+point the only thing being tested is whether the application
+scales.</li>
+<li>continue with a single region per significant difference in input or
+load, such as a low-traffic region in asia or europe, even when
+accelerating is tempting.</li>
+<li>once all the variability of production input has been exercised,
+parallelize the remaining rollouts.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 144</li></ul>

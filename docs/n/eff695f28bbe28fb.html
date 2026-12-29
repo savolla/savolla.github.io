@@ -1,0 +1,18 @@
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode nix"><code class="sourceCode nix"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>systemPackages = <span class="kw">with</span> pkgs<span class="op">;</span> <span class="op">[</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span>pass<span class="op">.</span>withExtensions <span class="op">(</span><span class="va">exts</span><span class="op">:</span> <span class="op">[</span> exts<span class="op">.</span>pass-otp exts<span class="op">.</span>pass-<span class="bu">import</span> <span class="op">]))</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">]</span>;</span></code></pre></div>
+<p><a
+href="https://zk.invalid/b97fb469-826f-4a72-92c7-4643fff85c5b">rebuild
+nixos</a></p>
+<p><a href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a></p>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p><a
+href="https://b2g.h11e.de/2024/07/pass-ext/">https://b2g.h11e.de/2024/07/pass-ext/</a><a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>

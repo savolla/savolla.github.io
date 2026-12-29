@@ -1,0 +1,15 @@
+<p>a canary can be implemented with a separate <a
+href="https://zk.invalid/aa9c6da4-b8fd-4ebd-a8ba-12b95b554bca">deployment</a>
+for the canary <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>,
+whose desired number of replicas is much lower than the stable
+deployment's; the <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>'s
+selector matches the pods of both deployments. because the service
+spreads traffic evenly across pods, the few canary pods receive only a
+small share of traffic while the majority goes to the stable pods. to
+finish the rollout, perform a regular rolling update of the old
+deployment and delete the canary deployment.</p>
+<img class="diagram" alt="plantuml diagram" src="img/552be94f2968d815.svg">
+
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 517</li></ul>

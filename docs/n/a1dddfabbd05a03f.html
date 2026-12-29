@@ -1,0 +1,9 @@
+<p><code>kubectl port-forward svc/&lt;service_name&gt;</code> connects
+to a <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+backing the <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>,
+but it uses the service object only to find a pod; the connection is
+then made directly to that pod, so the service's load balancing is
+bypassed.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 351</li></ul>

@@ -1,0 +1,8 @@
+<p>a route kind of the gateway api that matches incoming grpc requests
+by grpc service and/or method, and by request headers; the
+service/method match type is <code>Exact</code>, which every
+implementation supports. its rules also accept filters that modify
+request and response headers, mirror requests to another service, or
+plug in implementation-specific extensions. for example, a grpcroute on
+an http listener routes calls to a backend service by grpc service and
+method.</p>

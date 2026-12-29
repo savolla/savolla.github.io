@@ -1,0 +1,11 @@
+<p>I prepared two custom decks that I can study using org-fc's filters
+operators. the first one will show all cards tagged with <code
+class="verbatim">fc</code> and <code class="verbatim">terraform</code>.
+but the second one will only filter terraform facts</p>
+<pre class="elisp"><code>;;; pre-made decks
+(defun my/fc-terraform () (interactive)
+  (org-fc-review &#39;(:paths all :filter (tag &quot;terraform&quot;))))
+
+(defun my/fc-terraform-facts () (interactive)
+  (org-fc-review &#39;(:paths all :filter (and (tag &quot;terraform&quot;) (tag &quot;_fact&quot;)))))
+</code></pre>

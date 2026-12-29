@@ -1,0 +1,12 @@
+<p>the kubernetes scheduler, a control plane component, decides which <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+each <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+runs on in two stages: predicates first drop every node that fails a
+hard <a
+href="https://zk.invalid/561a7260-1922-4d3d-a499-11368c5648b8">constraint</a>,
+then priorities score the nodes that remain and the pod goes to the
+best-ranked one.</p>
+<img class="diagram" alt="plantuml diagram" src="img/9ea0a2ba7b95a891.svg">
+
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 149</li></ul>

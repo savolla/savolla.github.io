@@ -1,0 +1,8 @@
+<p>writing the status subresource (through
+<code>r.Status().Update</code>) does not increase the resource's
+resourcegeneration metadata field, so a predicate on the watch can skip
+<a
+href="https://zk.invalid/c0c932ec-7485-4caf-8381-b3d1eb322b33">events</a>
+that did not change the generation and avoid repeating the whole
+reconcile loop for a noop scenario.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 370</li></ul>

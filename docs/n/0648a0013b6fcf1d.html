@@ -1,0 +1,13 @@
+<p>use <code class="verbatim">:dir /ssh:USER@IP:</code> structure.
+example below</p>
+<div class="sourceCode" id="cb1" data-results="raw drawer output"
+dir="/ssh:root@192.168.122.50:"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> cluster-info</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> get nodes</span></code></pre></div>
+<pre class="ascii"><code>Kubernetes control plane is running at https://192.168.122.50:6443
+CoreDNS is running at https://192.168.122.50:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use &#39;kubectl cluster-info dump&#39;.
+NAME            STATUS   ROLES    AGE   VERSION
+kube-master-0   Ready    &lt;none&gt;   45m   v1.33.3
+</code></pre>

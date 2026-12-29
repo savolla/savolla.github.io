@@ -1,0 +1,4 @@
+<p>find the table called <code class="verbatim">refact_events</code>
+accross all the mysql databasesd</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> TABLE_SCHEMA <span class="kw">AS</span> database_name, TABLE_NAME <span class="kw">FROM</span> information_schema.<span class="kw">TABLES</span> <span class="kw">WHERE</span> TABLE_NAME <span class="op">=</span> <span class="st">&#39;cashback_mapping&#39;</span>;</span></code></pre></div>

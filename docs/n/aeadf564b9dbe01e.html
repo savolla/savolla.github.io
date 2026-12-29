@@ -1,0 +1,13 @@
+<p>setting <code>minReadySeconds</code> to a high value makes the
+rollout wait until the new <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+prove they can operate without problems — 3600 means the update does not
+continue until the first new pods have run for a full hour. it works
+like an airbag when a faulty version slips through all the tests:
+without it, the new pods would be considered available immediately, the
+rollout would replace every old pod, and the failing new version would
+cause a complete <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+outage. the cost is that the whole rollout slows down, not just its
+first stage.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 511</li></ul>

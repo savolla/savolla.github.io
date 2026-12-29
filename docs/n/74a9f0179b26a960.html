@@ -1,0 +1,11 @@
+<ul>
+<li><a
+href="https://zk.invalid/2ab6120f-51d9-478c-b5f6-50e4cc0e3912">get vpn
+connections</a> then look for UUID value</li>
+<li>get vpn provider</li>
+</ul>
+<div class="sourceCode" id="cb1" data-org-language="sh"
+data-results="output"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nmcli</span> connection show <span class="st">&quot;8e6295a0-e84b-4d27-9348-3c9e76f79b95&quot;</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-E</span> <span class="st">&quot;vpn.data&quot;</span></span></code></pre></div>
+<ul>
+<li>look for the <code class="verbatim">Vendor = cisco</code></li>
+</ul>

@@ -1,0 +1,17 @@
+<p>deleting a <a
+href="https://zk.invalid/3b12bae3-f777-41e9-adb3-cd4a38b61a6a">replicaset</a>
+also deletes the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+it owns, via the <a
+href="https://zk.invalid/512668ba-2679-46fa-ad7e-080034d938d7">garbage
+collector</a>; to keep the pods alive, orphan them instead:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> delete rs kiada <span class="at">--cascade</span><span class="op">=</span>orphan</span></code></pre></div>
+<p>only the replicaset object is deleted, and the replicaset is removed
+from the ownerreferences of the pods. the orphaned pods are then adopted
+by a new replicaset created with the same <a
+href="https://zk.invalid/c187e73a-fe75-45c5-ac9b-cf6ae49acd5a">label
+selector</a>, as in <a
+href="https://zk.invalid/708acf0f-a568-435e-b6e4-7aef0b952741">a
+replicaset adopts existing pods matching its selector</a>.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 485</li></ul>

@@ -1,0 +1,11 @@
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> performance_schema.host_cache</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> COUNT_CONNECT_ERRORS <span class="op">&gt;</span> <span class="dv">0</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>   <span class="kw">OR</span> COUNT_HANDSHAKE_ERRORS <span class="op">&gt;</span> <span class="dv">0</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>   <span class="kw">OR</span> COUNT_AUTHENTICATION_ERRORS <span class="op">&gt;</span> <span class="dv">0</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>   <span class="kw">OR</span> COUNT_MAX_USER_CONNECTIONS_ERRORS <span class="op">&gt;</span> <span class="dv">0</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> COUNT_CONNECT_ERRORS <span class="kw">DESC</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">20</span>;</span></code></pre></div>
+<p>also <a
+href="https://zk.invalid/39741fb6-9084-43d2-a808-69d917c34196">check
+blocked hosts in mysql ndb</a> if you're using ndb</p>

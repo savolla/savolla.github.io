@@ -1,0 +1,12 @@
+<p>yubikey has 2 slots. one for short press and one for long press. I
+usually use short press for my root password and long press for yubikey
+pin. it works flawlessly</p>
+<p>for static password with <strong>short press</strong> use slot 1</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ykman</span> otp static <span class="at">--keyboard-layout</span> US 1 <span class="st">&quot;yourpassword&quot;</span></span></code></pre></div>
+<p>for static password with <strong>long press</strong> use slot 2</p>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ykman</span> otp static <span class="at">--keyboard-layout</span> US 2 <span class="st">&quot;yourpassword&quot;</span></span></code></pre></div>
+<p>you may want to see <a
+href="https://zk.invalid/fadea0a3-341c-4eab-a30b-8fced8272d08">ERROR:
+Failed to connect to YubiKey.</a> if you get this error</p>

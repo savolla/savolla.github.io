@@ -1,0 +1,11 @@
+<p>some policies must compare a resource against other resources in the
+cluster — "<a
+href="https://zk.invalid/d0726241-09a8-472d-b6c7-73f264f0fd13">ingress</a>
+hostnames must not overlap" needs all the other ingresses in <a
+href="https://zk.invalid/7f073cf1-6a9a-4df4-97ef-0bc6c87ec6f5">opa</a>'s
+cache — so opa needs the data replicated to it. a <code>Config</code>
+resource manages which data is cached in opa via
+<code>spec.sync.syncOnly</code>, listing <a
+href="https://zk.invalid/273a075f-49ed-4a7c-922f-fb143d483f21">kinds</a>
+and versions; the audit functionality also uses this replication.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 220</li></ul>

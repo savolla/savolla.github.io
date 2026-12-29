@@ -1,0 +1,16 @@
+<p>by default a <a
+href="https://zk.invalid/29058323-73b6-4694-9b39-ed0fe9615dfa">cronjob</a>
+creates a new job on every scheduled run even if earlier <a
+href="https://zk.invalid/112817af-05cd-4568-b9ab-9ccfdb408f1a">jobs</a>
+are still active; <code>concurrencyPolicy</code> changes this.
+<code>Allow</code> (the default) lets multiple jobs run at the same
+time. <code>Forbid</code> skips the new run and records a
+<code>JobAlreadyActive</code> <a
+href="https://zk.invalid/c0c932ec-7485-4caf-8381-b3d1eb322b33">event</a>
+while the previous job finishes. <code>Replace</code> deletes the active
+job object so the new one takes over; the job <a
+href="https://zk.invalid/96133d35-5406-459b-9af1-1abb5534114d">controller</a>
+then deletes its <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>,
+which terminate gracefully, so briefly two jobs run at once.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 640</li></ul>

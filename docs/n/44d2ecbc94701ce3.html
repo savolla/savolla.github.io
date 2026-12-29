@@ -1,0 +1,9 @@
+<p>a <code>kustomization.yaml</code> file lists the manifest files to
+apply together with patches, specified either in json patch format (rfc
+6902) or as partial <a
+href="https://zk.invalid/be41bf63-fe88-4eb9-9169-259be88e318a">yaml</a>
+or json manifests; applying the directory with the <code>-k</code> flag
+generates the patched manifests first and then applies them, so one
+general manifest plus small per-environment patches can serve dev,
+staging and production clusters without duplication.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 427</li></ul>

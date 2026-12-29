@@ -1,0 +1,5 @@
+<p>use <code>-d</code> parameter with <code>watch</code>. see
+example:</p>
+<pre class="shell"><code>watch -n 5 -d &#39;redis-cli -h 10.0.0.3 -n 0 --scan | awk -F: &#39;\&#39;&#39;{count[$1]++} END {for (p in count) print count[p], p}&#39;\&#39;&#39; | sort -rn&#39;
+</code></pre>
+<ul class="cites"><li><a href="https://zk.invalid/a4fea3cb-7912-4edc-a625-ed39d15e30a2">man7org2026watch1</a> </li></ul>

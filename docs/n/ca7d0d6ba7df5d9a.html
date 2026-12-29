@@ -1,0 +1,14 @@
+<p>only specific <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+fields can be injected: <code>metadata.name</code>,
+<code>namespace</code>, <code>uid</code> and individual
+<code>labels['key']~/~annotations['key']</code> work in both env and <a
+href="https://zk.invalid/3d7f46de-6837-4327-a98a-872261cf1bee">volumes</a>;
+all <code>labels</code> and all <code>annotations</code> only in
+volumes; <code>spec.nodeName</code>,
+<code>spec.serviceAccountName</code>, <code>status.podIP</code> and
+<code>status.hostIP</code> only in env. via
+<code>resourceFieldRef</code>, the <code>requests~/~limits</code> of
+cpu, memory, ephemeral-storage and hugepages are available in both env
+and volumes.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 251</li></ul>

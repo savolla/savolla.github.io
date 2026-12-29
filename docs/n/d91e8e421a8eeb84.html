@@ -1,0 +1,12 @@
+<p>unlike the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+<a href="https://zk.invalid/c187e73a-fe75-45c5-ac9b-cf6ae49acd5a">label
+selector</a>, the <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+selector of a <a
+href="https://zk.invalid/fad98645-b8fb-40ee-be96-213700722263">daemonset</a>
+can be changed at any time to target a different set of nodes. for
+example, remove it with a json patch:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> patch ds <span class="op">&lt;</span>daemonset_name<span class="op">&gt;</span> --type=<span class="st">&#39;json&#39;</span> <span class="at">-p</span><span class="op">=</span><span class="st">&#39;[{&quot;op&quot;: &quot;remove&quot;, &quot;path&quot;: &quot;/spec/template/spec/nodeSelector&quot;}]&#39;</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 576</li></ul>

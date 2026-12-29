@@ -1,0 +1,16 @@
+<p>manual selector-less imports suit a small, static set of <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">services</a>;
+for tight or automatic integration between clusters (for example dynamic
+east-west connectivity between regional clusters), write a cluster
+daemon that runs in both clusters:</p>
+<ol>
+<li>watch the first cluster for services carrying a particular
+annotation, say <code>myco.com/exported-service</code>.</li>
+<li><a
+href="https://zk.invalid/dee7ec49-3eec-4ca1-97e7-16aec0473ab5">import
+each annotated service into the second cluster</a> as a selector-less
+service.</li>
+<li>garbage-collect the imported services that are no longer present in
+the first cluster.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 253</li></ul>

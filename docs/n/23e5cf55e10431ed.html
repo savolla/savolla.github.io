@@ -1,0 +1,15 @@
+<p>when you update the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+template of a <a
+href="https://zk.invalid/aa9c6da4-b8fd-4ebd-a8ba-12b95b554bca">deployment</a>,
+the pods are replaced through <a
+href="https://zk.invalid/3b12bae3-f777-41e9-adb3-cd4a38b61a6a">replicasets</a>:
+the deployment <a
+href="https://zk.invalid/96133d35-5406-459b-9af1-1abb5534114d">controller</a>
+scales the old replicaset to zero, the replicaset controller deletes the
+old pods, a new replicaset with the new template is created, and the
+replicaset controller creates the new pods. since pod names are derived
+from the replicaset name, the new pods get entirely new names.</p>
+<img class="diagram" alt="plantuml diagram" src="img/203601cf0629cc25.svg">
+
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 501</li></ul>

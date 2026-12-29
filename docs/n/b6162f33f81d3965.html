@@ -1,0 +1,89 @@
+<p>as a sysadmin or a regular linux user we may have bunch of keys
+laying around under <code class="verbatim">~/gnupg</code>, <code
+class="verbatim">~/.ssh</code> and god knows where.. maintaining those
+keys are hard and loosing one will bring problems.. why not just use one
+single <code class="verbatim">gpg</code> key? (and only lose that key?
+haha). <code class="verbatim">gpg</code> also let's us use hardware
+tokens from <a href="https://www.yubico.com/">Yubikey</a> but we're not
+going to talk about this today.</p>
+<p>let's learn how to use a single <code class="verbatim">gpg</code> key
+for ssh authentication. first you may want to <a
+href="https://zk.invalid/8e99485c-2efa-44a5-9c2a-b41ae78a63e2">create
+gpg key pair</a> if you don't have it yet.</p>
+<p>now <a
+href="https://zk.invalid/a297e199-1629-4d15-9737-9cdade6a15ed">add
+authentication subkey for your gpg key</a> since this is the vital step
+for providing ssh authentication support.</p>
+<p>now list your gpg keys with keygrip</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"
+data-results="output drawer"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span> <span class="at">--list-keys</span> <span class="at">--with-keygrip</span></span></code></pre></div>
+<p>copy the <code class="verbatim">sub</code> key with <code
+class="verbatim">[A]</code> sign. in my case it is <code
+class="verbatim">13846241FBFEB7C8661141495B6D99CCBC448BA9</code>. then
+add this key into a file named <code class="verbatim">sshcontrol</code>
+under <code class="verbatim">~/.gnupg</code></p>
+<p>you may also want to read the file contents before overriding it</p>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> ~/.gnupg/sshcontrol</span></code></pre></div>
+<p>then add your keygrip in</p>
+<div class="sourceCode" id="cb3" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> 13846241FBFEB7C8661141495B6D99CCBC448BA9 <span class="op">&gt;</span> ~/.gnupg/sshcontrol</span></code></pre></div>
+<p>verify</p>
+<div class="sourceCode" id="cb4" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> ~/.gnupg/sshcontrol</span></code></pre></div>
+<p>now put the following into your <code
+class="verbatim">~/.zshrc</code> or <code
+class="verbatim">~/.bashrc</code></p>
+<div class="sourceCode" id="cb5" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">unset</span> <span class="va">SSH_AGENT_PID</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">[</span> <span class="st">&quot;</span><span class="va">${gnupg_SSH_AUTH_SOCK_by</span><span class="op">:-</span>0<span class="va">}</span><span class="st">&quot;</span> <span class="ot">-ne</span> <span class="va">$$</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="bu">export</span> <span class="va">SSH_AUTH_SOCK</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$(</span><span class="ex">gpgconf</span> <span class="at">--list-dirs</span> agent-ssh-socket<span class="va">)</span><span class="st">&quot;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span></code></pre></div>
+<p>if you use <code class="verbatim">fish</code> shell then add the
+following into <code
+class="verbatim">~/.config/fish/config.fish</code></p>
+<pre class="fish"><code>set -e SSH_AGENT_PID
+if not set -q gnupg_SSH_AUTH_SOCK_by; or test &quot;$gnupg_SSH_AUTH_SOCK_by&quot; -ne (math $$)
+    set -x SSH_AUTH_SOCK (gpgconf --list-dirs agent-ssh-socket)
+end
+</code></pre>
+<p>add the following into your <code
+class="verbatim">~/.ssh/config</code> file</p>
+<div class="sourceCode" id="cb7" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Match</span> host <span class="pp">*</span> exec <span class="st">&quot;gpg-connect-agent UPDATESTARTUPTTY /bye&quot;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Host</span> <span class="pp">*</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="ex">IdentitiesOnly</span> no</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="ex">IdentityAgent</span> /run/user/1000/gnupg/S.gpg-agent.ssh</span></code></pre></div>
+<p>WARNING: make sure your <code class="verbatim">uid</code> is correct.
+I enter <code class="verbatim">1000</code> above but your user's uid may
+be different if you're setting this on a work machine. get uid of a user
+to check. and replace <code class="verbatim">1000</code> above with
+ouputted uid</p>
+<p>okay now let's verify if our setup works. open a new
+shell/terminal</p>
+<div class="sourceCode" id="cb8" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">$SSH_AUTH_SOCK</span></span></code></pre></div>
+<p>if you see <code class="verbatim">S.gpg-agent.ssh</code> then it
+means it worked!</p>
+<p><a
+href="https://zk.invalid/c83621c2-0123-4b50-b695-e85a1495515d">restart
+ssh service</a> and <a
+href="https://zk.invalid/a83841d8-6b89-464c-aa6f-a55db1918c31">restart/reset
+gpg agent</a></p>
+<p>now you should <a
+href="https://zk.invalid/7e1c0ca7-2915-42a5-9a06-6e742c722876">copy
+public ssh key to another machine</a>. to your other server and try to
+login. it should not ask password anymore</p>
+<p><a href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a></p>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p><a
+href="https://www.youtube.com/watch?v=EJzQBv17il4&amp;pp=ygUOZ3BnIGFzIHNzaCBrZXk%3D">How
+to use your PGP key for SSH authentication - YouTube</a><a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>

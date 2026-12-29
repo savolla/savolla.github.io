@@ -1,0 +1,13 @@
+<ul>
+<li>connect one of the cassandra nodes as root user. example;</li>
+</ul>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cqlsh</span> <span class="va">$CASS_HOST</span> <span class="at">-u</span> <span class="va">$ROOT_USER</span> <span class="at">-p</span><span class="va">$ROOT_PASS</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">ROLE</span> username <span class="kw">with</span> <span class="kw">password</span> <span class="op">=</span> <span class="st">&#39;password&#39;</span> <span class="kw">AND</span> LOGIN <span class="op">=</span> <span class="kw">true</span>;</span></code></pre></div>
+<p>grant all permissions for all keyspaces</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">GRANT</span> <span class="kw">ALL</span> PERMISSIONS <span class="kw">ON</span> <span class="kw">ALL</span> KEYSPACES <span class="kw">TO</span> username;</span></code></pre></div>
+<p>or if you want to create a <strong>read-only</strong> user then</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">GRANT</span> <span class="kw">SELECT</span> <span class="kw">ON</span> <span class="kw">ALL</span> KEYSPACES <span class="kw">TO</span> username;</span></code></pre></div>

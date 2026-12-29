@@ -1,0 +1,3 @@
+<p>example below</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> create configmap bird-adjust-service-app-config <span class="at">--from-file</span><span class="op">=</span>bird-adjust-service.properties <span class="at">--from-file</span><span class="op">=</span>bird-adjust-service.yml <span class="at">-o</span> yaml <span class="at">--dry-run</span><span class="op">=</span>client <span class="kw">|</span> <span class="ex">kubectl</span> diff <span class="at">-f</span> <span class="at">-</span></span></code></pre></div>

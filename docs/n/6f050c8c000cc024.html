@@ -1,0 +1,14 @@
+<ol>
+<li>label each namespace from <a
+href="https://zk.invalid/31ce7455-33a2-4530-969c-d9ec858e8408">pod
+security namespace labels</a>, leaving enforce and warn at <a
+href="https://zk.invalid/321c67f6-6149-4006-bf78-6b054a52021a">privileged</a>
+initially so nobody is blocked.</li>
+<li>roll the labels out cluster-wide, then read the cluster audit logs
+to measure how far the cluster sits from compliance.</li>
+<li>track down who owns the non-compliant workloads and help them fix
+things.</li>
+<li>switch namespaces over to enforcement one at a time, as each team's
+workloads pass.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 206</li></ul>

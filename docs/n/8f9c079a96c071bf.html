@@ -1,0 +1,26 @@
+<ol>
+<li>download the <code>istioctl</code> tool; it is saved to
+<code>.istioctl/bin</code> in the home directory, so add that directory
+to path:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sL</span> https://istio.io/downloadIstioctl <span class="kw">|</span> <span class="fu">sh</span> <span class="at">-</span></span></code></pre></div>
+<ol>
+<li>install <a
+href="https://zk.invalid/9c524433-290b-4fb0-9888-3680a82f45c4">istio</a>
+with the minimal profile:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">istioctl</span> install <span class="at">-y</span> <span class="at">--set</span> profile=minimal</span></code></pre></div>
+<ol>
+<li>check that the <code>istiod</code> <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+in the <code>istio-system</code> namespace is ready; it runs the <a
+href="https://zk.invalid/96133d35-5406-459b-9af1-1abb5534114d">controllers</a>
+that manage the <a
+href="https://zk.invalid/11f52160-2332-4320-9257-3adbbfb16434">gateway
+api</a> resources:</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> get pods <span class="at">-n</span> istio-system</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 427</li></ul>

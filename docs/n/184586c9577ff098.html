@@ -1,0 +1,15 @@
+<p>in <code class="verbatim">packages.el</code></p>
+<pre class="elisp"><code>(package! d2-mode)
+(package! ob-d2 :recipe (:host github :repo &quot;dmacvicar/ob-d2&quot;))
+</code></pre>
+<p>in <code class="verbatim">config.el</code></p>
+<pre class="elisp"><code>(use-package! d2-mode
+  :mode &quot;\\.d2\\&#39;&quot;
+  :config
+  ;; only needed if d2 isn&#39;t on PATH
+  ;; (setq d2-location &quot;/usr/local/bin/d2&quot;)
+  )
+</code></pre>
+<p><a
+href="https://zk.invalid/d4865625-f08a-4b1f-bfe2-922931bbc635">refresh
+doom emacs</a></p>

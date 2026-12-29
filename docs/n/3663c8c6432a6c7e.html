@@ -1,0 +1,5 @@
+<p>the most basic network plug-in, provided by kubernetes natively out
+of the box. it gives pods a linux bridge, <code>cbr0</code>, with a
+virtual ethernet pair each, and pods get their ips from a pod cidr range
+distributed across the cluster nodes. for example, a cluster started
+without any third-party cni runs on kubenet.</p>

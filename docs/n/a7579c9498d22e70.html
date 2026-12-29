@@ -1,0 +1,9 @@
+<p>kubernetes cannot make decisions about resources it has no knowledge
+of, and the advertised <a
+href="https://zk.invalid/f745d4b8-d79c-4711-bc6c-258e737e9c04">gpu</a>
+resource is coarse: it exposes only the number of gpu cores, omitting
+the threads that can run per core and which bus a gpu is on, so gpus may
+run below capacity and <a
+href="https://zk.invalid/112817af-05cd-4568-b9ab-9ccfdb408f1a">jobs</a>
+that need the same bus or memory are not placed with that in mind.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 265</li></ul>

@@ -1,0 +1,44 @@
+<h1 id="for-pure-public-ssh-key">for pure public ssh key</h1>
+<pre class="shell"><code>ssh-copy-id -i ~/.ssh/id_rsa.pub USER@REMOTE_MACHINE_IP
+</code></pre>
+<h1 id="for-gpg-a-public-key">for GPG [A] public key</h1>
+<p>or if you use GPG Auth key for authentication then you should
+manually add your public key</p>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh-add</span> <span class="at">-L</span></span></code></pre></div>
+<p>you see my public key above. now copy the whole thing and ssh into
+your server with password. then open up <code
+class="verbatim">~/.ssh/authorized_keys</code> file and paste it in</p>
+<div class="sourceCode" id="cb3" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ~/.ssh/authorized_keys</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ssh-ed25519</span> AAAAC3NzaC1lZDI1NTE5AAAAIOwkFa1MZm4v+rBuVO7YhCuSGMa0FlYT7h4oMHrnYtUT <span class="er">(</span><span class="ex">none</span><span class="kw">)</span></span></code></pre></div>
+<p><a
+href="https://zk.invalid/c83621c2-0123-4b50-b695-e85a1495515d">restart
+ssh service</a> and logout. then connect to that server via <code
+class="verbatim">ssh</code></p>
+<h1 id="modhex">MODHEX</h1>
+<div class="REVIEW_DATA drawer">
+<table>
+<thead>
+<tr>
+<th>position</th>
+<th>ease</th>
+<th>box</th>
+<th>interval</th>
+<th>due</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>front</td>
+<td>2.50</td>
+<td>2</td>
+<td>1.00</td>
+<td>2026-07-04T20:27:20Z</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>16 character alphabet. "cbdefghijklnrtuv" that is identical on all
+keyboard layouts. safe to use with yubikey static passwords</p>

@@ -1,0 +1,17 @@
+<ol>
+<li>check whether the cluster already knows the <a
+href="https://zk.invalid/11f52160-2332-4320-9257-3adbbfb16434">gateway
+api</a> resources:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> get crd gateways.gateway.networking.k8s.io</span></code></pre></div>
+<ol>
+<li>if the command reports a notfound error, install the <a
+href="https://zk.invalid/2f54dd7d-1aec-492a-b1f9-8067e68022c3">crds</a>;
+the <code>-k</code> option processes the manifests through <a
+href="https://zk.invalid/ab58ab2f-8763-43f4-a551-c0a32034391c">kustomize</a>
+before applying them:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> apply <span class="at">-k</span> github.com/kubernetes-sigs/gateway-api/config/crd/experimental</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 426</li></ul>

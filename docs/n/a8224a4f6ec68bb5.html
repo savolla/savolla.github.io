@@ -1,0 +1,6 @@
+<p>with <code>imagePullPolicy: Always</code>, a container that restarts
+pulls its image again, so pushing a fixed image under the same tag heals
+a failing container without recreating the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>,
+because the updated image is pulled before the restart.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 182</li></ul>

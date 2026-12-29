@@ -1,0 +1,27 @@
+<p>(you may want to <a
+href="https://zk.invalid/5d35e80f-5b3d-4963-8752-acc105209589">import
+gpg public key into your keyring</a> first but I'm not really sure) plug
+your yubikey</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span> <span class="at">--card-status</span></span></code></pre></div>
+<blockquote>
+<p>This does two things: verifies GPG can see the card, and
+automatically creates the secret key stubs on your machine that point to
+the YubiKey. After this, gpg –list-secret-keys should show your keys
+with a &gt; marker (meaning "key is on card"):<a href="#fn1"
+class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</blockquote>
+<p><a
+href="https://zk.invalid/18a5b9f6-9c34-4ba9-988b-9bfae4cfb066">trust a
+gpg key</a> for your key on yubikey</p>
+<h1 id="footnotes">Footnotes</h1>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p><a
+href="https://claude.ai/chat/10db9c11-2a42-4596-843d-251a3fd722be">https://claude.ai/chat/10db9c11-2a42-4596-843d-251a3fd722be</a>
+:gpg:yubikey:@zettel:<sub>method</sub>:<a href="#fnref1"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>

@@ -1,0 +1,21 @@
+<ul>
+<li><p><a
+href="https://zk.invalid/300bac5e-adff-4b22-a43b-fbbc74633edd">get gpg
+key id</a> first and copy it</p></li>
+<li><p>add the key id you just copied into the <code
+class="verbatim">&lt;KEY_ID&gt;</code> below</p></li>
+</ul>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.signingkey <span class="op">&lt;</span>KEY_ID<span class="op">&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> gpg.program gpg</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> commit.gpgSign true   <span class="co"># auto-sign every commit</span></span></code></pre></div>
+<p>add this into your <code class="verbatim">fish</code> config</p>
+<pre class="fish"><code>set -x GPG_TTY (tty)
+</code></pre>
+<p>or if you're a dinosaur use these</p>
+<div class="sourceCode" id="cb3" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Add to your ~/.bashrc or ~/.zshrc</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">GPG_TTY</span><span class="op">=</span><span class="va">$(</span><span class="fu">tty</span><span class="va">)</span></span></code></pre></div>
+<p>now commit normally and <a
+href="https://zk.invalid/ec9f86ff-b5a5-4756-be5a-8953d29879de">show
+signature of a git commit</a> to verify it worked</p>

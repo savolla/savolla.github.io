@@ -1,0 +1,47 @@
+<ul>
+<li>State "DOING" from "TODO" [2025-12-28 Sun 00:17]</li>
+</ul>
+<p>create separate context tags for your personal and work tasks. I did
+it like @w and @p. then you can create a new org-agenda view for these
+tags. see the example below</p>
+<div class="sourceCode" id="cb1" data-org-language="emacs-lisp"><pre
+class="sourceCode commonlisp"><code class="sourceCode commonlisp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>(<span class="kw">setq</span> org-agenda-custom-commands</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>      &#39;(</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>        (<span class="st">&quot;p&quot;</span> <span class="st">&quot;personal agenda&quot;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>         ((todo <span class="st">&quot;DOING|NEXT|WAIT&quot;</span> ((org-agenda-overriding-header <span class="st">&quot; 󱌣  Currently Working (personal)&quot;</span>)))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>          (agenda <span class="st">&quot;&quot;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                  ((org-agenda-overriding-header <span class="st">&quot;&quot;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                   (org-agenda-start-day <span class="st">&quot;0d&quot;</span>) <span class="co">; start from today</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>                   (org-agenda-span <span class="dv">1</span>) <span class="co">; display 2 weeks</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                   (org-deadline-warning-days <span class="dv">14</span>) <span class="co">; remind upcoming deadlines before 2 weeks</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>                   ))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>          (todo <span class="st">&quot;LATER&quot;</span> ((org-agenda-overriding-header <span class="st">&quot;</span><span class="sc">\n</span><span class="st">KANBAN&quot;</span>)))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>          (todo <span class="st">&quot;TODO&quot;</span> ((org-agenda-overriding-header <span class="st">&quot; &quot;</span>)))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>          (todo <span class="st">&quot;NEXT&quot;</span> ((org-agenda-overriding-header <span class="st">&quot; &quot;</span>)))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>          (todo <span class="st">&quot;DOING&quot;</span> ((org-agenda-overriding-header <span class="st">&quot; &quot;</span>)))</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>          (todo <span class="st">&quot;WAIT&quot;</span> ((org-agenda-overriding-header <span class="st">&quot; &quot;</span>)))</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>          (todo <span class="st">&quot;DONE&quot;</span> ((org-agenda-overriding-header <span class="st">&quot; &quot;</span>)))</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>          (todo <span class="st">&quot;CANCEL&quot;</span> ((org-agenda-overriding-header <span class="st">&quot; &quot;</span>)))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>          )</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>         ((org-agenda-tag-filter-preset &#39;(<span class="st">&quot;+@p&quot;</span>))))</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        (<span class="st">&quot;w&quot;</span> <span class="st">&quot;work agenda&quot;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>         ((todo <span class="st">&quot;DOING|NEXT|WAIT&quot;</span> ((org-agenda-overriding-header <span class="st">&quot; 󱌣  Currently Working (personal)&quot;</span>)))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>          (agenda <span class="st">&quot;&quot;</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>                  ((org-agenda-overriding-header <span class="st">&quot;&quot;</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>                   (org-agenda-start-day <span class="st">&quot;0d&quot;</span>) <span class="co">; start from today</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>                   (org-agenda-span <span class="dv">1</span>) <span class="co">; display 2 weeks</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>                   (org-deadline-warning-days <span class="dv">14</span>) <span class="co">; remind upcoming deadlines before 2 weeks</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>                   ))</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>          (todo <span class="st">&quot;LATER&quot;</span> ((org-agenda-overriding-header <span class="st">&quot;</span><span class="sc">\n</span><span class="st">KANBAN&quot;</span>)))</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>          (todo <span class="st">&quot;TODO&quot;</span> ((org-agenda-overriding-header <span class="st">&quot; &quot;</span>)))</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>          (todo <span class="st">&quot;NEXT&quot;</span> ((org-agenda-overriding-header <span class="st">&quot; &quot;</span>)))</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>          (todo <span class="st">&quot;DOING&quot;</span> ((org-agenda-overriding-header <span class="st">&quot; &quot;</span>)))</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>          (todo <span class="st">&quot;WAIT&quot;</span> ((org-agenda-overriding-header <span class="st">&quot; &quot;</span>)))</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>          (todo <span class="st">&quot;DONE&quot;</span> ((org-agenda-overriding-header <span class="st">&quot; &quot;</span>)))</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>          (todo <span class="st">&quot;CANCEL&quot;</span> ((org-agenda-overriding-header <span class="st">&quot; &quot;</span>))))</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>         ((org-agenda-tag-filter-preset &#39;(<span class="st">&quot;+@w&quot;</span>))))</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>        ))</span></code></pre></div>
+<p>I know it's a little bit ugly but it works. you can also crete a new
+view without any tag filter if you want to see all of your tasks in a
+separate view</p>

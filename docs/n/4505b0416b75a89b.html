@@ -1,0 +1,14 @@
+<p>checking other <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">services</a>
+in a <a
+href="https://zk.invalid/cbc28efb-3622-46e5-a1af-f951b188a8d5">readiness
+probe</a> is risky: a momentary network problem can fail the probe in
+every <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+at once, leaving the service with no <a
+href="https://zk.invalid/28429e36-cee9-4aae-aad2-8ecb320737d8">endpoints</a>,
+and pods only come back after the probe periods and thresholds have
+played out — potentially dozens of seconds. the probe must also get a
+response within <code>timeoutSeconds</code>, which defaults to a single
+second. rule of thumb: test only dependencies inside the same pod.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 390</li></ul>

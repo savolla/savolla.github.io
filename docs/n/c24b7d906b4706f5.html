@@ -1,0 +1,15 @@
+<ol>
+<li>write the binding from <a
+href="https://zk.invalid/f532f754-22a4-4c51-ab2b-ef178976b4f6">rolebinding
+manifest</a>, pointing <code>metadata.namespace</code> and the subject
+at the target namespace and user.</li>
+<li>create it:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> create <span class="at">-f</span> role-binding.yaml</span></code></pre></div>
+<ol>
+<li>reuse the same binding for other namespaces by updating its
+namespace field; if the user has no other role bindings, the namespace
+is the only part of the cluster the user can access.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 49</li></ul>

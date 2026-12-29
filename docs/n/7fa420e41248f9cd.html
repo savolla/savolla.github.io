@@ -1,0 +1,28 @@
+<p><a
+href="https://zk.invalid/5e92cade-a4f8-468d-b64e-be6c5eb5e070">set/change
+gcp project/context</a> to your project first</p>
+<div class="sourceCode" id="cb1" data-results="output file"
+data-file="(format-time-string &quot;~/project/kartaca/hopi/logs/gcp/gcp-logs-%Y%m%d-%H%M%S.json&quot;)"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env bash</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="va">DATE_START</span><span class="op">=</span><span class="st">&quot;2026-10-30&quot;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="va">DATE_END</span><span class="op">=</span><span class="st">&quot;2026-10-30&quot;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="va">HOUR_START</span><span class="op">=</span><span class="st">&quot;15:26:00&quot;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="va">HOUR_END</span><span class="op">=</span><span class="st">&quot;15:32:00&quot;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="va">DEPLOYMENT</span><span class="op">=</span><span class="st">&quot;bird-ai-assistant&quot;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="va">NAMESPACE</span><span class="op">=</span><span class="st">&quot;default&quot;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="va">TZ_LOCAL</span><span class="op">=</span><span class="st">&quot;Europe/Istanbul&quot;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="va">TS_START</span><span class="op">=</span><span class="va">$(</span><span class="fu">date</span> <span class="at">-u</span> <span class="at">-d</span> <span class="st">&quot;TZ=</span><span class="dt">\&quot;</span><span class="va">${TZ_LOCAL}</span><span class="dt">\&quot;</span><span class="st"> </span><span class="va">${DATE_START}</span><span class="st"> </span><span class="va">${HOUR_START}</span><span class="st">&quot;</span> +<span class="st">&quot;%Y-%m-%dT%H:%M:%SZ&quot;</span><span class="va">)</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="va">TS_END</span><span class="op">=</span><span class="va">$(</span><span class="fu">date</span> <span class="at">-u</span> <span class="at">-d</span> <span class="st">&quot;TZ=</span><span class="dt">\&quot;</span><span class="va">${TZ_LOCAL}</span><span class="dt">\&quot;</span><span class="st"> </span><span class="va">${DATE_END}</span><span class="st"> </span><span class="va">${HOUR_END}</span><span class="st">&quot;</span> +<span class="st">&quot;%Y-%m-%dT%H:%M:%SZ&quot;</span><span class="va">)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="ex">gcloud</span> logging read <span class="dt">\</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;resource.type=</span><span class="dt">\&quot;</span><span class="st">k8s_container</span><span class="dt">\&quot;</span><span class="st"> AND</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="st">   resource.labels.namespace_name=</span><span class="dt">\&quot;</span><span class="va">${NAMESPACE}</span><span class="dt">\&quot;</span><span class="st"> AND</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="st">   resource.labels.container_name=</span><span class="dt">\&quot;</span><span class="va">${DEPLOYMENT}</span><span class="dt">\&quot;</span><span class="st"> AND</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="st">   timestamp&gt;=</span><span class="dt">\&quot;</span><span class="va">${TS_START}</span><span class="dt">\&quot;</span><span class="st"> AND</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="st">   timestamp&lt;=</span><span class="dt">\&quot;</span><span class="va">${TS_END}</span><span class="dt">\&quot;</span><span class="st">&quot;</span> <span class="dt">\</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">--order</span><span class="op">=</span>asc <span class="dt">\</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">--format</span><span class="op">=</span>json</span></code></pre></div>

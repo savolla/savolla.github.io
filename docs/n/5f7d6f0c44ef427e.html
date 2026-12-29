@@ -1,0 +1,13 @@
+<ul>
+<li><p>make sure you first <a
+href="https://zk.invalid/25815003-c199-444b-8075-4afdb8ee8336">update
+nix channels</a></p></li>
+<li><p>no flakes</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> nixos-rebuild switch <span class="at">--install-bootloader</span> <span class="at">-I</span> nixos-config=./configuration.nix <span class="at">--upgrade</span></span></code></pre></div></li>
+<li><p>with flakes</p>
+<p><em>note that <code class="verbatim">.#xkarna</code> is my own
+flake</em></p>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> nixos-rebuild switch <span class="at">--flake</span> .#xkarna <span class="at">--impure</span> <span class="at">--install-bootloader</span></span></code></pre></div></li>
+</ul>

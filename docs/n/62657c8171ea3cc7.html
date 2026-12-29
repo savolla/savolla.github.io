@@ -1,0 +1,23 @@
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>&quot;There was a problem parsing the package&quot; usually means the APK file itself is bad or incompatible, not that something is wrong with your tablet. Here are the likely causes, most probable first.</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>**1. Corrupted or incomplete download (most common)**</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Check the file size against what the download page lists. If it&#39;s much smaller, or only a few KB, the download is broken, or you saved an HTML error page named <span class="in">`.apk`</span>.</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Delete it and re-download, preferably in Chrome rather than a download manager. If you transferred it from a PC, copy it again.</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>If the site lists a checksum (SHA256), verify it on your PC before transferring.</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>**2. Wrong build for your device**</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The Tab S6 Lite should be 64-bit ARM, so <span class="in">`arm64-v8a`</span> is normally correct. A few Samsung devices run a 32-bit Android userspace on 64-bit chips, though. If a fresh download still fails, try the <span class="in">`armeabi-v7a`</span> build. You can confirm your device&#39;s architecture with a free app like &quot;Droid Hardware Info&quot;.</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The number in the filename (<span class="in">`-35`</span>) is the Android API level the build targets. If your tablet is on an older Android version, try a build with a lower number, such as <span class="in">`-29`</span>. Those builds are also the ones to use if you want to run external programs from within Emacs on Android 10+. Check your version under Settings → About tablet → Software information.</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>**3. Install-source issues**</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Open the APK from the Files app (My Files) rather than from the browser&#39;s download notification. Allow &quot;Install unknown apps&quot; for whichever app you&#39;re opening it from when prompted.</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>If you previously installed a different Emacs build signed with another key, uninstall it first.</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>**4. Samsung-specific**</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Turn off **Auto Blocker** (Settings → Security and privacy → Auto Blocker) if it&#39;s on. It can block sideloaded APKs.</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>**5. If the page offered other formats**</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Make sure you downloaded the <span class="in">`.apk`</span> and not an <span class="in">`.aab`</span> or a zipped package.</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>If it still fails after a clean re-download, tell me the file size you got, your Android version, and where you downloaded it from, and I can narrow it down further.</span></code></pre></div>

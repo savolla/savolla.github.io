@@ -1,0 +1,10 @@
+<p>cross-zone traffic can be slower and costlier than traffic inside a
+zone, so a <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+should prefer <a
+href="https://zk.invalid/28429e36-cee9-4aae-aad2-8ecb320737d8">endpoints</a>
+in its own zone and only rarely forward requests across zones.
+kubernetes implements this as topology-aware traffic routing: every
+endpoint of an <code>EndpointSlice</code> gets hints naming the zones
+that may consume it.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 381</li></ul>

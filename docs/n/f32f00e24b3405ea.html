@@ -1,0 +1,7 @@
+<ul>
+<li><p>this happens when your virtual machines on proxmox occupy more
+storage than the lvm-thin has to offer</p></li>
+<li><p>open up your proxmox shell and issue</p>
+<pre class="shell"><code>lvconvert --repair pve/data
+</code></pre></li>
+</ul>

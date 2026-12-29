@@ -1,0 +1,12 @@
+<p>to create the certificate and private key for a <a
+href="https://zk.invalid/ddf86411-9105-4f45-ae1b-042b8de5db70">tls</a>
+<a
+href="https://zk.invalid/c3cbf3b8-c485-4def-b9a2-7e3d4086e1ba">secret</a>,
+generate a self-signed certificate and key in one step with
+<code>openssl</code>:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">openssl</span> req <span class="at">-x509</span> <span class="at">-newkey</span> rsa:2048 <span class="at">-keyout</span> example.key <span class="at">-out</span> example.crt <span class="dt">\</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-sha256</span> <span class="at">-days</span> 7300 <span class="at">-nodes</span> <span class="dt">\</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-subj</span> <span class="st">&#39;/CN=*.example.com&#39;</span> <span class="dt">\</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-addext</span> <span class="st">&#39;subjectAltName = DNS:*.example.com&#39;</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 411</li></ul>

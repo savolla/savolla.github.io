@@ -1,0 +1,44 @@
+<ul>
+<li><p>uncomment <code class="verbatim">emms</code> option in <code
+class="verbatim">init.el</code></p></li>
+<li><p>add the following configuration under <code
+class="verbatim">config.el</code></p>
+<pre class="elisp"><code>(after! emms
+  (require &#39;emms-setup)
+  (require &#39;emms-player-mpd)
+  (emms-all)
+  (setq emms-player-list &#39;(emms-player-mpd))
+  (add-to-list &#39;emms-info-functions &#39;emms-info-mpd)
+
+  ;; mpd settings (make sure it matches your mpd.conf exactly)
+  (setq emms-player-mpd-server-name &quot;localhost&quot;)
+  (setq emms-player-mpd-server-port &quot;6600&quot;)
+  (setq emms-player-mpd-music-directory &quot;~/resource/music&quot;)
+
+  ;; connect to mpd
+  (emms-player-mpd-connect)
+
+  ;; setup caching mechanism to prevent running mpd sync on every emacs startup
+  (setq emms-cache-file (expand-file-name &quot;emms/cache&quot; doom-cache-dir))
+  (emms-cache 1)
+  (emms-cache-restore)
+  )
+</code></pre></li>
+<li><p><a
+href="https://zk.invalid/d4865625-f08a-4b1f-bfe2-922931bbc635">refresh
+doom emacs</a></p></li>
+<li><p><a
+href="https://zk.invalid/9b3d1e49-1828-4e73-b85f-906105658209">restart
+doom emacs</a></p></li>
+<li><p>run the following commands (you only need to do this once. the
+cache will do the job later)</p>
+<pre class="elisp"><code>emms-player-mpd-connect
+emms-player-mpd-update-all
+</code></pre></li>
+<li><p>now import all the tracks from mpd to emms</p>
+<pre class="elisp"><code>emms-cache-set-from-mpd-all
+</code></pre></li>
+<li><p>now open the music list with <code
+class="verbatim">emms-browser</code> then press <code
+class="verbatim">b 1</code></p></li>
+</ul>

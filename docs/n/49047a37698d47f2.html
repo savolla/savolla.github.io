@@ -1,0 +1,6 @@
+<p>the api server never invokes validating or mutating webhooks for
+requests about a <code>ValidatingWebhookConfiguration</code> or
+<code>MutatingWebhookConfiguration</code> object itself. this guard
+prevents a webhook from locking itself out and stranding the cluster in
+an unrecoverable state.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 303</li></ul>

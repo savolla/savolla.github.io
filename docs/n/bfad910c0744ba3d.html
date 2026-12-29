@@ -1,0 +1,32 @@
+<ul>
+<li><p><a
+href="https://zk.invalid/b1fc40ff-77c1-41b3-afa4-efa6a020a8be">check
+allocated ephemeral storage in openshift cluster</a> (confirm it's low
+or 0)</p></li>
+<li><p><a
+href="https://zk.invalid/989621d5-7bbd-4898-8616-df23d7d8db11">connect
+to crc openshift container vm via ssh</a> and do <code
+class="verbatim">df -h</code>.</p></li>
+<li><p>look for the <code class="verbatim">/sysroot</code> partition. if
+it's low then</p></li>
+<li><p>stop openshift cluster if it's running</p></li>
+<li><p>navigate to <code
+class="verbatim">/home/your_username/.crc/machines/crc</code></p></li>
+<li><p><a
+href="https://zk.invalid/c94a486e-406a-478a-8d74-3b2c5406fe3e">resize
+qcow2 image size</a> of <code class="verbatim">crc.qcow2</code> to
+20G</p></li>
+<li><p>run/open/start openshift. it will automatically resize the
+/sysroot partition. if it doesn't</p></li>
+<li><p><a
+href="https://zk.invalid/989621d5-7bbd-4898-8616-df23d7d8db11">connect
+to crc openshift container vm via ssh</a> again</p>
+<pre class="shell"><code>df -h # find the /sysroot partition (in my case it&#39;s /dev/vda4)
+sudo growpart /dev/vda 4
+sudo xfs_growfs /
+</code></pre></li>
+<li><p><a
+href="https://zk.invalid/b1fc40ff-77c1-41b3-afa4-efa6a020a8be">check
+allocated ephemeral storage in openshift cluster</a> and confirm it is
+non 0</p></li>
+</ul>

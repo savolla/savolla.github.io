@@ -1,0 +1,17 @@
+<p>kubernetes has no functionality for creating <a
+href="https://zk.invalid/112817af-05cd-4568-b9ab-9ccfdb408f1a">jobs</a>
+from templates, so when several similar jobs differ in only one value,
+keep one template manifest with a placeholder and render it outside
+kubernetes:</p>
+<ol>
+<li>write the job manifest with a placeholder such as
+<code>__MONTH__</code> in the job name and in the environment variable
+value.</li>
+<li>render the template once per value and apply each result:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> month <span class="kw">in</span> <span class="dt">{</span><span class="dv">1</span><span class="dt">..</span><span class="dv">12</span><span class="dt">}</span><span class="kw">;</span> <span class="cf">do</span> <span class="dt">\</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sed</span> <span class="at">-e</span> <span class="st">&quot;s/__MONTH__/</span><span class="va">$month</span><span class="st">/g&quot;</span> job.aggregate-responses-2020.tmpl.yaml <span class="dt">\</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">|</span> <span class="ex">kubectl</span> apply <span class="at">-f</span> <span class="at">-</span> <span class="kw">;</span> <span class="dt">\</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">done</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 616</li></ul>

@@ -1,0 +1,16 @@
+<p>standardizing on <a
+href="https://zk.invalid/4aa4c35b-4203-4744-8626-d9baf789024e">prometheus</a>
+across many clusters and teams would otherwise mean creating and
+maintaining <a
+href="https://zk.invalid/aa9c6da4-b8fd-4ebd-a8ba-12b95b554bca">deployment</a>,
+<a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>,
+and <a
+href="https://zk.invalid/d0726241-09a8-472d-b6c7-73f264f0fd13">ingress</a>
+objects plus versions, persistence, retention, and replicas for each
+cluster. instead, install prometheus-operator: it extends the api with
+the prometheus, servicemonitor, prometheusrule, and alertmanager <a
+href="https://zk.invalid/273a075f-49ed-4a7c-922f-fb143d483f21">kinds</a>,
+so a whole prometheus deployment is described by a few objects managed
+with <code>kubectl</code> like any other api object.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 233</li></ul>

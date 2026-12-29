@@ -1,0 +1,20 @@
+<p>when a <a
+href="https://zk.invalid/3b12bae3-f777-41e9-adb3-cd4a38b61a6a">replicaset</a>
+is scaled down, kubernetes does not delete <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+at random; it removes the least valuable ones first, in this order:</p>
+<ol>
+<li>pods that have not been placed on a <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+yet</li>
+<li>pods in an unknown phase</li>
+<li>pods failing to become ready</li>
+<li>pods with a smaller deletion cost</li>
+<li>pods sharing nodes with more sibling replicas</li>
+<li>pods ready for less time</li>
+<li>pods that restarted their containers more often</li>
+<li>pods that came into existence later</li>
+</ol>
+<p>the intent: unscheduled and defective pods go first while
+well-functioning ones are left alone.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 474</li></ul>

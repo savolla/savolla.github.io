@@ -1,0 +1,12 @@
+<p>when the <a
+href="https://zk.invalid/29058323-73b6-4694-9b39-ed0fe9615dfa">cronjob</a>
+<a
+href="https://zk.invalid/96133d35-5406-459b-9af1-1abb5534114d">controller</a>
+comes back online after a long outage and no start deadline is set, it
+immediately creates all the <a
+href="https://zk.invalid/112817af-05cd-4568-b9ab-9ccfdb408f1a">jobs</a>
+it missed — unless it detects more than 100 missed jobs, in which case
+it creates none and generates a <code>TooManyMissedTimes</code> <a
+href="https://zk.invalid/c0c932ec-7485-4caf-8381-b3d1eb322b33">event</a>.
+setting <code>startingDeadlineSeconds</code> prevents this.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 640</li></ul>

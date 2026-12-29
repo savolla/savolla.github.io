@@ -1,0 +1,5 @@
+<p>a probe that runs only while a container is starting, configured
+leniently for a slow start; once it succeeds, the other probes take
+over. for example, a container with a startup probe and a readiness
+probe only begins counting the readiness probe's initial delay after the
+startup probe has succeeded.</p>

@@ -1,0 +1,7 @@
+<p>a route kind of the gateway api that matches only on the destination
+hostname: its rules carry no path or header conditions even when the
+underlying protocol is http, and each rule names a backend with an
+optional weight, so traffic can still be split across backends. for
+example, a tlsroute attached to a gateway listener that passes tls
+through forwards traffic to a backend selected by hostname and
+weight.</p>

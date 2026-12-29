@@ -1,0 +1,25 @@
+<p>add log forwarding and storage to the monitoring namespace with the
+loki-stack chart:</p>
+<ol>
+<li>add the <a
+href="https://zk.invalid/20e629b9-fc29-4853-8f67-e85e443e24ee">grafana</a>
+chart repository and update it:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">helm</span> repo add grafana https://grafana.github.io/helm-charts</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">helm</span> repo update</span></code></pre></div>
+<ol>
+<li>install the stack:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">helm</span> upgrade <span class="at">--install</span> loki <span class="at">--namespace</span><span class="op">=</span>monitoring grafana/loki-stack</span></code></pre></div>
+<ol>
+<li>confirm that the <a
+href="https://zk.invalid/880c4668-5ee5-42bd-ab58-a419a2a39747">loki</a>
+and promtail <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+are running:</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> get pods <span class="at">-n</span> monitoring</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 77</li></ul>

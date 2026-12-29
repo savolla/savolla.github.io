@@ -1,0 +1,12 @@
+<ul>
+<li><p>emacs gives us an opportunity for auto reverting files that are
+inside a particular directory</p></li>
+<li><p>we need to add a new file inside the directory called <code
+class="verbatim">.dir-locals.el</code></p></li>
+<li><p>then adding the following inside</p>
+<pre class="elisp"><code>((nil . ((eval . (auto-revert-mode 1)))))
+</code></pre></li>
+<li><p>now when you do <code class="verbatim">M-x find-file</code> and
+open files from that directory, only those buffers will have auto-revert
+mode enabled</p></li>
+</ul>

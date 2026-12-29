@@ -1,0 +1,25 @@
+<p>so you saw someone included their own GPG Public key on their website
+just like <a
+href="https://zk.invalid/7b1cccce-0bf7-4776-af94-c169c24656df">My GPG
+Public Key</a>. you want to import that key into your keyring for the
+future. here are the steps;</p>
+<ul>
+<li>copy that entire block including those <code
+class="verbatim">BEGIN</code> and <code class="verbatim">END</code>
+separators</li>
+<li>save this key into a file (notice the <code
+class="verbatim">.asc</code> extension)</li>
+</ul>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">vim</span> savolla.asc</span></code></pre></div>
+<ul>
+<li>import into your keyring like the following</li>
+</ul>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span> <span class="at">--import</span> savolla.asc</span></code></pre></div>
+<p>you should see a similar output</p>
+<pre class="ascii"><code>gpg: key ABCDEF1234567890: public key &quot;Kuzey Koç (savolla) &lt;kuzey.koc7991@gmail.com&gt;&quot; imported
+</code></pre>
+<p>now you can <a
+href="https://zk.invalid/c9794783-d013-4748-a90e-9c82f17fd5cb">encrypt
+files with gpg</a> for this recepient</p>

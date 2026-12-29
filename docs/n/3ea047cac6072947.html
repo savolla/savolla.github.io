@@ -1,0 +1,19 @@
+<ol>
+<li>create a selector-less <code>Service</code> from <a
+href="https://zk.invalid/ae0219d8-938a-4a85-9b89-62da4a52fd0f">selector-less
+service manifest</a>; no <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+match, so kubernetes performs no load balancing.</li>
+<li>create an <code>Endpoints</code> object whose name matches the <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+and whose <code>addresses</code> hold the external resource's ip and
+port, following <a
+href="https://zk.invalid/ef5a47ea-a625-465c-9109-ea4ec10bec0c">endpoints
+object manifest</a>.</li>
+<li>reference the service by its <a
+href="https://zk.invalid/b3b6a688-6d11-4209-9990-21c6b5f1b049">dns</a>
+name from pods; the cluster dns server translates the lookup to the
+external address, so the application never learns the service runs
+outside the cluster.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 243</li></ul>

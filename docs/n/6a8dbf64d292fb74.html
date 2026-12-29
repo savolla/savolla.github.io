@@ -1,0 +1,5 @@
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> cp ./config.yaml pod/<span class="va">${POD_NAME}</span>:/app/config.yaml <span class="at">-n</span> <span class="va">${NAMESPACE}</span></span></code></pre></div>
+<p>if pod has multiple containers</p>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> cp ./config.yaml pod/<span class="va">${POD_NAME}</span>:/app/config.yaml <span class="at">-n</span> <span class="va">${NAMESPACE}</span> <span class="at">-c</span> <span class="va">${CONTAINER}</span></span></code></pre></div>

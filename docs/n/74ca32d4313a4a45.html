@@ -1,0 +1,13 @@
+<ul>
+<li>login to your server as a normal user</li>
+<li>edit <code class="verbatim">/etc/ssh/sshd_config</code> file</li>
+<li>uncomment <code
+class="verbatim">PermitRootLogin prohibit-password</code></li>
+<li>replace the line with <code
+class="verbatim">PermitRootLogin yes</code></li>
+<li>save an exit the file</li>
+<li>restart ssh service by <code
+class="verbatim">sudo systemctl restart ssh.service</code></li>
+<li>now you can login as <code class="verbatim">root</code> from another
+machine</li>
+</ul>

@@ -1,0 +1,11 @@
+<ul>
+<li><p>non-flake way</p>
+<pre class="shell"><code>nix-channel --update
+home-manager swtich
+</code></pre></li>
+<li><p>if you're using flakes then</p>
+<pre class="shell"><code>cd /path/to/your/flake.nix
+nix flake update
+home-manager switch --flake .#fiat --impure
+</code></pre></li>
+</ul>

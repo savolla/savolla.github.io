@@ -1,0 +1,26 @@
+<ul>
+<li><p>update ubuntu</p>
+<pre class="shell"><code>sudo apt update
+sudo apt upgrade -y
+</code></pre></li>
+<li><p>install necessary tools</p>
+<pre class="shell"><code>apt install curl gpg -y
+</code></pre></li>
+<li><p>install openjdk 11</p>
+<pre class="shell"><code>sudo apt install openjdk-11-jdk -y
+</code></pre></li>
+<li><p>verify java installation</p>
+<pre class="shell"><code>java -version
+</code></pre></li>
+<li><p>add cassandra repo keys</p>
+<pre class="shell"><code>curl https://downloads.apache.org/cassandra/KEYS | sudo gpg --dearmor -o /usr/share/keyrings/cassandra.gpg
+</code></pre></li>
+<li><p>add the repository to sources list</p>
+<pre class="shell"><code>echo &quot;deb [signed-by=/etc/apt/keyrings/apache-cassandra.asc] https://debian.cassandra.apache.org 50x main&quot; | sudo tee -a /etc/apt/sources.list.d/cassandra.sources.list \
+     deb https://debian.cassandra.apache.org 50x main
+</code></pre></li>
+<li><p>install cassandra</p>
+<pre class="shell"><code>sudo apt update
+sudo apt install cassandra -y
+</code></pre></li>
+</ul>

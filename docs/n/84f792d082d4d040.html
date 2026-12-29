@@ -1,0 +1,14 @@
+<p>the strategy field of a <a
+href="https://zk.invalid/aa9c6da4-b8fd-4ebd-a8ba-12b95b554bca">deployment</a>
+decides how <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+get replaced when the pod template changes. recreate tears the whole old
+set down at once and builds the new set once the old containers have
+finished, leaving a short gap with no <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+— the right choice when old and new versions can't run side by side and
+downtime is tolerable. rollingupdate swaps pods one after another,
+removing the next old pod only once its replacement is ready, so the
+service keeps running through the upgrade; it is the default, and unlike
+recreate it lets you configure how many pods are swapped at a time.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 497</li></ul>

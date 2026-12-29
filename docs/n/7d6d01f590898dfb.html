@@ -1,0 +1,5 @@
+<pre class="shell"><code>nix-channel --add https://github.com/nix-community/nixGL/archive/main.tar.gz nixgl &amp;&amp; nix-channel --update
+nix-env -iA nixgl.auto.nixGLDefault
+nix-env -iA nixpkgs.qutebrowser
+nixGL qutebrowser
+</code></pre>

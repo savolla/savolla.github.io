@@ -1,0 +1,16 @@
+<p>with pass-through, the client's <a
+href="https://zk.invalid/ddf86411-9105-4f45-ae1b-042b8de5db70">tls</a>
+packets travel through the <a
+href="https://zk.invalid/e7da52e4-34ff-4f86-a2cf-f0da6f2eab79">gateway</a>
+untouched to the <a
+href="https://zk.invalid/d6085389-8c2c-4e79-a7a0-298cdc392a75">envoy</a>
+<a
+href="https://zk.invalid/91bbce23-b976-4cab-bfad-c4bd0119b4d3">sidecar</a>
+of the backend <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>,
+which decrypts them and proxies the plain http request to the main
+container running in the same pod; the response is encrypted again and
+sent back to the client through the gateway.</p>
+<img class="diagram" alt="plantuml diagram" src="img/8708a76ce7af9951.svg">
+
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 452</li></ul>

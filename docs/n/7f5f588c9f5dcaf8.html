@@ -1,0 +1,8 @@
+<ul>
+<li><a
+href="https://zk.invalid/37c8386d-60cf-4420-a5a5-d5face26b4a6">get
+kubernetes version</a> and put that version in <code
+class="verbatim">k8s</code> parameter below</li>
+</ul>
+<pre class="shell"><code>kustomize build pretest | pluto detect - --target-versions k8s=v1.33.4
+</code></pre>

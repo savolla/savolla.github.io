@@ -1,0 +1,10 @@
+<ul>
+<li><p>watch this: <a
+href="https://youtu.be/wK8PUp7rjzs">https://youtu.be/wK8PUp7rjzs</a></p></li>
+<li><p>ssh into proxmox</p>
+<pre class="shell"><code>pveum user add terraform@pam
+pveum user token add terraform@pam t2
+pveum acl modify / -user terraform@pam -role Administrator
+</code></pre></li>
+<li><p>you want to disable privilege separation also</p></li>
+</ul>

@@ -1,0 +1,28 @@
+<ol>
+<li>add the cloud's internal-load-balancer annotation to the
+<code>Service</code> metadata; for azure:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">apiVersion</span><span class="kw">:</span><span class="at"> v1</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">kind</span><span class="kw">:</span><span class="at"> Service</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">metadata</span><span class="kw">:</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">name</span><span class="kw">:</span><span class="at"> my-service</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">annotations</span><span class="kw">:</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">    # Replace this as needed in other environments</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">service.beta.kubernetes.io/azure-load-balancer-internal</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;true&quot;</span></span></code></pre></div>
+<ol>
+<li>on <a
+href="https://zk.invalid/eac5b285-1420-4464-8067-f799153e88c9">aws</a>
+the annotation is
+<code>service.beta.kubernetes.io/aws-load-balancer-internal: 0.0.0.0/0</code>.</li>
+<li>the internal load balancer maps a virtual ip drawn from the vnet's
+internal address space (e.g. 10.0.0.0/24) to the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>,
+routable only from within that virtual network.</li>
+<li>reach the exported <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+through that stable ip, or set up internal <a
+href="https://zk.invalid/b3b6a688-6d11-4209-9990-21c6b5f1b049">dns</a>
+resolution for discovery.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 248</li></ul>

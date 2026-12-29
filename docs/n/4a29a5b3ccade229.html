@@ -1,0 +1,8 @@
+<p>the <a
+href="https://zk.invalid/6bcbd0cd-ff2b-47a6-925b-1a8322939076">kubelet</a>
+reaches the container through the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>'s
+loopback device, so the application must bind to a port on the loopback
+interface; an app listening only on the pod's eth0 interface cannot be
+reached with <code>t~kubectl port-forward~t</code>.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 125</li></ul>

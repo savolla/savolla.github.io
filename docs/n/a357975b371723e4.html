@@ -1,0 +1,41 @@
+<ul>
+<li><p><a
+href="https://zk.invalid/6e609e8e-4a3d-4016-89ea-4d912ac91dfb">enable
+usb debugging on android device</a></p></li>
+<li><p>connect your android device</p></li>
+<li><p>list connected devices</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"
+data-results="output"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> devices</span></code></pre></div>
+<pre class="example"><code>List of devices attached
+R68X202E0AY device
+
+</code></pre></li>
+<li><p>if you see <code class="verbatim">unauthorized</code> instead
+<code class="verbatim">device</code> you may need to enable <strong>usb
+debugging</strong> and <strong>revoke usb debugging auth</strong> for
+your device first</p></li>
+<li><p>download the apk example</p>
+<div class="sourceCode" id="cb3" data-org-language="sh"
+data-results="output"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://github.com/johanwiden/termux-for-android-emacs/raw/refs/heads/main/com.termux_1022.apk<span class="pp">?</span>download=true</span></code></pre></div></li>
+<li><p>install the <code class="verbatim">.apk</code></p>
+<div class="sourceCode" id="cb4" data-org-language="sh"
+data-results="output"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> install com.termux_1022.apk</span></code></pre></div></li>
+<li><p>if you get an error like</p>
+<div class="sourceCode" id="cb5" data-org-language="sh"
+data-results="output"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>  <span class="ex">Performing</span> Streamed Install</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">adb:</span> failed to install com.termux_1022.apk: Failure [INSTALL_FAILED_SHARED_USER_INCOMPATIBLE: Reconciliation failed...: Reconcile failed: Package com.termux has no signatures that match those in shared user com.termux<span class="kw">;</span> <span class="ex">ignoring!]</span></span></code></pre></div>
+<p>then some package with the same signature is already installed on
+your device. you'll need to delete it in order to install the apk. when
+I checked my own system</p>
+<div class="sourceCode" id="cb6" data-org-language="sh"
+data-results="output"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> shell pm list packages <span class="kw">|</span> <span class="fu">grep</span> termux</span></code></pre></div>
+<pre class="example"><code>package:com.termux.styling
+</code></pre>
+<p>as you see I get <code
+class="verbatim">package:com.termux.styling</code> so I need to remove
+that package now</p></li>
+<li><p><a
+href="https://zk.invalid/618357ae-16d8-49e9-8687-06e02b805879">remove/uninstall/delete
+an apk from android using adb</a> <code
+class="verbatim">package:com.termux.styling</code></p></li>
+</ul>

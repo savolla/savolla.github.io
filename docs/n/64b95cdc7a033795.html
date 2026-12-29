@@ -1,0 +1,9 @@
+<p>a route referring to a <a
+href="https://zk.invalid/e7da52e4-34ff-4f86-a2cf-f0da6f2eab79">gateway</a>
+in another namespace stays unbound with <code>Accepted</code> false and
+reason <code>NotAllowedByListeners</code> when the listener's namespace
+selector doesn't cover the route's namespace; add the label the selector
+matches to that namespace:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> label ns <span class="op">&lt;</span>namespace<span class="op">&gt;</span> <span class="op">&lt;</span>label_key<span class="op">&gt;</span>=<span class="op">&lt;</span>label_value<span class="op">&gt;</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 459</li></ul>

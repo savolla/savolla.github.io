@@ -1,0 +1,11 @@
+<p>the list of <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+backing a <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+is not in the <code>Service</code> object itself: kubernetes keeps it in
+a separate <code>Endpoints</code> object with the same name and
+namespace as the service, and inspecting the service reads the endpoint
+list from that object:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> describe svc <span class="op">&lt;</span>service_name<span class="op">&gt;</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 367</li></ul>

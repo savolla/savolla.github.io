@@ -1,0 +1,10 @@
+<p>for an indexed <a
+href="https://zk.invalid/112817af-05cd-4568-b9ab-9ccfdb408f1a">job</a>,
+the job-controller adds the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>'s
+zero-based completion index to the pod as the
+<code>JOB_COMPLETION_INDEX</code> environment variable and as the
+<code>batch.kubernetes.io/job-completion-index</code> annotation;
+neither is set in the pod template, and the workload uses the value to
+determine which part of a dataset to process.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 619</li></ul>

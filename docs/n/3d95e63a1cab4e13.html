@@ -1,0 +1,9 @@
+<ul>
+<li><p>I once staged and pushed the drizzle directory to the remote
+branch. so I fixed it by doing;</p>
+<pre class="shell"><code>git rm -r --cached drizzle
+echo &quot;path/to/your-directory/&quot; &gt;&gt; .gitignore
+git commit -m &quot;fix: drizzle directory is being tracked by git&quot;
+git push
+</code></pre></li>
+</ul>

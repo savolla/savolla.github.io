@@ -1,0 +1,18 @@
+<p>use this <a
+href="https://zk.invalid/d2122ef4-58dd-4510-a293-ef050d054b04">volumesnapshot</a>
+manifest to request a snapshot of a <a
+href="https://zk.invalid/8b1a78d7-793b-47a4-900e-2954927ba91d">persistentvolumeclaim</a>;
+spec must name the <a
+href="https://zk.invalid/d46ed833-d39f-4e02-a626-590a0179dc7d">volumesnapshotclass</a>
+and either the source persistentvolumeclaim or an existing <a
+href="https://zk.invalid/e66fe8e7-37b4-4b4e-8c80-1d286ecda573">volumesnapshotcontent</a>:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">apiVersion</span><span class="kw">:</span><span class="at"> snapshot.storage.k8s.io/v1</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">kind</span><span class="kw">:</span><span class="at"> VolumeSnapshot</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">metadata</span><span class="kw">:</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">name</span><span class="kw">:</span><span class="at"> quiz-data-1</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">spec</span><span class="kw">:</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">volumeSnapshotClassName</span><span class="kw">:</span><span class="at"> pd-csi</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">source</span><span class="kw">:</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">persistentVolumeClaimName</span><span class="kw">:</span><span class="at"> quiz-data</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 334</li></ul>

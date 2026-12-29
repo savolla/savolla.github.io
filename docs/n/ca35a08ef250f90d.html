@@ -1,0 +1,23 @@
+<ul>
+<li><p><a
+href="https://zk.invalid/6e609e8e-4a3d-4016-89ea-4d912ac91dfb">enable
+usb debugging on android device</a></p></li>
+<li><p>connect your android device</p></li>
+<li><p>list connected devices</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"
+data-results="output"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> devices</span></code></pre></div>
+<pre class="example"><code>List of devices attached
+R68X202E0AY device
+
+</code></pre></li>
+<li><p>if you see <code class="verbatim">unauthorized</code> instead
+<code class="verbatim">device</code> you may need to enable <strong>usb
+debugging</strong> and <strong>revoke usb debugging auth</strong> for
+your device first</p></li>
+<li><p><a
+href="https://zk.invalid/b581b134-df3c-413c-a58b-0d9cc50625d1">list
+installed applications/apk on android using adb</a></p></li>
+<li><p>delete your target package</p>
+<div class="sourceCode" id="cb3" data-org-language="sh"
+data-results="output"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">adb</span> uninstall com.termux.styling</span></code></pre></div></li>
+</ul>

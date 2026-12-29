@@ -1,0 +1,43 @@
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mysqldump</span> <span class="at">--no-data</span> <span class="at">-u</span> myuser <span class="at">-p</span> mydb <span class="op">&gt;</span> schema.sql</span></code></pre></div>
+<p>Useful variations:</p>
+<ul>
+<li>include stored procedures, functions, and events (not included by
+default)</li>
+</ul>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mysqldump</span> <span class="at">--no-data</span> <span class="at">--routines</span> <span class="at">--events</span> <span class="at">--triggers</span> <span class="at">-u</span> myuser <span class="at">-p</span> mydb <span class="op">&gt;</span> schema.sql</span></code></pre></div>
+<ul>
+<li>all databases</li>
+</ul>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mysqldump</span> <span class="at">--no-data</span> <span class="at">--all-databases</span> <span class="at">-u</span> myuser <span class="at">-p</span> <span class="op">&gt;</span> schema.sql</span></code></pre></div>
+<ul>
+<li>specific tables only</li>
+</ul>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mysqldump</span> <span class="at">--no-data</span> <span class="at">-u</span> myuser <span class="at">-p</span> mydb table1 table2 <span class="op">&gt;</span> schema.sql</span></code></pre></div>
+<ul>
+<li>remote host</li>
+</ul>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mysqldump</span> <span class="at">--no-data</span> <span class="at">-h</span> db.example.com <span class="at">-P</span> 3306 <span class="at">-u</span> myuser <span class="at">-p</span> mydb <span class="op">&gt;</span> schema.sql</span></code></pre></div>
+<ul>
+<li><p>Notes:</p>
+<ul>
+<li><code>-p</code> with no value prompts for the password, which keeps
+it out of your shell history.</li>
+<li>Triggers are dumped by default; <code>--routines</code> and
+<code>--events</code> must be added explicitly.</li>
+<li>Add <code>--skip-add-drop-table</code> if you don't want
+<code>DROP TABLE</code> statements in the file, which is safer when you
+load it somewhere.</li>
+<li>For InnoDB, adding <code>--single-transaction</code> avoids locking
+tables during the dump.</li>
+<li>The dump may include <code>AUTO_INCREMENT=&lt;n&gt;</code> values in
+the table definitions, which reveal roughly how many rows you have. Add
+<code>--skip-auto-increment</code> if you want to hide that (supported
+in MariaDB's mysqldump; in MySQL you can strip them afterwards with
+<code>sed -E 's/ AUTO_INCREMENT=[0-9]+//' schema.sql</code>).</li>
+</ul></li>
+</ul>

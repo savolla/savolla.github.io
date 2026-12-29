@@ -1,0 +1,9 @@
+<p>for security reasons, don't store the <a
+href="https://zk.invalid/be41bf63-fe88-4eb9-9169-259be88e318a">yaml</a>
+manifests of <code>Secrets</code> in version control the way you do with
+<code>ConfigMaps</code>; create <a
+href="https://zk.invalid/c3cbf3b8-c485-4def-b9a2-7e3d4086e1ba">secrets</a>
+directly in the cluster with <code>kubectl create secret</code>, and
+generate a manifest with <code>--dry-run=client -o yaml</code> only when
+one is actually needed.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 245</li></ul>

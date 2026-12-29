@@ -1,0 +1,16 @@
+<p>the autoscaler bases its scale-up decision on unschedulable <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>:
+when a pod's request does not fit the cluster — say a 4,000 mib memory
+request where only 2,000 mib is available — the pod goes pending, the
+autoscaler adds a <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>,
+and the pending pod is scheduled onto it. the cost is that the node
+appears only after the pod is already waiting.</p>
+<p>@startuml participant pod participant scheduler participant "<a
+href="https://zk.invalid/55201ada-696b-4099-94f8-74a4ac020b95">cluster
+autoscaler</a>" as autoscaler participant node</p>
+<p>pod -&gt; scheduler: schedule request scheduler -&gt; pod: does not
+fit, goes pending pod -&gt; autoscaler: pending pod observed autoscaler
+-&gt; node: add node scheduler -&gt; node: schedule pending pod
+@enduml</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 167</li></ul>

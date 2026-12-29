@@ -1,0 +1,13 @@
+<p>a <a
+href="https://zk.invalid/53660a30-16da-4798-a790-d81fe57744ac">statefulset</a>
+declares storage abstractly through a <a
+href="https://zk.invalid/8b1a78d7-793b-47a4-900e-2954927ba91d">persistentvolumeclaim</a>
+and lets the cluster provision the <a
+href="https://zk.invalid/3d7f46de-6837-4327-a98a-872261cf1bee">volume</a>,
+which keeps the manifest portable between clouds and on-prem where disk
+details differ, and lets one replicated template still give each <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+its own specific <a
+href="https://zk.invalid/f7c303ca-6c2f-4103-ab18-a466d3a5bc98">persistentvolume</a>
+even though many pv types mount to only a single pod.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 30</li></ul>

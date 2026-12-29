@@ -1,0 +1,21 @@
+<ol>
+<li>install the fluxctl command-line tool, e.g. with
+<code>brew install fluxctl</code> or
+<code>snap install fluxctl</code>.</li>
+<li><a
+href="https://zk.invalid/96dc2d78-3b6a-4e82-abaa-370ba10846c4">flux</a>
+creates an ssh key when it installs so that it can authenticate with the
+<a
+href="https://zk.invalid/b4c1d627-4571-4cfc-b758-b52030abc2b0">git</a>
+repository; retrieve that key:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fluxctl</span> identity</span></code></pre></div>
+<ol>
+<li>add the key to your git repository as a deploy key with write access
+enabled.</li>
+<li>confirm flux is synchronizing with the repository:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> <span class="at">-n</span> default logs deployment/flux <span class="at">-f</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 237</li></ul>

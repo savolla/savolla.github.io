@@ -1,0 +1,39 @@
+<ul>
+<li><p>uncomment <code class="verbatim">emms</code> option in <code
+class="verbatim">init.el</code></p></li>
+<li><p>add the following configuration under <code
+class="verbatim">config.el</code></p>
+<pre class="elisp"><code>(after! emms
+  (require &#39;emms-setup)
+  (emms-all)
+  (emms-default-players)
+  (setq emms-player-list &#39;(emms-player-mpv))
+  (setq emms-source-file-default-directory &quot;~/resource/music/&quot;)
+  (setq emms-info-asynchronously t)
+  ;; persist the track database across restarts
+  (setq emms-cache-file (expand-file-name &quot;emms/cache&quot; doom-cache-dir))
+  (emms-cache 1))
+</code></pre></li>
+<li><p><a
+href="https://zk.invalid/d4865625-f08a-4b1f-bfe2-922931bbc635">refresh
+doom emacs</a></p></li>
+<li><p><a
+href="https://zk.invalid/9b3d1e49-1828-4e73-b85f-906105658209">restart
+doom emacs</a></p></li>
+<li><p>run <code class="verbatim">emms-add-directory-tree</code>
+function and add your music folder in my case <code
+class="verbatim">~/resource/music/</code></p></li>
+</ul>
+<blockquote>
+<p>Welcome to EMMS.</p>
+<p>There are currently no files in the EMMS database. To browse music,
+you need to tell EMMS where your files are.</p>
+<p>Try the following commands:</p>
+<p>M-x emms-add-directory-tree: Add all music in a directory and its
+subdirectories.</p>
+<p>M-x emms-add-directory: Add all music in a directory</p>
+<p>M-x emms-add-file: Add a single music file.</p>
+<p>After you have added some files, wait for EMMS to say 'all track
+information loaded,' then return to the browser, and hit 'b 1' to
+refresh.</p>
+</blockquote>

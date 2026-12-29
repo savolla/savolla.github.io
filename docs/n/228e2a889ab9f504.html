@@ -1,0 +1,19 @@
+<p>add the following into <code class="verbatim">packages.el</code></p>
+<pre class="elisp"><code>(package! org-fc
+  :recipe (:host nil
+           :repo &quot;https://git.sr.ht/~l3kn/org-fc&quot;
+           :files (:defaults &quot;awk&quot; &quot;demo.org&quot;)))
+</code></pre>
+<p>then in your <code class="verbatim">config.el</code> add;</p>
+<pre class="elisp"><code>;; org-fc
+(use-package! org-fc
+  :custom
+  (org-fc-directories &#39;(&quot;/home/savolla/resource/notes/org/roam/zettels&quot;
+                        &quot;/home/savolla/resource/notes/org/roam/biblio/notes&quot;
+                        &quot;/home/savolla/resource/notes/org/roam/journal&quot;))
+  :config
+  (require &#39;org-fc-hydra))
+</code></pre>
+<p><a
+href="https://zk.invalid/d4865625-f08a-4b1f-bfe2-922931bbc635">refresh
+doom emacs</a></p>

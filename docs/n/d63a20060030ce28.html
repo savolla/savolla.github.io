@@ -1,0 +1,16 @@
+<p>install <code class="verbatim">darktable</code></p>
+<p>for bash/zsh users</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /path/to/arv_files</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> jpg</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> <span class="pp">*</span>.ARW<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="ex">darktable-cli</span> <span class="st">&quot;</span><span class="va">$f</span><span class="st">&quot;</span> <span class="st">&quot;jpg/</span><span class="va">${f</span><span class="op">%</span>.ARW<span class="va">}</span><span class="st">.jpg&quot;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div>
+<p>for fish</p>
+<pre class="fish"><code>cd /path/to/arv_files
+mkdir -p jpg
+for f in *.ARW
+    set output &quot;jpg/&quot;(string replace &#39;.ARW&#39; &#39;.jpg&#39; -- (basename &quot;$f&quot;))
+    darktable-cli &quot;$f&quot; &quot;$output&quot;
+end
+</code></pre>

@@ -1,0 +1,14 @@
+<p>the <code>kubectl auth</code> subcommand queries the same access
+review api as <a
+href="https://zk.invalid/629e9f58-7997-4126-9d9e-fe152986cadb">test
+authorization with a selfsubjectaccessreview</a>. check whether the
+current user may get <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+in a namespace:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> auth can-i get pods <span class="at">--namespace</span> demo-app</span></code></pre></div>
+<p>with administrator credentials, add <code>--as</code> to check the
+action for another user:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> auth can-i get pods <span class="at">--namespace</span> demo-app <span class="at">--as</span> mary</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 310</li></ul>

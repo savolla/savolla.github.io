@@ -1,0 +1,14 @@
+<ul>
+<li>forward external traffic to CRC's internal API server</li>
+</ul>
+<pre class="shell"><code>sudo iptables -t nat -A PREROUTING -p tcp --dport 6443 -j REDIRECT --to-ports 6443
+sudo iptables -t nat -A PREROUTING -p tcp --dport 443 -j REDIRECT --to-ports 443
+sudo iptables-save
+</code></pre>
+<ul>
+<li><p>add the following to your client vm's hosts file (in this case
+nixos)</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode nix"><code class="sourceCode nix"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a></span></code></pre></div></li>
+<li><p>FIX this zettel</p></li>
+</ul>

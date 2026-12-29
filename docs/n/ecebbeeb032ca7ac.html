@@ -1,0 +1,41 @@
+<p>we really don't need the <a href="https://apps.ankiweb.net/">anki</a>
+when we have <code class="verbatim">emacs</code> and <code
+class="verbatim">org-mode</code></p>
+<h1 id="why-org-fc-and-not-org-drill-or-anki">why org-fc and not
+org-drill or anki?</h1>
+<p><code class="verbatim">org-fc</code> is scalable with its own <code
+class="verbatim">filter</code> operator. it uses <code
+class="verbatim">awk</code> to scan all entries with <code
+class="verbatim">:fc:</code> tag. while <code
+class="verbatim">org-drill</code> doesn't have this feature and not
+scale well with big collection. for example say I want to review only
+those cards with tag <code class="verbatim">:terraform:</code> and <code
+class="verbatim">:_fact:</code>. <code class="verbatim">org-fc</code>
+can handle this with the following function</p>
+<pre class="elisp"><code>(defun my/fc-terraform-facts () (interactive)
+  (org-fc-review &#39;(:paths all :filter (and (tag &quot;terraform&quot;) (tag &quot;_fact&quot;)))))
+</code></pre>
+<p>we can define our decks like this. and maybe more?</p>
+<pre class="elisp"><code>(defun my/fc-terraform-facts () (interactive)
+  (org-fc-review &#39;(:paths all :filter (and (tag &quot;k8s&quot;) (tag &quot;_fact&quot;)))))
+</code></pre>
+<p>another cool feature <code class="verbatim">org-fc</code> has is that
+it can also support "input type" flashcards. for example we can use this
+type of flashcard with the following question type:</p>
+<blockquote>
+<p>the default port for the kubernetes API server</p>
+</blockquote>
+<p>we can use <code class="verbatim">org-fc-type-text-input-init</code>
+function and add <code class="verbatim">6443</code> as the answer</p>
+<h1 id="install-org-fc-on-doom-emacs"><a
+href="https://zk.invalid/20a2976d-7d95-4f4a-901c-a0ef9323d87a">install
+org-fc on doom emacs</a></h1>
+<h1 id="create-pre-made-org-fc-decks-using-tag-filters"><a
+href="https://zk.invalid/43165242-c3bd-4168-8237-e5041799a5f0">create
+pre-made org-fc decks using tag filters</a></h1>
+<h1 id="create-flashcard-using-org-fc"><a
+href="https://zk.invalid/3400bfdf-e0bf-4968-b0db-666b38f86f9c">create
+flashcard using org-fc</a></h1>
+<h1 id="evil-keybings-for-org-fc"><a
+href="https://zk.invalid/ac2e2fc7-38c2-447e-9122-a1764033770e">evil
+keybings for org-fc</a></h1>

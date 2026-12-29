@@ -1,0 +1,10 @@
+<p>instead of updating a <a
+href="https://zk.invalid/cfda4466-3fa0-426e-a2a7-9bcc1c14813b">configmap</a>
+in place, put a version in its name — <code>frontend-config-v1</code>,
+then <code>frontend-config-v2</code> — and update the <a
+href="https://zk.invalid/aa9c6da4-b8fd-4ebd-a8ba-12b95b554bca">deployment</a>
+to use the new one; the rollout triggers automatically with health
+checking and pauses between changes, and rolling back just means
+pointing the deployment back at v1, which is still sitting in the
+cluster.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 25</li></ul>

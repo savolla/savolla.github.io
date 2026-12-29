@@ -1,0 +1,839 @@
+<h1 id="xkarna">xkarna</h1>
+<h2 id="comments">comments</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>;;; $DOOMDIR/config.el -*- lexical-binding: t; -*-
+</code></pre>
+<h2 id="basic-information">basic information</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(setq user-full-name &quot;Kuzey Koç&quot;
+      user-mail-address &quot;kuzey.koc7991@gmail.com&quot;)
+</code></pre>
+<h2 id="custom-dashboard">custom dashboard</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(remove-hook &#39;+doom-dashboard-functions #&#39;doom-dashboard-widget-shortmenu)
+(add-hook! &#39;+doom-dashboard-functions :append
+  (insert &quot;\n&quot; (+doom-dashboard--center +doom-dashboard--width &quot;&quot;)))
+(defun my-weebery-is-always-greater ()
+  (let* ((banner &#39;(
+                   &quot;                        ██  ██        &quot;
+                   &quot;                        ██  ██        &quot;
+                   &quot;  ████████████  ██████████  ██  ██████&quot;
+                   &quot;  ██  ██▄▄████  ████  ████  ██  ██▄▄██&quot;
+                   &quot;████  ██  ██  ██  ████████████████  ██&quot;
+                   ))
+         (longest-line (apply #&#39;max (mapcar #&#39;length banner))))
+    (put-text-property
+     (point)
+     (dolist (line banner (point))
+       (insert (+doom-dashboard--center
+                +doom-dashboard--width
+                (concat line (make-string (max 0 (- longest-line (length line))) 32)))
+               &quot;\n&quot;))
+     &#39;face &#39;doom-dashboard-banner)))
+(setq +doom-dashboard-ascii-banner-fn #&#39;my-weebery-is-always-greater)
+</code></pre>
+<h2 id="themefont">theme/font</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>;; theme
+(setq doom-theme &#39;doom-gruvbox)
+
+;; font
+(setq doom-font (font-spec :family &quot;IosevkaTerm Nerd Font Mono&quot; :size 18)
+      doom-variable-pitch-font (font-spec :family &quot;IosevkaTerm Nerd Font Mono&quot; :size 18))
+(setq frame-resize-pixelwise t)
+</code></pre>
+<h2 id="transparency">transparency</h2>
+<h3 id="gui-mode">GUI mode</h3>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>;; transparency GUI mode
+(after! doom-themes (custom-set-faces! &#39;(default :background &quot;#000000&quot;)))
+</code></pre>
+<h3 id="tui-mode">TUI mode</h3>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>;; transparency TUI mode
+(when (not (display-graphic-p)) (set-face-background &#39;default &quot;unspecified-bg&quot; nil))
+(add-to-list &#39;default-frame-alist &#39;(alpha-background . 70))
+</code></pre>
+<h2 id="qol">QoL</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>;; disable emacs confirming before exit
+(setq confirm-kill-emacs nil)
+
+(setq display-line-numbers-type t)
+
+;; remove extra line spacing
+(setq-default line-spacing 0)
+
+;; add new line on save (for sonarqube)
+(setq-default require-final-newline t)
+</code></pre>
+<h2 id="custom-functions">custom functions</h2>
+<h3
+id="org-agenda-hide-sheduled-items-when-has-later-todo-type">org-agenda
+hide sheduled items when has LATER todo type</h3>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>;; remove scheduled timestampt from task item when tagging them as LATER
+(defun my/org-remove-scheduled-when-later ()
+  &quot;Remove SCHEDULED timestamp when task is marked LATER.&quot;
+  (when (and (string= org-state &quot;LATER&quot;)
+             (org-get-scheduled-time (point)))
+    (org-schedule &#39;(4))))
+</code></pre>
+<h3 id="org-agenda-header-line">org-agenda header line</h3>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(defun savolla/org-agenda-centered-header (title)
+  (let* ((width (window-width))
+         (title (concat &quot; &quot; title &quot; &quot;))
+         (line-width (/ (- width (length title)) 2))
+         (left-line (make-string (max 0 line-width) ?─))
+         ;; subtract 1 for the right side to avoid overflow
+         (right-line (make-string (max 0 (1- line-width)) ?─)))
+    (concat &quot;\n&quot; left-line title right-line)))
+</code></pre>
+<h3 id="diff-two-files-in-the-same-project">diff two files in the same
+project</h3>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(defun my/project-ediff ()
+  &quot;Ediff two files picked from the current project.&quot;
+  (interactive)
+  (let* ((project (project-current t))
+         (files (project-files project))
+         (file-a (completing-read &quot;File A: &quot; files nil t))
+         (file-b (completing-read &quot;File B: &quot; files nil t)))
+    (ediff file-a file-b)))
+
+(map! :leader :desc &quot;Ediff project files&quot; &quot;f E&quot; #&#39;my/project-ediff)
+</code></pre>
+<h3 id="startup">startup</h3>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(defun my-startup-setup ()
+  (run-at-time
+   &quot;1 sec&quot; nil
+   (lambda ()
+     (+workspace-rename &quot;main&quot; &quot;journal&quot;)
+     (delete-other-windows)
+     ;; Left: journal
+     (org-roam-dailies-goto-today)
+     (let ((journal-window (selected-window))
+           agenda-window)
+       ;; Right: agenda
+       (setq agenda-window (split-window-right))
+       (select-window agenda-window)
+       (org-agenda nil &quot;p&quot;)
+       (text-scale-set -1)
+       ;; Back to journal
+       (select-window journal-window)
+       (cd &quot;~/&quot;)
+       (goto-char (point-max)))
+
+     ;; New workspace for IRC
+     (condition-case err
+         (progn
+           (+workspace-switch &quot;irc&quot; t)
+           (delete-other-windows)
+           (circe &quot;irc.libera.chat&quot;)
+           (circe &quot;irc.oftc.net&quot;))
+       (error (message &quot;startup: irc setup failed: %s&quot; err)))
+
+     ;; New workspace for elfeed
+     (condition-case err
+         (progn
+           (+workspace-switch &quot;elfeed&quot; t)
+           (delete-other-windows)
+           (elfeed))
+       (error (message &quot;startup: elfeed setup failed: %s&quot; err)))
+
+     ;; New workspace for music player
+     (condition-case err
+         (progn
+           (+workspace-switch &quot;music&quot; t)
+           (delete-other-windows)
+           (emms-smart-browse))
+       (error (message &quot;startup: emms setup failed: %s&quot; err)))
+
+     ;; New workspace for mail client
+     ;; (condition-case err
+     ;;     (progn
+     ;;       (mu4e))
+     ;;   (error (message &quot;startup: mu4e setup failed: %s&quot; err)))
+
+     ;; Switch back to journal so that&#39;s what you see on startup
+     (+workspace-switch &quot;journal&quot; t))))
+</code></pre>
+<h2 id="org-mode">org-mode</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(setq org-directory &quot;~/resource/notes/org&quot;)
+(setq org-attach-id-dir &quot;~/resource/notes/org/roam/assets&quot;)
+
+(after! org
+  (setq org-id-update-id-locations-at-save nil) ;; prevent scanning org ids on every save (solve delay when saving)
+  ;; (setq org-src--auto-save-timer 10)
+  (setq org-ellipsis &quot; &quot;)
+  (setq org-lowest-priority ?F) ;; set todo priorities from A to F
+  (setq org-startup-with-inline-images nil)
+  (setq org-image-actual-width nil)
+  (setq org-startup-folded &#39;overview)
+  (setq org-fontify-archived-trees nil)
+  ;; (setq org-use-tag-inheritance nil) ;; prevent child headings inherit parent headings&#39; tags
+
+  (require &#39;org-habit)
+  (add-to-list &#39;org-modules &#39;org-habit)
+  ;; (setq org-habit-graph-column 100)
+  ;; (setq org-habit-following-days 3)
+  (setq org-habit-show-all-today t)
+  ;; (setq +org-habit-graph-window-ratio 0.3)
+  ;; (setq +org-habit-graph-padding 0)
+  ;; (setq org-habit-preceding-days 14)
+  (setq org-todo-keywords
+        &#39;((sequence
+           &quot;TODO(t)&quot; &quot;READ(r)&quot; &quot;DOING(o!)&quot; &quot;NEXT(n)&quot; &quot;LATER(l@/!)&quot; &quot;WAIT(w@/!)&quot; &quot;EVENT(e)&quot; &quot;JOB(j)&quot; &quot;BIRTHDAY(b)&quot; &quot;HABIT(h)&quot; &quot;|&quot;
+           &quot;DONE(d@/!)&quot; &quot;CANCEL(c@/!)&quot;
+           )))
+
+  (setq org-todo-keyword-faces
+        &#39;((&quot;LATER&quot;    . (:foreground &quot;yellow&quot;  :weight bold))
+          (&quot;TODO&quot;     . (:foreground &quot;#00FF00&quot; :weight bold))
+          (&quot;READ&quot;     . (:foreground &quot;#D6BE87&quot; :weight bold))
+          (&quot;NEXT&quot;     . (:foreground &quot;#FF00FF&quot; :weight bold))
+          (&quot;DOING&quot;    . (:foreground &quot;#FF0000&quot; :weight bold))
+          (&quot;WAIT&quot;     . (:foreground &quot;yellow&quot;  :weight bold))
+          (&quot;DONE&quot;     . (:foreground &quot;#666666&quot; :weight bold))
+          (&quot;CANCEL&quot;   . (:foreground &quot;#666666&quot; :weight bold))
+          (&quot;EVENT&quot;    . (:foreground &quot;#e300d1&quot; :weight bold))
+          (&quot;JOB&quot;      . (:foreground &quot;#000000&quot; :background &quot;#ffffff&quot; :weight bold))
+          (&quot;HABIT&quot;    . (:foreground &quot;#00ffff&quot; :weight bold))
+          (&quot;BIRTHDAY&quot; . (:foreground &quot;#00ff00&quot; :weight bold))
+          ))
+
+  (custom-set-faces!
+    &#39;(org-level-1 :foreground &quot;#ebdbb2&quot; :weight normal)
+    &#39;(org-level-2 :foreground &quot;#e0d1a6&quot; :weight normal)
+    &#39;(org-level-3 :foreground &quot;#d5c4a1&quot; :weight normal)
+    &#39;(org-level-4 :foreground &quot;#c8b894&quot; :weight normal)
+    &#39;(org-level-5 :foreground &quot;#bdae93&quot; :weight normal)
+    &#39;(org-level-6 :foreground &quot;#bdae93&quot; :weight normal)
+    &#39;(org-level-7 :foreground &quot;#a89984&quot; :weight normal)
+    &#39;(org-level-8 :foreground &quot;#a89984&quot; :weight normal)
+    )
+
+(setq org-capture-templates
+      &#39;(
+        ;; ---------------- PERSONAL ----------------
+        (&quot;1&quot; &quot;personal todo&quot; entry (file+headline &quot;roam/agenda/personal.org&quot; &quot;tasks&quot;)
+         &quot;* TODO %?\n:PROPERTIES:\n:ID: %(org-id-new)\n:CREATED: %(format-time-string \&quot;%Y-%m-%d %H:%M\&quot;)\n:END:\n&quot;)
+
+        (&quot;9&quot; &quot;todo (today)&quot; entry (file+headline &quot;roam/agenda/personal.org&quot; &quot;tasks&quot;)
+         &quot;* TODO %?\nSCHEDULED: %(format-time-string \&quot;&lt;%Y-%m-%d&gt;\&quot;)\n:PROPERTIES:\n:ID: %(org-id-new)\n:CREATED: %(format-time-string \&quot;%Y-%m-%d %H:%M\&quot;)\n:END:\n&quot;)
+
+        (&quot;t&quot; &quot;todo (scheduled)&quot; entry (file+headline &quot;roam/agenda/personal.org&quot; &quot;tasks&quot;)
+         &quot;* TODO %?\nSCHEDULED: %^t\n:PROPERTIES:\n:ID: %(org-id-new)\n:CREATED: %(format-time-string \&quot;%Y-%m-%d %H:%M\&quot;)\n:END:\n&quot;)
+
+        (&quot;w&quot; &quot;todo (weekend)&quot; entry (file+headline &quot;roam/agenda/personal.org&quot; &quot;tasks&quot;)
+         &quot;* TODO %?\nSCHEDULED: %(let* ((now (current-time))
+                                       (dow (string-to-number (format-time-string \&quot;%u\&quot; now)))
+                                       (days-to-sat (mod (- 6 dow) 7)))
+                                  (format-time-string \&quot;&lt;%Y-%m-%d&gt;\&quot;
+                                                      (time-add now (days-to-time days-to-sat))))
+:PROPERTIES:\n:ID: %(org-id-new)\n:CREATED: %(format-time-string \&quot;%Y-%m-%d %H:%M\&quot;)\n:END:\n&quot;)
+
+        (&quot;d&quot; &quot;todo (deadline)&quot; entry (file+headline &quot;roam/agenda/personal.org&quot; &quot;tasks&quot;)
+         &quot;* TODO %?\nDEADLINE: %^t\n:PROPERTIES:\n:ID: %(org-id-new)\n:CREATED: %(format-time-string \&quot;%Y-%m-%d %H:%M\&quot;)\n:END:\n&quot;)
+
+        ;; ---------------- META ----------------
+        (&quot;4&quot; &quot;birthday&quot; entry (file+headline &quot;roam/agenda/personal.org&quot; &quot;birthdays&quot;)
+         &quot;* BIRTHDAY %?\n:PROPERTIES:\n:ID: %(org-id-new)\n:CREATED: %(format-time-string \&quot;%Y-%m-%d %H:%M\&quot;)\n:END:\n&quot;)
+
+        (&quot;5&quot; &quot;habit&quot; entry (file+headline &quot;roam/agenda/personal.org&quot; &quot;habits&quot;)
+         &quot;* HABIT %?\n:PROPERTIES:\n:REPEAT_TO_STATE: HABIT\n:STYLE: habit\n:CREATED: %(format-time-string \&quot;%Y-%m-%d %H:%M\&quot;)\n:END:\n&quot;)
+
+        (&quot;6&quot; &quot;person&quot; entry (file+headline &quot;roam/agenda/personal.org&quot; &quot;people&quot;)
+         &quot;* %?\n:PROPERTIES:\n:ID: %(org-id-new)\n:CREATED: %(format-time-string \&quot;%Y-%m-%d %H:%M\&quot;)\n:PHONE:\n:EMAIL:\n:JOB:\n:COMPANY:\n:DEPARTMENT:\n:CITY:\n:ADDRESS:\n:RELATIONSHIP:\n:END:\n&quot;)
+
+        (&quot;7&quot; &quot;location&quot; entry (file+headline &quot;roam/agenda/personal.org&quot; &quot;location&quot;)
+         &quot;* %?\n:PROPERTIES:\n:ID: %(org-id-new)\n:CREATED: %(format-time-string \&quot;%Y-%m-%d %H:%M\&quot;)\n:CITY:\n:END:\n&quot;)
+
+        (&quot;8&quot; &quot;phone&quot; entry (file+headline &quot;roam/agenda/personal.org&quot; &quot;phones&quot;)
+         &quot;* %?\n:PROPERTIES:\n:ID: %(org-id-new)\n:CREATED: %(format-time-string \&quot;%Y-%m-%d %H:%M\&quot;)\n:END:\n&quot;)
+
+        ;; ---------------- WORK ----------------
+        (&quot;2&quot; &quot;job&quot; entry (file+headline &quot;roam/agenda/kartaca.org&quot; &quot;jobs&quot;)
+         &quot;* JOB %?\n:PROPERTIES:\n:REPEAT_TO_STATE: JOB\n:ID: %(org-id-new)\n:CREATED: %(format-time-string \&quot;%Y-%m-%d %H:%M\&quot;)\n:JIRA_URL:\n:END:\n&quot;)
+
+        (&quot;3&quot; &quot;work todo&quot; entry (file+headline &quot;roam/agenda/kartaca.org&quot; &quot;tasks&quot;)
+         &quot;* TODO %?\n:PROPERTIES:\n:ID: %(org-id-new)\n:CREATED: %(format-time-string \&quot;%Y-%m-%d %H:%M\&quot;)\n:END:\n&quot;)
+
+        (&quot;T&quot; &quot;work todo (today)&quot; entry (file+headline &quot;roam/agenda/kartaca.org&quot; &quot;tasks&quot;)
+         &quot;* TODO %?\nSCHEDULED: %(format-time-string \&quot;&lt;%Y-%m-%d&gt;\&quot;)\n:PROPERTIES:\n:ID: %(org-id-new)\n:CREATED: %(format-time-string \&quot;%Y-%m-%d %H:%M\&quot;)\n:END:\n&quot;)
+
+        (&quot;s&quot; &quot;work todo (scheduled)&quot; entry (file+headline &quot;roam/agenda/kartaca.org&quot; &quot;tasks&quot;)
+         &quot;* TODO %?\nSCHEDULED: %^t\n:PROPERTIES:\n:ID: %(org-id-new)\n:CREATED: %(format-time-string \&quot;%Y-%m-%d %H:%M\&quot;)\n:END:\n&quot;)
+
+        (&quot;D&quot; &quot;work todo (deadline)&quot; entry (file+headline &quot;roam/agenda/kartaca.org&quot; &quot;tasks&quot;)
+         &quot;* TODO %?\nDEADLINE: %^t\n:PROPERTIES:\n:ID: %(org-id-new)\n:CREATED: %(format-time-string \&quot;%Y-%m-%d %H:%M\&quot;)\n:END:\n&quot;)
+        ))
+
+  (defun savolla/org-insert-agenda-personal-birthday              () (interactive) (org-capture nil &quot;4&quot;))
+  (defun savolla/org-insert-agenda-personal-habit                 () (interactive) (org-capture nil &quot;5&quot;))
+  (defun savolla/org-insert-agenda-personal-person                () (interactive) (org-capture nil &quot;6&quot;))
+  (defun savolla/org-insert-agenda-personal-location              () (interactive) (org-capture nil &quot;7&quot;))
+  (defun savolla/org-insert-agenda-personal-phone                 () (interactive) (org-capture nil &quot;8&quot;))
+  (defun savolla/org-insert-agenda-personal-todo                  () (interactive) (org-capture nil &quot;1&quot;))
+  (defun savolla/org-insert-agenda-personal-todo-today            () (interactive) (org-capture nil &quot;9&quot;))
+  (defun savolla/org-insert-agenda-personal-todo-weekend          () (interactive) (org-capture nil &quot;10&quot;))
+  (defun savolla/org-insert-agenda-personal-todo-scheduled        () (interactive) (org-capture nil &quot;t&quot;))
+  (defun savolla/org-insert-agenda-personal-todo-deadline         () (interactive) (org-capture nil &quot;d&quot;))
+
+  (defun savolla/org-insert-agenda-work-job                       () (interactive) (org-capture nil &quot;2&quot;))
+  (defun savolla/org-insert-agenda-work-todo                      () (interactive) (org-capture nil &quot;3&quot;))
+  (defun savolla/org-insert-agenda-work-today                     () (interactive) (org-capture nil &quot;T&quot;))
+  (defun savolla/org-insert-agenda-work-scheduled                 () (interactive) (org-capture nil &quot;s&quot;))
+  (defun savolla/org-insert-agenda-work-deadline                  () (interactive) (org-capture nil &quot;D&quot;))
+  )
+</code></pre>
+<h2 id="org-babel">org-babel</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>;; prevent org babel from running code blocks when exporting
+(setq org-export-babel-evaluate nil)
+</code></pre>
+<h2 id="org-crypt">org-crypt</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>;; org-crypt
+;;;; disable auto-save for encrypted org mode entries
+(setq org-crypt-disable-auto-save t)
+
+;;;; encrypt entries with my GPG key
+(setq org-crypt-key &quot;CB5A65C413A6AA63&quot;)
+
+;;;; prevent tag inheritance for &quot;crypt&quot; tag
+(setq org-tags-exclude-from-inheritance &#39;(&quot;crypt&quot;))
+</code></pre>
+<h2 id="org-agenda">org-agenda</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(add-hook &#39;org-after-todo-state-change-hook #&#39;my/org-remove-scheduled-when-later)
+
+(setq org-agenda-sticky t)
+
+(setq org-clock-in-switch-to-state &quot;DOING&quot;) ;; mark tasks as DOING when clocked-in
+
+(custom-set-faces!
+  &#39;(org-agenda-clocking :background &quot;gold&quot; :foreground &quot;black&quot; :weight bold)
+  &#39;(org-agenda-scheduled-today  :foreground &quot;orange&quot;)
+  )
+
+;; (setq org-agenda-start-with-log-mode t) ;; creates too much noice in agenda. (maybe enable later)
+;; (setq org-agenda-start-with-clockreport-mode t)
+(setq org-agenda-files &#39;(&quot;~/resource/notes/org/roam/agenda/&quot;))
+(setq org-log-into-drawer t)
+(setq system-time-locale &quot;C&quot;)
+(setq org-agenda-current-time-string &quot; 🔴 NOW &quot;)
+(setq org-agenda-prefix-format
+      &#39;((agenda . &quot;%?-12t %s&quot;)
+        (todo   . &quot; &quot;)
+        (tags   . &quot; &quot;)
+        (search . &quot; &quot;)))
+
+(setq org-agenda-hide-tags-regexp &quot;.*&quot;)
+
+;; org agenda view
+
+;; remove the default = separator
+(setq org-agenda-block-separator nil)
+</code></pre>
+<h3 id="custom-agenda-views">custom agenda views</h3>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(setq org-agenda-custom-commands
+      &#39;(
+
+(&quot;b&quot; &quot;agenda&quot;
+ (
+  (todo &quot;DOING|NEXT|WAIT&quot; ((org-agenda-overriding-header &quot; 󱌣  Currently Working (ALL)&quot;)))
+  (agenda &quot;&quot;
+          ((org-agenda-overriding-header (savolla/org-agenda-centered-header &quot;󰃶  Today&quot;))
+           (org-agenda-start-day &quot;0d&quot;) ; start from today
+           (org-agenda-span 1) ; display 2 weeks
+           (org-deadline-warning-days 14) ; remind upcoming deadlines before 2 weeks
+           (org-agenda-skip-function &#39;(org-agenda-skip-entry-if &#39;todo &#39;(&quot;DOING&quot;))) ;; skip if it&#39;s a DOING task
+           ))
+  (todo &quot;TODO&quot; ((org-agenda-overriding-header (savolla/org-agenda-centered-header &quot;  Todo&quot;))))
+  (todo &quot;DONE&quot; ((org-agenda-overriding-header (savolla/org-agenda-centered-header &quot;  Done&quot;))))
+  (todo &quot;CANCEL&quot; ((org-agenda-overriding-header (savolla/org-agenda-centered-header &quot;󰜺  Canceled&quot;))))
+  )
+ )
+
+(&quot;p&quot; &quot;personal agenda&quot;
+ (
+  (todo &quot;DOING|NEXT|WAIT&quot; ((org-agenda-overriding-header &quot; 󱌣  Currently Working (personal)&quot;)))
+  (agenda &quot;&quot;
+          ((org-agenda-overriding-header (savolla/org-agenda-centered-header &quot;󰃶  Today&quot;))
+           (org-agenda-start-day &quot;0d&quot;) ; start from today
+           (org-agenda-span 1) ; display current day only
+           (org-deadline-warning-days 14) ; remind upcoming deadlines before 2 weeks
+           (org-agenda-skip-function &#39;(org-agenda-skip-entry-if &#39;todo &#39;(&quot;DOING&quot; &quot;DONE&quot; &quot;CANCEL&quot; &quot;NEXT&quot;)))
+           ))
+
+  (todo &quot;READ&quot; ((org-agenda-overriding-header (savolla/org-agenda-centered-header &quot;  Reading&quot;))))
+  (todo &quot;TODO&quot; ((org-agenda-overriding-header (savolla/org-agenda-centered-header &quot;  Todo&quot;))))
+  (todo &quot;DONE&quot; ((org-agenda-overriding-header (savolla/org-agenda-centered-header &quot;  Done&quot;))))
+  (todo &quot;CANCEL&quot; ((org-agenda-overriding-header (savolla/org-agenda-centered-header &quot;󰜺  Canceled&quot;))))
+  )
+ ((org-agenda-tag-filter-preset &#39;(&quot;+_personal&quot;)))
+ )
+
+(&quot;k&quot; &quot;kartaca work agenda&quot;
+ (
+  (tags &quot;+_job/DOING&quot; ((org-agenda-overriding-header &quot;󰌃  Active Jobs&quot;)))
+  (tags &quot;+_job/NEXT&quot; ((org-agenda-overriding-header &quot;&quot;)))
+  (tags &quot;+_job/WAIT&quot; ((org-agenda-overriding-header &quot;&quot;)))
+
+  (tags &quot;-_job/DOING&quot; ((org-agenda-overriding-header &quot;\n 󱌣  Active Tasks &quot;)))
+  (tags &quot;-_job/NEXT&quot; ((org-agenda-overriding-header &quot;&quot;)))
+  (tags &quot;-_job/WAIT&quot; ((org-agenda-overriding-header &quot;&quot;)))
+
+  (agenda &quot;&quot;
+          (
+           (org-agenda-overriding-header (savolla/org-agenda-centered-header &quot;󰃶  Today&quot;))
+           (org-agenda-start-day &quot;0d&quot;)
+           (org-agenda-span 1)
+           (org-deadline-warning-days 14)
+           (org-agenda-skip-function &#39;(org-agenda-skip-entry-if &#39;todo &#39;(&quot;DOING&quot; &quot;DONE&quot; &quot;CANCEL&quot; &quot;NEXT&quot;)))
+           ))
+
+  ;; open jobs
+  (tags &quot;+_job/JOB&quot; ((org-agenda-overriding-header (savolla/org-agenda-centered-header &quot;󰌃  Open Jobs&quot;))))
+
+  ;; open tasks
+  (tags &quot;-_job/TODO&quot; ((org-agenda-overriding-header (savolla/org-agenda-centered-header &quot;  Open Tasks&quot;))))
+
+  ;; closed jobs
+  (tags &quot;+_job/DONE&quot; ((org-agenda-overriding-header (savolla/org-agenda-centered-header &quot;󰌃  Closed Jobs&quot;))))
+  (tags &quot;+_job/CANCEL&quot; ((org-agenda-overriding-header &quot;&quot;)))
+
+  ;; closed tasks
+  (tags &quot;-_job/DONE&quot; ((org-agenda-overriding-header (savolla/org-agenda-centered-header &quot;  Closed Tasks&quot;))))
+  (tags &quot;-_job/CANCEL&quot; ((org-agenda-overriding-header &quot;&quot;)))
+  )
+ ((org-agenda-tag-filter-preset &#39;(&quot;+_work&quot; &quot;+kartaca&quot;)))
+ )
+))
+</code></pre>
+<h2 id="evil">evil</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(setq evil-vsplit-window-right t)
+(setq evil-split-window-below t)
+
+(map! :n &quot;C-&lt;up&gt;&quot; #&#39;evil-window-increase-height)
+(map! :n &quot;C-&lt;down&gt;&quot; #&#39;evil-window-decrease-height)
+(map! :n &quot;C-&lt;right&gt;&quot; #&#39;evil-window-decrease-width)
+(map! :n &quot;C-&lt;left&gt;&quot; #&#39;evil-window-increase-width)
+
+(map! :leader :desc &quot;switch buffer&quot; &quot;b l&quot; #&#39;consult-buffer)
+(map! :leader :desc &quot;last buffer&quot; &quot;b b&quot; #&#39;evil-switch-to-windows-last-buffer)
+
+;; jk will be used as Esc
+(setq evil-escape-key-sequence &quot;jk&quot;)
+
+;; better live navigation
+(define-key evil-normal-state-map (kbd &quot;j&quot;) &#39;evil-next-visual-line)
+(define-key evil-normal-state-map (kbd &quot;k&quot;) &#39;evil-previous-visual-line)
+
+;; prevent cursor shift to the left on mode switches
+(setq evil-move-cursor-back nil)
+(setq evil-move-beyond-eol t)
+
+(setq evil-want-fine-undo t)
+
+;; easyjump
+(setq evil-snipe-mode 1)
+(setq evil-snipe-override-mode 1)
+(define-key evil-normal-state-map (kbd &quot;f&quot;) &#39;avy-goto-char-timer)
+(define-key evil-visual-state-map (kbd &quot;f&quot;) &#39;avy-goto-char-timer)
+(setq avy-timeout-seconds 0.01)
+
+;; window separator (does not work on tui)
+(set-face-background &#39;vertical-border (face-background &#39;default))
+(set-display-table-slot standard-display-table &#39;vertical-border (make-glyph-code ?│))
+
+;; does not work always..
+(define-key evil-normal-state-map (kbd &quot;L&quot;) &#39;evil-end-of-line) ;; shift + l go to end of line
+(define-key evil-normal-state-map (kbd &quot;H&quot;) &#39;evil-first-non-blank) ;; shift + h go to start of line
+</code></pre>
+<h2 id="projectile">projectile</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(setq projectile-auto-cleanup-known-projects t)
+(setq projectile-auto-update-cache t)
+
+(setq projectile-known-projects
+      &#39;(&quot;~/resource/notes/org/&quot;
+        &quot;~/.config/emacs/&quot;
+
+        ;; personal projects
+        &quot;~/project/dev/nazg&quot;
+
+        &quot;~/project/repos/one-ring/&quot;
+        &quot;~/project/repos/legolas/&quot;
+        &quot;~/project/repos/gimly/&quot;
+        &quot;~/project/repos/sauron/&quot;
+        &quot;~/project/repos/tolkien/&quot;
+        &quot;~/project/repos/soup/&quot;
+
+        &quot;~/project/kartaca/hopi/repos/bekci2&quot;
+        &quot;~/project/kartaca/hopi/repos/bird-usy&quot;
+        ))
+</code></pre>
+<h2 id="treemacs">treemacs</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(after! treemacs
+  (treemacs-follow-mode 1)
+  (setq treemacs-width 45)
+  (setq treemacs-position &#39;right)
+  ;; (setq treemacs-text-scale -2) ;; enable if using emacs gui
+  (setq treemacs-git-mode &#39;extended)
+  (setq treemacs-width-is-initially-locked nil) ;; enable manual width adjustment using mouse
+  )
+</code></pre>
+<h2 id="vterm">vterm</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(after! vterm
+  (set-popup-rule! &quot;*doom:vterm-popup&quot;
+    :size 0.25
+    :select t
+    :quit nil))
+
+(with-eval-after-load &#39;vterm
+  (define-key vterm-mode-map (kbd &quot;M-o&quot;) #&#39;vterm--self-insert) ;; Allow tmux prefix (M-o) passthrough
+  (define-key vterm-mode-map (kbd &quot;C-l&quot;) nil) ;; accepting zsh autosuggestions
+  (define-key vterm-mode-map (kbd &quot;C-g&quot;) nil) ;; zsh fzf cd utility
+  )
+
+(defun my/vterm-cd-to-buffer-dir ()
+  &quot;CD into the directory of the current buffer when opening vterm.&quot;
+  (when-let* ((file (buffer-file-name (get-buffer (or (buffer-name) &quot;&quot;))))
+              (dir (file-name-directory file)))
+    (vterm-send-string (format &quot;cd %s\n&quot; (shell-quote-argument dir)))))
+
+(add-hook! &#39;vterm-mode-hook #&#39;my/vterm-cd-to-buffer-dir)
+</code></pre>
+<h2 id="eat">eat</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>;; eat
+(after! eat
+  (set-popup-rule! &quot;^\\*eat\\*&quot;
+    :side &#39;bottom
+    :size 0.25
+    :select t
+    :quit nil))
+
+(defun my/eat-toggle ()
+  (interactive)
+  (let* ((default-directory (or (projectile-project-root) default-directory))
+         (buffer (get-buffer &quot;*eat*&quot;)))
+    (if (and buffer (get-buffer-window buffer))
+        (delete-window (get-buffer-window buffer))
+      (if buffer
+          (pop-to-buffer buffer)
+        (eat)))))
+
+(map! :leader
+      :prefix (&quot;o&quot; . &quot;toggle&quot;)
+      :desc &quot;Eat terminal&quot; &quot;t&quot; #&#39;my/eat-toggle)
+</code></pre>
+<h2 id="which-key">which-key</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(setq which-key-idle-delay 0.25) ;; reduce delay in which-key
+(setq which-key-idle-secondary-delay 0)
+</code></pre>
+<h2 id="mu4e">mu4e</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(after! mu4e
+  ;; nixos: mu4e elisp lives in the Nix store, not a standard path.
+  ;; this dynamically resolves it so it survives package updates.
+  (add-to-list &#39;load-path
+               (expand-file-name
+                &quot;../../share/emacs/site-lisp/mu4e&quot;
+                (file-truename (executable-find &quot;mu&quot;))))
+
+  ;; core paths
+  (setq mu4e-maildir &quot;~/area/mail&quot;
+        mu4e-get-mail-command &quot;mbsync -a&quot;
+        mu4e-update-interval 300) ;; update mails every 5 minutes
+
+  (setq mu4e-drafts-folder &quot;/personal/[Gmail]/Drafts&quot;
+        mu4e-sent-folder   &quot;/personal/[Gmail]/Sent Mail&quot;
+        mu4e-trash-folder  &quot;/personal/[Gmail]/Trash&quot;
+        mu4e-refile-folder &quot;/personal/[Gmail]/Archive&quot;)
+
+  ;; sending via msmtp
+  (setq sendmail-program (executable-find &quot;msmtp&quot;)
+        send-mail-function             &#39;sendmail-send-it
+        message-send-mail-function     &#39;message-send-mail-with-sendmail
+        message-sendmail-f-is-evil     t
+        message-sendmail-extra-arguments &#39;(&quot;--read-envelope-from&quot;))
+
+  ;; quality of life
+  (setq mu4e-view-show-images t
+        mu4e-compose-signature-auto-include t
+        mu4e-sent-messages-behavior &#39;delete))  ; remove this line if not Gmail
+</code></pre>
+<h2 id="calibre">calibre</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(use-package! calibredb
+  :commands calibredb
+  :config
+  (setq calibredb-root-dir &quot;~/resource/books&quot;
+        calibredb-db-dir (expand-file-name &quot;metadata.db&quot; calibredb-root-dir)
+        calibredb-library-alist &#39;((&quot;~/resource/books&quot;))
+        calibredb-format-all-the-icons t)
+
+  ;; Set up key bindings for calibredb-search-mode
+  (map! :map calibredb-search-mode-map
+        :n &quot;RET&quot; #&#39;calibredb-find-file
+        :n &quot;?&quot; #&#39;calibredb-dispatch
+        :n &quot;a&quot; #&#39;calibredb-add
+        :n &quot;d&quot; #&#39;calibredb-remove
+        :n &quot;j&quot; #&#39;calibredb-next-entry
+        :n &quot;k&quot; #&#39;calibredb-previous-entry
+        :n &quot;l&quot; #&#39;calibredb-open-file-with-default-tool
+        :n &quot;s&quot; #&#39;calibredb-set-metadata-dispatch
+        :n &quot;S&quot; #&#39;calibredb-switch-library
+        :n &quot;q&quot; #&#39;calibredb-search-quit))
+</code></pre>
+<h2 id="emms">emms</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(after! emms
+  (require &#39;emms-setup)
+  (require &#39;emms-player-mpd)
+  (emms-all)
+  (setq emms-player-list &#39;(emms-player-mpd))
+  (add-to-list &#39;emms-info-functions &#39;emms-info-mpd)
+
+  ;; mpd settings (make sure it matches your mpd.conf exactly)
+  (setq emms-player-mpd-server-name &quot;localhost&quot;)
+  (setq emms-player-mpd-server-port &quot;6600&quot;)
+  (setq emms-player-mpd-music-directory &quot;~/resource/music&quot;)
+
+  ;; vim keybinds
+  (require &#39;evil-collection-emms)
+  (evil-collection-emms-setup)   ; gives you the full default vim binding set
+
+  ;; makes the following keybinding work
+  (evil-set-initial-state &#39;emms-browser-mode &#39;normal)
+
+  ;; custom overrides for emms-browser-mode
+  (map! :map emms-browser-mode-map
+        :n &quot;j&quot;      #&#39;evil-next-line
+        :n &quot;k&quot;      #&#39;evil-previous-line
+        :n [tab]    #&#39;emms-browser-toggle-subitems      ; single-level fold/unfold
+        :n [return] #&#39;emms-browser-add-tracks           ; unchanged, kept explicit for clarity
+        ;; browse-by-structure shortcuts
+        ;; ga/gA/gb/gy/gc/gp already come from evil-collection-emms:
+        ;;   ga artist | gA album | gb genre | gy year | gc composer | gp performer
+        ;; adding the one type evil-collection didn&#39;t cover:
+        :n &quot;go&quot;     #&#39;emms-browse-by-albumartist)
+
+  ;; open the browser defaulting to album view instead of emms-smart-browse&#39;s default
+  (defun my/emms-browse-albums ()
+    &quot;Open the EMMS browser, listing music by album.&quot;
+    (interactive)
+    (emms-browse-by-album))
+
+  ;; bind it wherever you currently invoke the browser, e.g.:
+  (map! :leader
+        (:prefix-map (&quot;m&quot; . &quot;music&quot;)
+         :desc &quot;Browse music (by album)&quot; &quot;m&quot; #&#39;my/emms-browse-albums
+         :desc &quot;Browse by artist&quot;        &quot;a&quot; #&#39;emms-browse-by-artist
+         :desc &quot;Browse by album&quot;         &quot;A&quot; #&#39;emms-browse-by-album
+         :desc &quot;Browse by genre&quot;         &quot;g&quot; #&#39;emms-browse-by-genre
+         :desc &quot;Browse by year&quot;          &quot;y&quot; #&#39;emms-browse-by-year
+         :desc &quot;Browse by composer&quot;      &quot;c&quot; #&#39;emms-browse-by-composer
+         :desc &quot;Browse by performer&quot;     &quot;p&quot; #&#39;emms-browse-by-performer
+         :desc &quot;Browse by album artist&quot;  &quot;o&quot; #&#39;emms-browse-by-albumartist
+         :desc &quot;Playlist&quot;                &quot;P&quot; #&#39;emms-playlist-mode-go))
+
+  ;; connect to mpd
+  (emms-player-mpd-connect)
+
+  ;; setup caching mechanism to prevent running mpd sync on every emacs startup
+  (setq emms-cache-file (expand-file-name &quot;emms/cache&quot; doom-cache-dir))
+  (emms-cache 1)
+  (emms-cache-restore)
+
+  ;; album covers
+  (setq emms-browser-covers &#39;emms-browser-cache-thumbnail-async)
+  ;; (setq emms-browser-default-covers
+  ;;       (list &quot;~/.config/doom/emms/no-cover-small.jpg&quot; nil nil))
+
+  ;; cosmetic
+  (emms-mode-line-mode 1)
+  (emms-playing-time-mode 1)
+  )
+
+;;;; bindings for emms
+(map! :leader :desc &quot;go to emms playlist&quot;  &quot;j m l&quot; #&#39;emms-playlist-mode-go
+      :leader :desc &quot;browse music&quot;         &quot;j m b&quot; #&#39;emms-browser
+      :leader :desc &quot;pause track&quot;          &quot;j m x&quot; #&#39;emms-pause
+      :leader :desc &quot;stop track&quot;           &quot;j m s&quot; #&#39;emms-stop
+      :leader :desc &quot;play previous track&quot;  &quot;j m p&quot; #&#39;emms-previous
+      :leader :desc &quot;play next track&quot;      &quot;j m n&quot; #&#39;emms-next)
+</code></pre>
+<h2 id="dirvish">dirvish</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(use-package! dirvish
+  :init
+  (require &#39;dired-x) ;; needed for dired-omit-mode
+
+  :config
+  ;; Make omit-mode actually hide dotfiles (by default it only hides
+  ;; backup/autosave/lock files and `.`/`..`, not things like `.config`)
+  (setq dired-omit-files
+        (concat dired-omit-files &quot;\\|^\\..*$&quot;))
+
+  ;; Start every Dired/Dirvish buffer with hidden files... hidden
+  (add-hook &#39;dired-mode-hook #&#39;dired-omit-mode)
+
+  (map! :map dired-mode-map
+        :n &quot;DEL&quot; #&#39;dired-omit-mode        ; backspace = toggle hidden files
+        ))
+</code></pre>
+<h2 id="irc-circe">irc (circe)</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(with-eval-after-load &#39;circe
+  (set-irc-server! &quot;irc.libera.chat&quot;
+    `(:tls t
+      :port 6697
+      :nick &quot;savolla&quot;
+      :sasl-username ,(+pass-get-user   &quot;savolla/social/irc/libera/savolla&quot;)
+      :sasl-password (lambda (&amp;rest _) (+pass-get-secret &quot;savolla/social/irc/libera/savolla&quot;))
+      :channels (&quot;#emacs&quot; &quot;#linux&quot;)))
+
+  (set-irc-server! &quot;irc.oftc.net&quot;
+    `(:tls t
+      :port 6697
+      :nick &quot;inferi&quot;
+      :sasl-username ,(+pass-get-user   &quot;savolla/social/irc/oftc/inferi&quot;)
+      :sasl-password (lambda (&amp;rest _) (+pass-get-secret &quot;savolla/social/irc/oftc/inferi&quot;))
+      :channels (&quot;#debian&quot; &quot;#tor&quot; &quot;#suckless&quot;))))
+</code></pre>
+<h2 id="elfeed">elfeed</h2>
+<p>RSS feed reader for emacs</p>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(after! elfeed
+  (elfeed-update)
+  (setq elfeed-search-filter &quot;@6-months-ago&quot;)
+  (setq elfeed-search-face-alist
+        &#39;(
+          (reddit . (:foreground &quot;orange&quot;))
+          (turkey . (:foreground &quot;red&quot;))
+          (youtube . (:foreground &quot;white&quot; :background &quot;red&quot; :weight bold))
+          (favorite . (:background &quot;gold&quot;))
+          ))
+  (map! :map elfeed-search-mode-map :n &quot;o&quot; #&#39;elfeed-search-browse-url)
+  )
+
+;; these are required otherwise you&#39;ll have to do it manually anyway
+(require &#39;elfeed-goodies)
+(elfeed-goodies/setup)
+</code></pre>
+<h3 id="my-feeds">my feeds</h3>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(custom-set-variables
+ &#39;(elfeed-feeds
+   (quote
+    (
+     (&quot;https://dindi.garjola.net/rss.xml&quot;                          emacs favorite)
+     (&quot;https://www.reddit.com/r/linux.rss&quot;                         reddit)
+     (&quot;https://www.gamingonlinux.com/article_rss.php&quot;              gaming)
+     (&quot;https://hackaday.com/blog/feed/&quot;                            hackaday)
+     (&quot;https://linux.softpedia.com/backend.xml&quot;                    softpedia)
+     (&quot;https://www.zdnet.com/topic/linux/rss.xml&quot;                  zdnet)
+     (&quot;http://feeds.feedburner.com/d0od&quot;                           omgubuntu)
+     (&quot;https://www.computerworld.com/index.rss&quot;                    computerworld)
+     (&quot;https://www.networkworld.com/category/linux/index.rss&quot;      networkworld)
+     (&quot;https://www.techrepublic.com/rssfeeds/topic/open-source/&quot;   techrepublic)
+     (&quot;https://betanews.com/feed&quot;                                  betanews)
+     (&quot;http://lxer.com/module/newswire/headlines.rss&quot;              lxer)
+
+     (&quot;https://news.ycombinator.com/rss&quot;                          news)
+     (&quot;https://lobste.rs/rss&quot;                                     news)
+     (&quot;https://www.theverge.com/rss/index.xml&quot;                    news)
+     (&quot;https://feeds.arstechnica.com/arstechnica/index&quot;           news)
+     (&quot;https://www.wired.com/feed/rss&quot;                            news)
+
+     (&quot;https://this-week-in-rust.org/rss.xml&quot;                     programming)
+     (&quot;https://blog.rust-lang.org/feed.xml&quot;                       programming)
+     (&quot;https://go.dev/blog/feed.atom&quot;                             programming)
+     (&quot;https://www.python.org/dev/peps/peps.rss/&quot;                 programming)
+     (&quot;https://planetpython.org/rss20.xml&quot;                        programming)
+     (&quot;https://martinfowler.com/feed.atom&quot;                        programming)
+     (&quot;https://www.joelonsoftware.com/feed/&quot;                      programming)
+     (&quot;https://nullprogram.com/feed/&quot;                             programming)
+     (&quot;https://danluu.com/atom.xml&quot;                               programming)
+     (&quot;https://blog.regehr.org/feed&quot;                              programming)
+     (&quot;https://www.joshwcomeau.com/rss.xml&quot;                       programming)
+     (&quot;https://overreacted.io/rss.xml&quot;                            programming)
+     (&quot;https://stackoverflow.blog/feed/&quot;                          programming)
+
+     (&quot;https://fedoramagazine.org/feed/&quot;                          linux)
+     (&quot;https://www.omgubuntu.co.uk/feed&quot;                          linux)
+     (&quot;https://www.phoronix.com/rss.php&quot;                          linux)
+     (&quot;https://itsfoss.com/feed/&quot;                                 linux)
+     (&quot;https://distrowatch.com/news/dwd.xml&quot;                      linux)
+     (&quot;https://www.debian.org/News/news&quot;                          linux)
+     (&quot;https://opensource.com/feed&quot;                               linux)
+
+     (&quot;http://planet.emacsen.org/atom.xml&quot;                        emacs)
+     (&quot;https://sachachua.com/blog/feed/&quot;                          emacs)
+     (&quot;https://emacsredux.com/atom.xml&quot;                           emacs)
+     (&quot;https://irreal.org/blog/?feed=rss2&quot;                        emacs)
+     (&quot;https://www.masteringemacs.org/feed&quot;                       emacs)
+
+     (&quot;https://krebsonsecurity.com/feed/&quot;                         security privacy)
+     (&quot;https://www.schneier.com/feed/atom/&quot;                       security privacy)
+     (&quot;https://googleprojectzero.blogspot.com/feeds/posts/default&quot; security privacy)
+     (&quot;https://feeds.feedburner.com/TheHackersNews&quot;               security privacy)
+     (&quot;https://www.darkreading.com/rss.xml&quot;                       security privacy)
+
+     (&quot;https://stratechery.com/feed/&quot;                             bigtech industry)
+     (&quot;https://www.theinformation.com/feed&quot;                       bigtech industry)
+     (&quot;https://spectrum.ieee.org/feeds/feed.rss&quot;                  bigtech industry)
+
+
+     (&quot;https://netflixtechblog.com/feed&quot; engineering)
+     (&quot;https://engineering.fb.com/feed/&quot; engineering)
+     (&quot;https://github.blog/feed/&quot; engineering)
+     (&quot;https://blog.cloudflare.com/rss/&quot; engineering)
+     (&quot;https://aws.amazon.com/blogs/aws/feed/&quot; engineering)
+     (&quot;https://stackoverflow.blog/engineering/feed/&quot; engineering)
+
+     (&quot;https://openai.com/news/rss.xml&quot; ai)
+     (&quot;https://www.anthropic.com/rss.xml&quot; ai)
+     (&quot;https://ai.googleblog.com/feeds/posts/default&quot; ai)
+     (&quot;https://huggingface.co/blog/feed.xml&quot; ai)
+     (&quot;https://www.deeplearning.ai/the-batch/feed/&quot; ai)
+
+     ;; youtube
+     (&quot;https://www.youtube.com/feeds/videos.xml?channel_id=UCsBjURrPoezykLs9EqgamOA&quot; youtube news) ;; # Fireship
+     (&quot;https://www.youtube.com/feeds/videos.xml?channel_id=UC8ENHE5xdFSwx71u3fDH5Xw&quot; youtube rust neovim) ;; ThePrimeagen
+     (&quot;https://www.youtube.com/feeds/videos.xml?channel_id=UCbRP3c757lWg9M-U7TyEkXA&quot; youtube) ;; Theo
+     (&quot;https://www.youtube.com/feeds/videos.xml?channel_id=UCZgt6AzoyjslHTC9dz0UoTw&quot; youtube system-design) ;; ByteByteGo
+     (&quot;https://www.youtube.com/feeds/videos.xml?channel_id=UCUMwY9iS8oMyWDYIe6_RmoA&quot; youtube) ;; No Boilerplate
+     (&quot;https://www.youtube.com/feeds/videos.xml?channel_id=UCAiiOTio8Yu69c3XnR7nQBQ&quot; youtube emacs) ;; System Crafters
+     (&quot;https://www.youtube.com/feeds/videos.xml?channel_id=UCVls1GmFKf6WlTraIb_IaJg&quot; youtube emacs linux) ;; DistroTube
+     (&quot;https://www.youtube.com/feeds/videos.xml?channel_id=UC9-y-6csu5WGm29I7JiwpnA&quot; youtube computers) ;; Computerphile
+
+     ;; politics
+     (&quot;https://www.reddit.com/r/Turkey.rss&quot;                reddit turkey news)
+     ))))
+</code></pre>
+<p>*</p>
+<h2 id="hooks">hooks</h2>
+<pre class="elisp"
+data-tangle="/home/savolla/.config/doom/config-tangled.el"><code>(add-hook &#39;emacs-startup-hook #&#39;my-startup-setup)
+(add-hook &#39;auto-save-hook &#39;org-save-all-org-buffers)
+(add-hook &#39;org-mode-hook (lambda () (display-line-numbers-mode 0))) ;; disable line numbers in org
+</code></pre>
+<h2 id="performance">performance</h2>
+<pre class="elisp"><code>;; performance settings
+;;;; gc settings
+(setq gc-cons-threshold (* 100 1024 1024))
+(run-with-idle-timer 5 t #&#39;garbage-collect)
+</code></pre>

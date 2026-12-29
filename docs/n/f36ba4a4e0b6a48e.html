@@ -1,0 +1,39 @@
+<p>scale a <a
+href="https://zk.invalid/733c0ed2-5a1e-4556-9b86-8b04e0b73905">redis</a>
+<a
+href="https://zk.invalid/53660a30-16da-4798-a790-d81fe57744ac">statefulset</a>
+to three replicas for read scale-out and fault tolerance, electing the
+first replica as master:</p>
+<ol>
+<li>write a launch script that reads the password from the mounted <a
+href="https://zk.invalid/c3cbf3b8-c485-4def-b9a2-7e3d4086e1ba">secret</a>
+and starts the first replica as master and the others as its
+slaves:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/sh</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="va">PASSWORD</span><span class="op">=</span><span class="va">$(</span><span class="fu">cat</span> /etc/redis-passwd/passwd<span class="va">)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>  <span class="st">&quot;</span><span class="va">${HOSTNAME}</span><span class="st">&quot;</span> == <span class="st">&quot;redis-0&quot;</span> <span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="ex">redis-server</span> <span class="at">--requirepass</span> <span class="va">${PASSWORD}</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="ex">redis-server</span> <span class="at">--slaveof</span> redis-0.redis 6379 <span class="at">--masterauth</span> <span class="va">${PASSWORD}</span> <span class="at">--requirepass</span> <span class="va">${PASSWORD}</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span></code></pre></div>
+<ol>
+<li>create a <a
+href="https://zk.invalid/cfda4466-3fa0-426e-a2a7-9bcc1c14813b">configmap</a>
+from the script:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> create configmap redis-config <span class="at">--from-file</span><span class="op">=</span>./launch.sh</span></code></pre></div>
+<ol>
+<li>add the configmap and the secret <a
+href="https://zk.invalid/3d7f46de-6837-4327-a98a-872261cf1bee">volume</a>
+to the <a
+href="https://zk.invalid/67bf2fa5-cb95-47e6-bab6-0bf76366b63d">statefulset
+manifest</a> and run the script as the container command; if any one of
+the three replicas fails, the application keeps running on the remaining
+two until it is restored.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 32</li></ul>

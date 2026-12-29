@@ -1,0 +1,12 @@
+<p>both steer <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+to specialized hardware such as <a
+href="https://zk.invalid/f745d4b8-d79c-4711-bc6c-258e737e9c04">gpu</a>
+<a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">nodes</a>,
+in opposite directions: a <code>nodeSelector</code> makes a pod request
+a node that has the right label, while a taint on the node reserves it
+by keeping out every pod that does not tolerate it. used together, the
+taint reserves the node for gpu workloads only and the nodeselector
+automatically steers those workloads onto it.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 153</li></ul>

@@ -1,0 +1,12 @@
+<p>for a three-tier application in a single namespace with the tiers
+labeled <code>tier: "web"</code>, <code>tier: "api"</code> and
+<code>tier: "db"</code>, give the web tier a policy accepting <a
+href="https://zk.invalid/d0726241-09a8-472d-b6c7-73f264f0fd13">ingress</a>
+from all sources (an empty <code>from</code> entry), a policy for the
+api tier allowing ingress only from <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+labeled <code>tier: "web"</code> as in <a
+href="https://zk.invalid/b6828cd2-90d0-47ea-9ce8-0e56dd793b55">networkpolicy
+allowing ingress from labeled pods</a>, and a policy for the db tier
+allowing ingress only from pods labeled <code>tier: "api"</code>.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 195</li></ul>

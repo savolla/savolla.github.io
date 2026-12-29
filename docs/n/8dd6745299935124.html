@@ -1,0 +1,15 @@
+<ol>
+<li>create an <code>ExternalName</code> <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+whose <code>spec.externalName</code> is the external resource's <a
+href="https://zk.invalid/b3b6a688-6d11-4209-9990-21c6b5f1b049">dns</a>
+name, following <a
+href="https://zk.invalid/a6646753-bc81-42fe-8b47-1edd750f40c4">externalname
+service manifest</a>.</li>
+<li>check that the cluster's dns servers can resolve that dns name; a
+globally resolvable name works automatically.</li>
+<li>if the name lives on a company-local dns server, update the dns
+server's configuration in its <code>ConfigMap</code> so the cluster
+queries that alternate resolver.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 246</li></ul>

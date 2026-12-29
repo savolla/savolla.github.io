@@ -1,0 +1,13 @@
+<p>in static provisioning the kubernetes administrator manually
+provisions the underlying storage and creates a <a
+href="https://zk.invalid/f7c303ca-6c2f-4103-ab18-a466d3a5bc98">persistentvolume</a>
+object for each <a
+href="https://zk.invalid/3d7f46de-6837-4327-a98a-872261cf1bee">volume</a>;
+a user then creates a <a
+href="https://zk.invalid/8b1a78d7-793b-47a4-900e-2954927ba91d">persistentvolumeclaim</a>
+that either references a specific persistentvolume by name or states
+requirements such as the minimum size and desired access mode, and
+kubernetes binds the claim to an available persistentvolume meeting
+those criteria; once bound, the volume is unavailable for any other
+claim.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. [305, 324]</li></ul>

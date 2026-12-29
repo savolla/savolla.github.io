@@ -1,0 +1,10 @@
+<p>a headless <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+has no cluster ip, so resolving its name returns not a single a record
+but one a record for each <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+that is part of the service; the client can then connect directly to a
+pod, and the connection doesn't pass through the service.</p>
+<img class="diagram" alt="plantuml diagram" src="img/876939959f0748b9.svg">
+
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 374</li></ul>

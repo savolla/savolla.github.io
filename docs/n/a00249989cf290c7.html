@@ -1,0 +1,16 @@
+<p>if the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+of an indexed <a
+href="https://zk.invalid/112817af-05cd-4568-b9ab-9ccfdb408f1a">job</a>
+know the value of <code>completions</code>, they can find all their
+peers by <a
+href="https://zk.invalid/b3b6a688-6d11-4209-9990-21c6b5f1b049">dns</a>
+alone, without asking the api server for names or addresses: each pod's
+address is
+<code>&lt;job_name&gt;-&lt;index&gt;.&lt;service_name&gt;.&lt;namespace&gt;.svc.cluster.local</code>,
+built from the job name, the pod's completion index, the <a
+href="https://zk.invalid/98e73802-ea30-4611-a082-fb5bee1453c0">headless
+service</a> name, the namespace and the cluster domain suffix. within
+the same namespace the address can be shortened to
+<code>&lt;job_name&gt;-&lt;index&gt;.&lt;service_name&gt;</code>.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 629</li></ul>

@@ -1,0 +1,13 @@
+<p>first see <a
+href="https://zk.invalid/2d4db780-7261-4bb2-9937-f94c6b2fce9b">20260612135035</a></p>
+<p>never use <code class="verbatim">keys *</code> in <code
+class="verbatim">redis-cli</code>. these are better alternatives;</p>
+<p>scan before accessing the cli</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">redis-cli</span> <span class="at">-h</span> REDIS_HOST <span class="at">--scan</span></span></code></pre></div>
+<p>or with a regex pattern</p>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">redis-cli</span> <span class="at">-h</span> REDIS_HOST <span class="at">--scan</span> <span class="at">--pattern</span> YOUR_REGEX_HERE</span></code></pre></div>
+<p>example;</p>
+<div class="sourceCode" id="cb3" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">redis-cli</span> <span class="at">-h</span> 10.0.0.3 <span class="at">--scan</span> <span class="at">--pattern</span> <span class="st">&quot;BULK:EMAIL:SEND:*&quot;</span></span></code></pre></div>

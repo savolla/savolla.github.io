@@ -1,0 +1,20 @@
+<p>when the workload of an indexed <a
+href="https://zk.invalid/112817af-05cd-4568-b9ab-9ccfdb408f1a">job</a>
+expects fixed, complex input — for example an image that always
+processes a file at <code>&lt;some_path&gt;/file.bin</code> — an <a
+href="https://zk.invalid/f67c1909-28f9-4e4c-b97d-d1483f8011fe">init
+container</a> can turn the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>'s
+completion index into that input: it reads
+<code>JOB_COMPLETION_INDEX</code>, finds the matching file on a network
+<a
+href="https://zk.invalid/3d7f46de-6837-4327-a98a-872261cf1bee">volume</a>,
+and copies it or symlinks it as <code>file.bin</code> into a shared
+volume mounted where the main container expects it. the main container
+then processes the file without knowing anything about the index or the
+total number of pods.</p>
+<p>@startuml component "NAS volume" as nas component "shared volume" as
+sv [init container] as init [main container] as main nas -down-&gt; init
+: find file by index init -down-&gt; sv : copy or symlink sv -down-&gt;
+main : mounted at /var/input @enduml @enduml</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 621</li></ul>

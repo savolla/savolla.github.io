@@ -1,0 +1,12 @@
+<p>in <a
+href="https://zk.invalid/d14b7690-b848-4ba5-b8a9-aed1ff229184">tensorflow</a>'s
+distributed architecture, most of the network traffic during training
+comes from two exchanges: the parameter servers distribute variables to
+each training <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>,
+and each node sends gradients back to the parameter server. how long
+this exchange takes directly determines how long the model takes to
+train.</p>
+<img class="diagram" alt="plantuml diagram" src="img/8f570f6a67fd77a9.svg">
+
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 267</li></ul>

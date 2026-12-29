@@ -1,0 +1,23 @@
+<ul>
+<li>you need one jenkins master up and running</li>
+<li>you need to generate an ssh keypair on jenkins master</li>
+<li>on the other machine you want to make the agent, make sure you
+installed <code class="verbatim">java</code> on it.</li>
+<li>if it's ubuntu or debian <a
+href="https://zk.invalid/2d89c15f-c266-483d-aeaf-ee12683f2ebc">install
+java on ubuntu or debian</a></li>
+<li>copy jenkins master's ssh public key to remote agent machine. see:
+<a href="https://zk.invalid/7e1c0ca7-2915-42a5-9a06-6e742c722876">copy
+public ssh key to another machine</a></li>
+<li>add ssh credentials in jenkins
+<ul>
+<li>Kind: SSH Username with private key</li>
+<li>Username: The SSH user on the agent</li>
+<li>Private Key: Paste the private key from <strong>jenkins
+master</strong> <code class="verbatim">~/.ssh/id_rsa</code></li>
+<li>Optionally, set ID and description</li>
+</ul></li>
+<li>add a new node from jenkins ui and use the credentials above</li>
+<li>after succesfull agent creation don't forget to set built-in node's
+executors to 0</li>
+</ul>

@@ -1,0 +1,11 @@
+<p>a <a
+href="https://zk.invalid/3b12bae3-f777-41e9-adb3-cd4a38b61a6a">replicaset</a>
+only guarantees the presence of the specified number of <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>,
+not their health: pods whose containers keep crashing or failing their
+probes are not replaced by the <a
+href="https://zk.invalid/96133d35-5406-459b-9af1-1abb5534114d">controller</a>
+even though it sees that fewer replicas are ready — if the remaining
+pods can't carry the traffic in production, you have to delete the
+faulty pod yourself.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 482</li></ul>

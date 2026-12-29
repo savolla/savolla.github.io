@@ -1,0 +1,16 @@
+<p>a <a
+href="https://zk.invalid/53660a30-16da-4798-a790-d81fe57744ac">statefulset</a>
+makes sure only one instance of each identity runs at any moment:
+because two <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+can never share a name in a namespace, the ordinal scheme by itself
+rules out duplicates. when a <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+stops reporting, the <a
+href="https://zk.invalid/96133d35-5406-459b-9af1-1abb5534114d">controller</a>
+therefore leaves its pods alone instead of starting replacements, since
+the containers there may still be alive — a <a
+href="https://zk.invalid/3b12bae3-f777-41e9-adb3-cd4a38b61a6a">replicaset</a>,
+by contrast, would spawn replacements and risk two copies of the same
+workload running side by side.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 538</li></ul>

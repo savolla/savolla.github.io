@@ -1,0 +1,8 @@
+<p>run a <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+in the namespace and describe it to see the requests and limits
+kubernetes settled on:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> run team-1-pod <span class="at">--image</span><span class="op">=</span>nginx <span class="at">-n</span> team-1</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> describe pod team-1-pod <span class="at">-n</span> team-1</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 166</li></ul>

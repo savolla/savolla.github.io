@@ -1,0 +1,13 @@
+<p>adding a <a
+href="https://zk.invalid/c187e73a-fe75-45c5-ac9b-cf6ae49acd5a">label
+selector</a> to a <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+makes kubernetes start managing its <code>Endpoints</code> object again,
+and removing the selector stops kubernetes from updating it so the <a
+href="https://zk.invalid/28429e36-cee9-4aae-aad2-8ecb320737d8">endpoints</a>
+are yours to manage. editing the existing <code>Service</code> object
+this way keeps the cluster ip constant, so clients don't notice the
+service moving between in-cluster <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+and external endpoints.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 372</li></ul>

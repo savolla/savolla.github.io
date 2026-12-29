@@ -1,0 +1,23 @@
+<p>most <a
+href="https://zk.invalid/112817af-05cd-4568-b9ab-9ccfdb408f1a">job</a>
+<a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+run independently, but pods that must talk to specific peers or to all
+peers can reach each other with three changes:</p>
+<ol>
+<li>set <code>completionMode</code> of the job to <code>Indexed</code>
+so the pods get predictable hostnames.</li>
+<li>create a <a
+href="https://zk.invalid/98e73802-ea30-4611-a082-fb5bee1453c0">headless
+service</a> — set <code>clusterIP</code> to <code>none</code> — whose <a
+href="https://zk.invalid/c187e73a-fe75-45c5-ac9b-cf6ae49acd5a">label
+selector</a> uses the <code>job-name</code> label that kubernetes
+automatically adds to the job's pods, with the job's name as its
+value.</li>
+<li>set <code>subdomain</code> in the pod template to the name of the
+headless <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+so the pods can find each other via <a
+href="https://zk.invalid/b3b6a688-6d11-4209-9990-21c6b5f1b049">dns</a>.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 627</li></ul>

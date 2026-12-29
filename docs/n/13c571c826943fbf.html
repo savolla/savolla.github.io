@@ -1,0 +1,16 @@
+<ul>
+<li><p>install ventoy</p>
+<pre class="shell"><code>export NIXPKGS_ALLOW_INSECURE=1
+export NIXPKGS_ALLOW_UNFREE=1
+nix-shell -p ventoy
+</code></pre></li>
+<li><p>install it on a usb stick</p>
+<pre class="shell"><code>lsblk # check your usb device (be careful)
+sudo ventoy -I -g -r 29335 /dev/sdX # replace with your drive
+</code></pre></li>
+<li><p><code class="verbatim">-I</code> :: install</p></li>
+<li><p><code class="verbatim">-g</code> :: enabled GPT (default is
+MBR)</p></li>
+<li><p><code class="verbatim">-r</code> :: leave n MB for
+storage</p></li>
+</ul>

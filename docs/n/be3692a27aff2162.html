@@ -1,0 +1,12 @@
+<p>after creating a claim, <code>kubectl get pvc</code> shows what
+happened: a <code>Bound</code> status means the <a
+href="https://zk.invalid/8b1a78d7-793b-47a4-900e-2954927ba91d">persistentvolumeclaim</a>
+is bound to a <a
+href="https://zk.invalid/f7c303ca-6c2f-4103-ab18-a466d3a5bc98">persistentvolume</a>;
+a <code>Pending</code> status with a non-empty <code>STORAGECLASS</code>
+column means the cluster does provide a default <a
+href="https://zk.invalid/eb037ea1-0022-4549-9ddb-08ddd2dd6b2b">storageclass</a>
+but binding hasn't happened yet; a <code>Pending</code> status with an
+empty <code>STORAGECLASS</code> column means the cluster has no default
+storageclass at all.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 310</li></ul>

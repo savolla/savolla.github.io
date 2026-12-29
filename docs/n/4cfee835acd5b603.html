@@ -1,0 +1,9 @@
+<p>an application that never receives sigterm usually has a shell as the
+container root process swallowing the signal, because the shell form of
+the dockerfile entrypoint or cmd directive makes the shell run the
+executable as a child and the shell doesn't pass the signal on; the fix
+is the exec form, e.g. <code>ENTRYPOINT ["/myexecutable"]</code>, which
+makes the executable the root process. the same applies to shell
+scripts: intercept and forward signals, or run the app with the exec
+shell command.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 179</li></ul>

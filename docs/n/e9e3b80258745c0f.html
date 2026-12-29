@@ -1,0 +1,18 @@
+<ul>
+<li><p>from your client vm (not from openshift vm) do</p>
+<pre class="shell"><code>ssh -L 6443:CRC_IP:6443 OPENSHIFT_VM_USER@OPENSHIFT_VM_IP
+</code></pre></li>
+<li><p>to get the information above</p></li>
+<li><p><a
+href="https://zk.invalid/7780f185-2322-4659-a7fb-5ba6c3b37e2e">get
+openshift crc ip</a></p></li>
+<li><p>the kubernetes api port is usually <code
+class="verbatim">6443</code></p></li>
+<li><p>here is the example</p>
+<pre class="shell"><code>ssh -L 6443:127.0.0.1:6443 openshift@192.168.1.105
+</code></pre></li>
+<li><p>you want to keep this running in the background</p></li>
+<li><p>open another terminal and do</p>
+<pre class="shell"><code>oc login -u developer -p developer https://localhost:6443 --insecure-skip-tls-verify=true
+</code></pre></li>
+</ul>

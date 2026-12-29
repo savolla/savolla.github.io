@@ -1,0 +1,6 @@
+<p>a bitnami project for managing secrets in a gitops workflow: the
+<code>kubeseal</code> tool encrypts a secret with asymmetric crypto so
+that only the controller in the cluster can decrypt it, which makes it
+safe to store the secret in git encrypted. for example, a sealed secret
+committed to the git repository stays encrypted at rest and only the
+cluster's controller decrypts it.</p>

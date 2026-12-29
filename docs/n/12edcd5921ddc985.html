@@ -1,0 +1,332 @@
+<h1 id="giriş">Giriş</h1>
+<p>Bu yazıda Proxmox üzerine terraform ve ansible kullanarak 5 node'lu
+(2 master + 3 worker) kubernetes cluster kurmayı göreceğiz. Sadece
+kurulumu yapmakla kalmayıp, production ortamında faydalı olabilecek
+güvenlik tedbirleri de alacağız. Clusterımız bir şekilde silinse bile
+bütün kurulumu terraform ve ansible ile declarative bir şekilde
+oluşturduğumuz için bir daha kurulum yapmak istersek, sadece bir scrpti
+çalıştırmamız yeterli olacaktır.</p>
+<h1 id="kullanacağımız-araçlar">Kullanacağımız Araçlar</h1>
+<h2 id="proxmox-ve">Proxmox VE</h2>
+<p>Bu yazıda sanallaştırma çözümü olarak Proxmox kullanacağız. Terraform
+ile iyi çalıştığı ve localde de güzel bir sanallaştırma araçı olduğu
+için bunu seçtim. Dilerseniz aynı kurulumu istediğiniz bir cloud
+provider üzerinde de gerçekleştirebilirsiniz.</p>
+<h2 id="terraform">Terraform</h2>
+<p>Yazı boyunca bol bol terraform snippetı göreceğiz. Proxmox'da sanal
+makinaları, statik ip adreslerini, ram/cpu gibi kaynakları, hostname vs.
+gibi bir çok ayarı hızlı ve declarative bir şekilde tanımlamamıza olanak
+sağlayacak. alt yapımızı bir kez terraform ile tanımladığımızda, bir
+daha manuel bir operasyon yapmamıza gerek kalmayacak</p>
+<h2 id="telmateproxmox">Telmate/proxmox</h2>
+<p>Terraform ile Proxmox arasında bir köprü görevi gören provider. Aktif
+olarak geliştirilmekte olup, bazı versiyonlarında ufak tefek buglar
+çıkabiliyor. Ben bu yazıda en stabil olan versiyonu sizinle
+paylaşacağım.</p>
+<h2 id="ansible">Ansible</h2>
+<p>Tüm altyapı kurulduktan sonra devreye girecek olan ve Kubernetes
+nodelarımızı bizim için hızlıca kuracak olan Configuration as Code
+aracımız.</p>
+<h1 id="proxmoxda-user-ve-token-oluşturulması">Proxmox'da User ve Token
+Oluşturulması</h1>
+<p>Proxmox'u terraform ile yönetmek istiyorsak öncelikle bir kullanıcı
+oluşturmamız ve ardından da bir token oluşturmamız gerekiyor.</p>
+<p>Proxmox'a <code class="verbatim">root</code> kullanıcı olarak <code
+class="verbatim">ssh</code> ile girip aşağıdaki işlemleri yapalım. Benim
+proxmox serverım <code class="verbatim">192.168.1.250</code>'de
+çalışmakta.</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> root@192.168.1.250</span></code></pre></div>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pveum</span> user add terraform@pam</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pveum</span> user token add terraform@pam t2</span></code></pre></div>
+<p>Bu aşamada konsolda bir token görünecek. bu token'ı bir yere
+kopyalayalım. Bize ileriki aşamada lazım olacak.</p>
+<p>Oluşturduğumuz kullanıcıya vmleri clonelaması, oluşturması ve silmesi
+için admin izinlerini vermemiz gerekiyor</p>
+<div class="sourceCode" id="cb3" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pveum</span> acl modify / <span class="at">-user</span> terraform@pam <span class="at">-role</span> Administrator</span></code></pre></div>
+<p>bu aşamadan sonra <code class="verbatim">terraform</code>
+kullanıcımız hazır hale geliyor ve bir sonraki aşamada bu kullanıcının
+credentiallaarını kullanarak proxmoxu dilediğimiz gibi
+yönetebileceğiz</p>
+<h1 id="terraform-projesinin-oluşturulması">Terraform Projesinin
+Oluşturulması</h1>
+<p>Sisteminizde uygun bulduğunuz bir yere gidip aşağıdaki gibi bir proje
+oluşturabilirsiniz</p>
+<div class="sourceCode" id="cb4" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> terraform</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> terraform</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> main.tf credentials.auto.tfvars variables.tf vms.tf</span></code></pre></div>
+<p>burada 4 tane terraform dosyası oluşturduk. şimdi bunların ne işe
+yaradığı ile ilgili ufak bir üzerinden geçelim;</p>
+<ul>
+<li><p><code class="verbatim">variables.tf</code> burada bize lazım
+olacak değişkenlerimizin isimlerini ve tiplerini
+tanımlayacağız.</p></li>
+<li><p><code class="verbatim">terraform.tfvars</code> burada ise
+variables.tf'de tanımladığımız değişkenlere değerler atayacağız</p></li>
+<li><p><code class="verbatim">main.tf</code> burada proxmox ile iletişim
+kuracak olan Telmate providerını ve gerekli credentialları set
+edeceğiz</p></li>
+<li><p><code class="verbatim">vms.tf</code> gün sonunda proxmox'da
+oluşmasını istediğimiz sanal makineleri oluşturacak dosyamız</p></li>
+</ul>
+<h2 id="variables.tf">variables.tf</h2>
+<p>öncelikle proxmox'a bağlantı için gereken değerleri tutacak
+değişkenleri tanımlayalım</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode terraform"><code class="sourceCode terraform"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">variable</span> proxmox {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  description <span class="op">=</span> <span class="st">&quot;proxmox API creds&quot;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  type <span class="op">=</span> <span class="dt">object</span>({</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    api_url      <span class="op">=</span> <span class="dt">string</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    api_token    <span class="op">=</span> <span class="dt">string</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    api_token_id <span class="op">=</span> <span class="dt">string</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>sanal makinelerin içine ssh ile bağlanabilmek için gerekli olan
+cloud-init kullanıcısını ve ssh public keyini tutacak değişken grubunu
+tanımlıyoruz</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode terraform"><code class="sourceCode terraform"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">variable</span> cloud<span class="op">-</span>init {</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  description <span class="op">=</span> <span class="st">&quot;cloud init creds&quot;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  type <span class="op">=</span> <span class="dt">object</span>({</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    ciuser         <span class="op">=</span> <span class="dt">string</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    ssh_public_key <span class="op">=</span> <span class="dt">string</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>sanal makinelerimizde değişiklik gösterecek olan kısımları kapsayan
+bir değişken grubu oluşturuyoruz.</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode terraform"><code class="sourceCode terraform"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">variable</span> vm {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  description <span class="op">=</span> <span class="st">&quot;virtual machine details&quot;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  type <span class="op">=</span> <span class="dt">map</span>(<span class="dt">object</span>({</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    vm_id       <span class="op">=</span> <span class="dt">number</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    name        <span class="op">=</span> <span class="dt">string</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    bios        <span class="op">=</span> <span class="dt">string</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    cores       <span class="op">=</span> <span class="dt">number</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    memory      <span class="op">=</span> <span class="dt">number</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    storage     <span class="op">=</span> <span class="dt">string</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    vm_state    <span class="op">=</span> <span class="dt">string</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    bridge      <span class="op">=</span> <span class="dt">string</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    network_tag <span class="op">=</span> <span class="dt">number</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    ipconfig    <span class="op">=</span> <span class="dt">string</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    clone       <span class="op">=</span> <span class="dt">string</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  }))</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h2 id="terraform.tfvars">terraform.tfvars</h2>
+<p>Şimdi de yukarıda tanımladığımız değişkenlere değer atayacak olan
+dosyayı oluşturalım. Ben kendi proxmox API keyim ile IP'mi yazıyorum.
+Değerleri kendinize göre ayarlayabilirsiniz.</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode terraform"><code class="sourceCode terraform"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>proxmox <span class="op">=</span> {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  api_url      <span class="op">=</span> <span class="st">&quot;https://192.168.1.250:8006/api2/json&quot;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  api_token    <span class="op">=</span> <span class="st">&quot;19f5ac73-fcbe-4a9f-9990-8149e9f4e8bf&quot;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  api_token_id <span class="op">=</span> <span class="st">&quot;terraform@pam!t2&quot;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>ssh public keyimizi ve erişim için dilediğimiz bir kullanıcı adını
+oluşturabiliriz. Ben kendi kullanıcı adımı ve public keyimi
+giriyorum.</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode terraform"><code class="sourceCode terraform"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cloud<span class="op">-</span>init <span class="op">=</span> {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  ciuser <span class="op">=</span> <span class="st">&quot;savolla&quot;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  ssh_public_key <span class="op">=</span> <span class="st">&quot;ssh-rsa AAC1N.....GLDej8Ok1o8= savolla@xkarna&quot;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Kubernetes ortamımız bir jump host, 1 control plane ve 3 worker
+nodedan oluşacak. sanal makinalarımızı da ona göre ayarlıyorum. Burada
+<code class="verbatim">name</code>, <code class="verbatim">vm_id</code>,
+<code class="verbatim">ipconfig</code> ve diğer değişkenleri siz kendi
+makinanızın kapasitesine göre ayarlayabilirsiniz. Daha fazla node
+eklemek ya da eksiltmek isterseniz de yapabilirsiniz.</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode terraform"><code class="sourceCode terraform"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>vm <span class="op">=</span> {</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;bastion&quot;</span> <span class="op">=</span> {</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    vm_id       <span class="op">=</span> <span class="dv">2001</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    name        <span class="op">=</span> <span class="st">&quot;bastion&quot;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    bios        <span class="op">=</span> <span class="st">&quot;seabios&quot;</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    cores       <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    memory      <span class="op">=</span> <span class="dv">1024</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    storage     <span class="op">=</span> <span class="st">&quot;8G&quot;</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    vm_state    <span class="op">=</span> <span class="st">&quot;running&quot;</span> <span class="co"># or &quot;stopped&quot;</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    bridge      <span class="op">=</span> <span class="st">&quot;vmbr0&quot;</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    network_tag <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    ipconfig    <span class="op">=</span> <span class="st">&quot;ip=192.168.1.11/24,gw=192.168.1.1&quot;</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    clone       <span class="op">=</span> <span class="st">&quot;debian-cloudinit-template&quot;</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;k8s-master-0&quot;</span> <span class="op">=</span> {</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    vm_id       <span class="op">=</span> <span class="dv">2002</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>    name        <span class="op">=</span> <span class="st">&quot;k8s-master-0&quot;</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>    bios        <span class="op">=</span> <span class="st">&quot;seabios&quot;</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>    cores       <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    memory      <span class="op">=</span> <span class="dv">4096</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    storage     <span class="op">=</span> <span class="st">&quot;16G&quot;</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>    vm_state    <span class="op">=</span> <span class="st">&quot;running&quot;</span> <span class="co"># or &quot;stopped&quot;</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>    bridge      <span class="op">=</span> <span class="st">&quot;vmbr0&quot;</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    network_tag <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    ipconfig    <span class="op">=</span> <span class="st">&quot;ip=192.168.1.12/24,gw=192.168.1.1&quot;</span></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>    clone       <span class="op">=</span> <span class="st">&quot;debian-cloudinit-template&quot;</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;k8s-worker-0&quot;</span> <span class="op">=</span> {</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>    vm_id       <span class="op">=</span> <span class="dv">2003</span></span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>    name        <span class="op">=</span> <span class="st">&quot;k8s-worker-0&quot;</span></span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>    bios        <span class="op">=</span> <span class="st">&quot;seabios&quot;</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>    cores       <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>    memory      <span class="op">=</span> <span class="dv">4096</span></span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>    storage     <span class="op">=</span> <span class="st">&quot;32G&quot;</span></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>    vm_state    <span class="op">=</span> <span class="st">&quot;running&quot;</span> <span class="co"># or &quot;stopped&quot;</span></span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>    bridge      <span class="op">=</span> <span class="st">&quot;vmbr0&quot;</span></span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>    network_tag <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>    ipconfig    <span class="op">=</span> <span class="st">&quot;ip=192.168.1.13/24,gw=192.168.1.1&quot;</span></span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>    clone       <span class="op">=</span> <span class="st">&quot;debian-cloudinit-template&quot;</span></span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;k8s-worker-1&quot;</span> <span class="op">=</span> {</span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>    vm_id       <span class="op">=</span> <span class="dv">2004</span></span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>    name        <span class="op">=</span> <span class="st">&quot;k8s-worker-1&quot;</span></span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>    bios        <span class="op">=</span> <span class="st">&quot;seabios&quot;</span></span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>    cores       <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>    memory      <span class="op">=</span> <span class="dv">4096</span></span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>    storage     <span class="op">=</span> <span class="st">&quot;32G&quot;</span></span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a>    vm_state    <span class="op">=</span> <span class="st">&quot;running&quot;</span> <span class="co"># or &quot;stopped&quot;</span></span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>    bridge      <span class="op">=</span> <span class="st">&quot;vmbr0&quot;</span></span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>    network_tag <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a>    ipconfig    <span class="op">=</span> <span class="st">&quot;ip=192.168.1.14/24,gw=192.168.1.1&quot;</span></span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>    clone       <span class="op">=</span> <span class="st">&quot;debian-cloudinit-template&quot;</span></span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;k8s-worker-2&quot;</span> <span class="op">=</span> {</span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a>    vm_id       <span class="op">=</span> <span class="dv">2005</span></span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a>    name        <span class="op">=</span> <span class="st">&quot;k8s-worker-2&quot;</span></span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a>    bios        <span class="op">=</span> <span class="st">&quot;seabios&quot;</span></span>
+<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a>    cores       <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a>    memory      <span class="op">=</span> <span class="dv">4096</span></span>
+<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a>    storage     <span class="op">=</span> <span class="st">&quot;32G&quot;</span></span>
+<span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a>    vm_state    <span class="op">=</span> <span class="st">&quot;running&quot;</span> <span class="co"># or &quot;stopped&quot;</span></span>
+<span id="cb10-66"><a href="#cb10-66" aria-hidden="true" tabindex="-1"></a>    bridge      <span class="op">=</span> <span class="st">&quot;vmbr0&quot;</span></span>
+<span id="cb10-67"><a href="#cb10-67" aria-hidden="true" tabindex="-1"></a>    network_tag <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb10-68"><a href="#cb10-68" aria-hidden="true" tabindex="-1"></a>    ipconfig    <span class="op">=</span> <span class="st">&quot;ip=192.168.1.15/24,gw=192.168.1.1&quot;</span></span>
+<span id="cb10-69"><a href="#cb10-69" aria-hidden="true" tabindex="-1"></a>    clone       <span class="op">=</span> <span class="st">&quot;debian-cloudinit-template&quot;</span></span>
+<span id="cb10-70"><a href="#cb10-70" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-71"><a href="#cb10-71" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h2 id="main.tf">main.tf</h2>
+<p>Terraform ve Proxmox arasında bir köprü görevi görecek olan Telmate
+providerını set ediyoruz ve ona bir versiyon atıyoruz. En son versiyonu
+kullanmak isterseniz <a
+href="https://github.com/Telmate/terraform-provider-proxmox/releases">Releases
+· Telmate/terraform-provider-proxmox · GitHub</a> sayfasına giderek
+kontrol edebiliriz. Ben şimdilik <code
+class="verbatim">3.0.2-rc07</code> versiyonunu kullanıyorum ve düzgün
+çalışıyor. Versiyonu değiştiriseniz proxmox versiyonuna bağlı olarak
+farklı davranabilir. Bu yazıyı yazarkenki proxmox versiyonum 9.1.4 ve
+problemsiz çalışıyor.</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode terraform"><code class="sourceCode terraform"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">terraform</span> {</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">required_providers</span> {</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    proxmox <span class="op">=</span> {</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>      <span class="kw">source</span>  <span class="op">=</span> <span class="st">&quot;Telmate/proxmox&quot;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>      version <span class="op">=</span> <span class="st">&quot;= 3.0.2-rc07&quot;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Aşağıda değişkenlerimize atadığımız proxmox credentiallarını
+kullanıyoruz.</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode terraform"><code class="sourceCode terraform"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">provider</span> <span class="st">&quot;proxmox&quot;</span> {</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  pm_api_url          <span class="op">=</span> <span class="va">var</span>.proxmox_api_url</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  pm_api_token_id     <span class="op">=</span> <span class="va">var</span>.proxmox_api_token_id</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  pm_api_token_secret <span class="op">=</span> <span class="va">var</span>.proxmox_api_token</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  pm_tls_insecure     <span class="op">=</span> <span class="va">true</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h2 id="vms.tf">vms.tf</h2>
+<p>Bu dosya ile terraform tanımlarımızı sonlandırıyoruz. <code
+class="verbatim">terraform</code> komutlarını çalıştırmak ve ortamı
+oluşturmak için son adımlarımız.</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode terraform"><code class="sourceCode terraform"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">resource</span> <span class="st">&quot;proxmox_vm_qemu&quot;</span> <span class="st">&quot;vm&quot;</span> {</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">for_each</span> <span class="op">=</span> <span class="va">var</span>.vm</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  vmid <span class="op">=</span> <span class="va">each</span>.value.vm_id</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  name <span class="op">=</span> <span class="va">each</span>.value.name</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  target_node <span class="op">=</span> <span class="st">&quot;pve&quot;</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  clone <span class="op">=</span> <span class="va">each</span>.value.clone</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  full_clone <span class="op">=</span> <span class="va">false</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  bios <span class="op">=</span> <span class="va">each</span>.value.bios</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  agent <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  scsihw <span class="op">=</span> <span class="st">&quot;virtio-scsi-pci&quot;</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  os_type <span class="op">=</span> <span class="st">&quot;cloud-init&quot;</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  memory <span class="op">=</span> <span class="va">each</span>.value.memory</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  vm_state <span class="op">=</span> <span class="va">each</span>.value.vm_state</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  ipconfig0 <span class="op">=</span> <span class="va">each</span>.value.ipconfig</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  skip_ipv6 <span class="op">=</span> <span class="va">true</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>  ciuser <span class="op">=</span> <span class="va">var</span>.cloud<span class="op">-</span>init.ciuser</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>  sshkeys <span class="op">=</span> <span class="va">var</span>.cloud<span class="op">-</span>init.ssh_public_key</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>  cpu {</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>    type <span class="op">=</span> <span class="st">&quot;x86-64-v2-AES&quot;</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>    sockets <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>    cores <span class="op">=</span> <span class="va">each</span>.value.cores</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>  serial {</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    id <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>    type <span class="op">=</span> <span class="st">&quot;socket&quot;</span></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>  network {</span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>    id <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> <span class="st">&quot;virtio&quot;</span></span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>    bridge <span class="op">=</span> <span class="va">each</span>.value.bridge</span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>    firewall <span class="op">=</span> <span class="va">true</span></span>
+<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a>    tag <span class="op">=</span> <span class="va">each</span>.value.network_tag</span>
+<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>  }</span></code></pre></div>
+<p>Burada dikkat çekmek istediğim bir notka var. Ben, daha stabil
+çalıştığı için proxmox diskimde <code class="verbatim">zfs</code>
+kullanıyorum. Ancak size varsayılan değer olarak <code
+class="verbatim">lvm</code> gelecektir. Eğer proxmox'da lvm
+kullanıyorsanız aşağıdaki <code class="verbatim">local-zfs</code> yazan
+yerlere <code class="verbatim">local-lvm</code> yazmanız
+gerekecektir.</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode terraform"><code class="sourceCode terraform"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>disks {</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  scsi {</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    scsi0 {</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>      disk {</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>        size <span class="op">=</span> <span class="va">each</span>.value.storage</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>        storage <span class="op">=</span> <span class="st">&quot;local-zfs&quot;</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>        replicate <span class="op">=</span> <span class="va">true</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  ide {</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    ide2 {</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>      cloudinit {</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>        storage <span class="op">=</span> <span class="st">&quot;local-zfs&quot;</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h1 id="altyapının-oluşturulması">Altyapının Oluşturulması</h1>
+<p>Şu anda bu 4 dosya ile altyapımızı oluşturmaya hazır hale geldik.
+Aşağıdaki gibi terraform komutlarımızı koşturmaya hazırız. <code
+class="verbatim">terraform</code> klasörünün içinde olduğumuzdan emin
+olduysak şunları yapabiliriz;</p>
+<div class="sourceCode" id="cb15" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">terraform</span> init</span></code></pre></div>
+<p>Burada terraform, Telmate providerını indirecek ve ortamı
+hazırlayacak</p>
+<div class="sourceCode" id="cb16" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">terraform</span> plan</span></code></pre></div>
+<p>Ortamda nelerin değişeceğini gösterecek. Neyin oluşacağının listesini
+göreceksiniz. Eğer başka configürasyon ayarları yapmak isterseniz de
+burada varsayılan ayarların hangi değerlerde geldiğini görüp ona göre
+farklı değerleri ilgili terraform dosyalarına ekleyebilirsiniz.</p>
+<div class="sourceCode" id="cb17" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">terraform</span> apply</span></code></pre></div>
+<p>Bundan sonra proxmox arayüzünde sanal makinalaerımızın teker teker
+oluşmaya başladığını göreceksiniz. Bu işlem, proxmox sunucunuzun
+performansına bağlı olarak uzun ya da kısa sürebilir.</p>
+<h1 id="ansible-ile-kubernetes-kurulumu">Ansible ile Kubernetes
+Kurulumu</h1>

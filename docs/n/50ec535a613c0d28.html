@@ -1,0 +1,31 @@
+<p>place a <a
+href="https://zk.invalid/152f3c52-591a-4745-9a1e-15c2a23d3f54">toxiproxy</a>
+proxy in front of a <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+so clients talk to the proxy instead of the real service:</p>
+<ol>
+<li>rename the real <code>Service</code> to free its name; suppose a
+service named <code>backend</code> serves traffic on port 8080, rename
+it to <code>backend-real</code>.</li>
+<li>run a <a
+href="https://zk.invalid/aa9c6da4-b8fd-4ebd-a8ba-12b95b554bca">deployment</a>
+of toxiproxy <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>,
+creating the proxy as a poststart life-cycle hook so it listens on port
+8080 within the pod and forwards traffic to the renamed service:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">toxiproxy-cli</span> create <span class="at">-l</span> 0.0.0.0:8080 <span class="at">-u</span> backend-real:8080 backend</span></code></pre></div>
+<ol>
+<li>create a new <code>Service</code> named <code>backend</code>
+pointing at the toxiproxy pods; any client that communicates with
+<code>backend</code> automatically starts communicating with the chaos
+proxy instead.</li>
+<li>add faults, for example 2,000 milliseconds of latency to all traffic
+through the proxy:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> exec <span class="va">$SomeToxiProxyPod</span> <span class="at">--</span> toxiproxy-cli toxic add <span class="at">-t</span> latency <span class="at">-a</span> latency=2000 backend</span></code></pre></div>
+<p>if the proxy deployment has multiple pods, run the command for each
+pod, or automate it using scripts or code.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 339</li></ul>

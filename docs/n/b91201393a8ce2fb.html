@@ -1,0 +1,16 @@
+<p>if the database is operational <a
+href="https://zk.invalid/16758e6e-3ad8-481d-9ee9-bac1483422c4">connect
+to mysql server using .cnf file</a> first and run the following
+query</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> table_schema <span class="kw">AS</span> db,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">ROUND</span>(<span class="fu">SUM</span>(data_length <span class="op">+</span> index_length) <span class="op">/</span> <span class="dv">1024</span> <span class="op">/</span> <span class="dv">1024</span>, <span class="dv">1</span>) <span class="kw">AS</span> size_mb</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> information_schema.<span class="kw">tables</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> table_schema</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> size_mb <span class="kw">DESC</span>;</span></code></pre></div>
+<p>if db is down then you may want to check it on disk. <a
+href="https://zk.invalid/43fcc962-580d-4d37-aa1e-52a86d45ad60">get data
+directory path for mysql</a> first and <code>cd</code> into it</p>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> du <span class="at">-sh</span> /var/lib/mysql/DB_NAME</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/5a588155-ade9-42b8-bd39-f99af5b34448">anthropic_claude_2026</a> </li></ul>

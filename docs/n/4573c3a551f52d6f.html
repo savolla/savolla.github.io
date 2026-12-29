@@ -1,0 +1,12 @@
+<p>build redundancy into validation for consistent behavior: the first
+layer is the openapi validation in the <a
+href="https://zk.invalid/2f54dd7d-1aec-492a-b1f9-8067e68022c3">crd</a>
+spec, which stops an invalid cr before it ever reaches etcd; the second
+is a validating <a
+href="https://zk.invalid/57c35c4d-3df8-423d-b884-0436ffb365e0">admission
+webhook</a>, which checks the resource against the api spec before it
+enters the api server; a third check inside the reconcile loop validates
+resources already in the cluster state, so it needs proper error
+handling — often as an <code>IsValid</code> method calling the same
+validation logic as the webhook.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 366</li></ul>

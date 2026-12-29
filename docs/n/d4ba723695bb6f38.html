@@ -1,0 +1,18 @@
+<p>add a toleration to the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+template that tolerates all <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+<a
+href="https://zk.invalid/dc27def0-7937-4fd3-8233-f256ac6a4d4f">taints</a>,
+so the <a
+href="https://zk.invalid/fad98645-b8fb-40ee-be96-213700722263">daemonset</a>'s
+pods can be scheduled on every node, including control plane nodes — the
+way <a
+href="https://zk.invalid/b12f01b2-be0c-465b-b1ac-0df5f6a5cb4d">kube-proxy</a>
+and the <a
+href="https://zk.invalid/5f1d1cc8-0af5-44a5-a786-06380f49077e">cni</a>
+plugin are deployed:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tolerations</span><span class="kw">:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">operator</span><span class="kw">:</span><span class="at"> Exists</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 571</li></ul>

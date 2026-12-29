@@ -1,0 +1,17 @@
+<p>use this <a
+href="https://zk.invalid/d46ed833-d39f-4e02-a626-590a0179dc7d">volumesnapshotclass</a>
+manifest to define how <a
+href="https://zk.invalid/cfb1b3a3-c843-4468-ac39-7d1c5deb066e">csi</a>
+<a href="https://zk.invalid/d2122ef4-58dd-4510-a293-ef050d054b04">volume
+snapshots</a> are made: driver names the driver that takes the snapshot,
+and deletionpolicy delete also removes the <a
+href="https://zk.invalid/e66fe8e7-37b4-4b4e-8c80-1d286ecda573">volumesnapshotcontent</a>
+once a volumesnapshot using the class is deleted:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">apiVersion</span><span class="kw">:</span><span class="at"> snapshot.storage.k8s.io/v1</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">kind</span><span class="kw">:</span><span class="at"> VolumeSnapshotClass</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">metadata</span><span class="kw">:</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">name</span><span class="kw">:</span><span class="at"> pd-csi</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">driver</span><span class="kw">:</span><span class="at"> pd.csi.storage.gke.io</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">deletionPolicy</span><span class="kw">:</span><span class="at"> Delete</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 333</li></ul>

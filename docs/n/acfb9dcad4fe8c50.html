@@ -1,0 +1,25 @@
+<ol>
+<li>add a listener with <code>protocol</code> <code>HTTP</code> to the
+<a
+href="https://zk.invalid/e7da52e4-34ff-4f86-a2cf-f0da6f2eab79">gateway</a>
+— <a
+href="https://zk.invalid/8623030d-0296-4174-a2c8-b88ccad8b3d6">grpc</a>
+rides on http — and optionally a <code>hostname</code>:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spec</span><span class="kw">:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">listeners</span><span class="kw">:</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> grpc</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="dv">900</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">protocol</span><span class="kw">:</span><span class="at"> HTTP</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">hostname</span><span class="kw">:</span><span class="at"> </span><span class="st">&#39;test.example.com&#39;</span></span></code></pre></div>
+<ol>
+<li>route calls to the backend with a <a
+href="https://zk.invalid/42ccc1be-c5f3-40a0-b091-1b1b287b2e14">grpcroute</a>
+written from <a
+href="https://zk.invalid/e2a5028a-7838-4d22-8417-565e158c403c">grpcroute
+manifest</a>; its rules match on the grpc <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+and method.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 455</li></ul>

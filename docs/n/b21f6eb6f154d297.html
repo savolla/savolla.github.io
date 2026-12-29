@@ -1,0 +1,7 @@
+<p>an object that names the controller which should process ingresses of
+its class; an ingress picks one through its
+<code>spec.ingressClassName</code> field. it has no fields for
+controller parameters — custom configuration lives in a separate custom
+object specific to each controller implementation. for example, when
+several ingress controllers are installed, the default ingressclass
+determines which one processes an ingress that names no class.</p>

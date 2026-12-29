@@ -1,0 +1,44 @@
+<p>after <a
+href="https://zk.invalid/400d447f-2c00-4d01-8263-0d8ef5b3909c">bootstrapping
+flux against a git repository</a>, deploy an application:</p>
+<ol>
+<li>create a <a
+href="https://zk.invalid/b4c1d627-4571-4cfc-b758-b52030abc2b0">git</a>
+source pointing at the application repository and branch, and export
+it:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">flux</span> create source git podinfo <span class="dt">\</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--url</span><span class="op">=</span>https://github.com/stefanprodan/podinfo <span class="dt">\</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--branch</span><span class="op">=</span>master <span class="dt">\</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--interval</span><span class="op">=</span>30s <span class="dt">\</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--export</span> <span class="op">&gt;</span> ./clusters/prod/podinfo-source.yaml</span></code></pre></div>
+<ol>
+<li>create a kustomization that deploys that source with a <a
+href="https://zk.invalid/ab58ab2f-8763-43f4-a551-c0a32034391c">kustomize</a>
+configuration, and export it:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">flux</span> create kustomization podinfo <span class="dt">\</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--target-namespace</span><span class="op">=</span>default <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--source</span><span class="op">=</span>podinfo <span class="dt">\</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--path</span><span class="op">=</span><span class="st">&quot;./kustomize&quot;</span> <span class="dt">\</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--prune</span><span class="op">=</span>true <span class="dt">\</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">--interval</span><span class="op">=</span>5m <span class="dt">\</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">--export</span> <span class="op">&gt;</span> ./clusters/prod/podinfo-kustomization.yaml</span></code></pre></div>
+<ol>
+<li>commit and push the exported manifests:</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">-A</span> <span class="kw">&amp;&amp;</span> <span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Add podinfo Kustomization&quot;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
+<ol>
+<li>watch <a
+href="https://zk.invalid/96dc2d78-3b6a-4e82-abaa-370ba10846c4">flux</a>
+apply them:</li>
+</ol>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">flux</span> get kustomizations <span class="at">--watch</span></span></code></pre></div>
+<p>once the kustomization is applied, any change to the manifests in the
+tracked branch is reflected in the cluster automatically.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 322</li></ul>

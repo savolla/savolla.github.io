@@ -1,0 +1,12 @@
+<p>cluster-internal <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">services</a>
+can only be reached from within the cluster, so check one by running a
+shell in an existing <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+and connecting to the service from there:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> exec <span class="at">-it</span> quote-001 <span class="at">-c</span> nginx <span class="at">--</span> sh</span></code></pre></div>
+<p>then use <code>curl</code> against the service's cluster ip or its <a
+href="https://zk.invalid/b3b6a688-6d11-4209-9990-21c6b5f1b049">dns</a>
+name; the port can be omitted when the service port is 80.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 351</li></ul>

@@ -1,0 +1,14 @@
+<p>when a <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+in the cluster becomes unresponsive, the <a
+href="https://zk.invalid/53660a30-16da-4798-a790-d81fe57744ac">statefulset</a>
+<a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+on it are not automatically deleted; after a grace period they enter the
+<code>Terminating</code> or <code>Unknown</code> state. they only go
+away when you remove the node object itself, when the <a
+href="https://zk.invalid/6bcbd0cd-ff2b-47a6-925b-1a8322939076">kubelet</a>
+recovers and deletes the pod on its own, or when an <a
+href="https://zk.invalid/df340837-120b-4316-a3fb-81ca33bb3e42">operator</a>
+force-deletes the pod.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 295</li></ul>

@@ -1,0 +1,19 @@
+<p>a <a
+href="https://zk.invalid/e7da52e4-34ff-4f86-a2cf-f0da6f2eab79">gateway</a>
+listener can terminate the <a
+href="https://zk.invalid/ddf86411-9105-4f45-ae1b-042b8de5db70">tls</a>
+session or pass it through to the backend. when it terminates, it
+decrypts the traffic, understands the http requests and can route them
+with an <a
+href="https://zk.invalid/5c2ca001-183e-428e-b783-fcd861c69019">httproute</a>,
+connecting to the backend over plain http. with pass-through it never
+decrypts, so it can't route http traffic and a <a
+href="https://zk.invalid/924da0f7-ee0d-428c-bd9a-81e84075f373">tlsroute</a>
+is needed instead; the only thing it knows is the destination hostname
+from the tls <a
+href="https://zk.invalid/23e84164-a552-44d0-b3a4-1886f5e8324b">sni</a>
+extension. the same choice exists for <a
+href="https://zk.invalid/d0726241-09a8-472d-b6c7-73f264f0fd13">ingress</a>:
+<a href="https://zk.invalid/dd399ab8-c797-4306-84c1-f7dde7296c2a">https
+can pass through or terminate at the proxy</a>.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 448</li></ul>

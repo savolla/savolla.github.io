@@ -1,0 +1,21 @@
+<ul>
+<li><p>you can directly connect into a pod with the following
+command</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> debug node/<span class="va">${NODE_NAME}</span> <span class="at">-it</span> <span class="at">--image</span><span class="op">=</span>busybox</span></code></pre></div></li>
+<li><p>or with a plugin install <a
+href="https://github.com/kvaps/kubectl-node-shell">https://github.com/kvaps/kubectl-node-shell</a></p></li>
+<li><p>do</p>
+<pre class="shell" data-results="output"><code>kubectl get node
+</code></pre>
+<pre class="example"><code>NAME                                                  STATUS   ROLES    AGE   VERSION
+gke-bird-pretest-gke-bird-pretest-gke-8045da2c-be3z   Ready    &lt;none&gt;   25d   v1.34.1-gke.1829001
+gke-bird-pretest-gke-bird-pretest-gke-8045da2c-e30d   Ready    &lt;none&gt;   25d   v1.34.1-gke.1829001
+gke-bird-pretest-gke-bird-pretest-gke-8045da2c-ja35   Ready    &lt;none&gt;   25d   v1.34.1-gke.1829001
+gke-bird-pretest-gke-bird-pretest-gke-8045da2c-t5fw   Ready    &lt;none&gt;   25d   v1.34.1-gke.1829001
+gke-bird-pretest-gke-bird-pretest-gke-8045da2c-ztsc   Ready    &lt;none&gt;   25d   v1.34.1-gke.1829001
+</code></pre></li>
+<li><p>exec into one of them</p>
+<pre class="shell"><code>kubectl node-shell gke-bird-pretest-gke-bird-pretest-gke-8045da2c-be3z
+</code></pre></li>
+</ul>

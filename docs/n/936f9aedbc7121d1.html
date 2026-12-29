@@ -1,0 +1,21 @@
+<ul>
+<li><p>add the following into <code
+class="verbatim">packages.el</code></p>
+<div class="sourceCode" id="cb1" data-org-language="emacs-lisp"><pre
+class="sourceCode commonlisp"><code class="sourceCode commonlisp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>(package! nov)</span></code></pre></div></li>
+<li><p>in your <code class="verbatim">config.el</code> add</p>
+<div class="sourceCode" id="cb2" data-org-language="emacs-lisp"><pre
+class="sourceCode commonlisp"><code class="sourceCode commonlisp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>(use-package! nov</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  :mode (<span class="st">&quot;</span><span class="sc">\\</span><span class="st">.epub</span><span class="sc">\\</span><span class="st">&#39;&quot;</span> . nov-mode)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  :config</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  (<span class="kw">setq</span> nov-text-width <span class="dv">80</span>) <span class="co">;; Or set to nil for auto width</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  (add-hook <span class="dt">&#39;nov-mode-hook</span> <span class="op">#&#39;</span>visual-line-mode))</span></code></pre></div></li>
+<li><p><a
+href="https://zk.invalid/d4865625-f08a-4b1f-bfe2-922931bbc635">refresh
+doom emacs</a></p></li>
+<li><p>you also may want to <a
+href="https://zk.invalid/9b3d1e49-1828-4e73-b85f-906105658209">restart
+doom emacs</a> if any error occurs</p></li>
+<li><p>open an <code class="verbatim">.epub</code> file with <code
+class="verbatim">find-file</code></p></li>
+</ul>

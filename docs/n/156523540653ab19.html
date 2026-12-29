@@ -1,0 +1,17 @@
+<p>If you want to encrypt files only for yourself then you may want read
+<a href="https://zk.invalid/99df97fb-be84-42e5-b119-4b4bd6400486">add a
+default recepient for gpg</a> first. then come back.</p>
+<p>otherwise we can use gpg for encryption (yes!). but this encryption
+is a bit special. because we can encrypt for specific users only. first
+you want to get the public GPG key of your recepient. and <a
+href="https://zk.invalid/5d35e80f-5b3d-4963-8752-acc105209589">import
+gpg public key into your keyring</a>. after that you can encrypt files
+for that recepient like this;</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span> <span class="at">-es</span> <span class="at">-r</span> <span class="va">$RECEPIENT_KEY</span> /path/to/file</span></code></pre></div>
+<p><code class="verbatim">fish</code> shell also supports auto
+completion if you press <code class="verbatim">Tab</code> after <code
+class="verbatim">-r</code> parameter. you can even search by pressing
+<code class="verbatim">Shift+Tab</code> instead of <code
+class="verbatim">Tab</code> key.</p>
+<p>now only the recepient can decrypt this file.</p>

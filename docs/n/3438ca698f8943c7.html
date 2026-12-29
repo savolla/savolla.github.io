@@ -1,0 +1,23 @@
+<ol>
+<li>list the ingresses of the namespace; the output shows class, hosts,
+address and port (<code>ing</code> is a shorthand for
+<code>ingresses</code>):</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> get ingresses</span></code></pre></div>
+<ol>
+<li>describe the object to see its rules, the target <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">services</a>
+with their <a
+href="https://zk.invalid/28429e36-cee9-4aae-aad2-8ecb320737d8">endpoints</a>,
+and <a
+href="https://zk.invalid/c0c932ec-7485-4caf-8381-b3d1eb322b33">events</a>:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> describe ing <span class="op">&lt;</span>ingress_name<span class="op">&gt;</span></span></code></pre></div>
+<ol>
+<li>or read the address from the status field:</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> get ing <span class="op">&lt;</span>ingress_name<span class="op">&gt;</span> -o yaml</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 400</li></ul>

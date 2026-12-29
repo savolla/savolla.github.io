@@ -1,0 +1,29 @@
+<p>run a <a
+href="https://zk.invalid/fad98645-b8fb-40ee-be96-213700722263">daemonset</a>'s
+<a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+only on the <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">nodes</a>
+that carry a certain label:</p>
+<ol>
+<li>write the manifest from <a
+href="https://zk.invalid/e31839fc-03b9-4000-bf0f-6cf963f2c9e1">daemonset
+manifest with a node selector</a>, setting the label in
+<code>spec.nodeSelector</code>.</li>
+<li>apply the manifest:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> apply <span class="at">-f</span> ds.demo.nodeSelector.yaml</span></code></pre></div>
+<ol>
+<li>label each node that should run a pod:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> label node <span class="op">&lt;</span>node_name<span class="op">&gt;</span> gpu=cuda</span></code></pre></div>
+<ol>
+<li>removing the label makes the <a
+href="https://zk.invalid/96133d35-5406-459b-9af1-1abb5534114d">controller</a>
+delete the pod on that node:</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> label node <span class="op">&lt;</span>node_name<span class="op">&gt;</span> gpu-</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 575</li></ul>

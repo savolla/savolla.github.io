@@ -1,0 +1,11 @@
+<p>try to pull back your yubikey and the plug it back. then issue your
+command again. if that doesn't work then see below</p>
+<p>you first need to <a
+href="https://zk.invalid/60865a42-6ed0-4cca-8163-0362dabb1936">enable/install
+pcscd service on nixos</a> or for your distro check if <code
+class="verbatim">pcscd</code> service is running</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl status pcscd.service</span></code></pre></div>
+<p>restart it</p>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl restart pcscd.service</span></code></pre></div>

@@ -1,0 +1,12 @@
+<p>there is no command to ssh into <a
+href="https://zk.invalid/2e816aa9-c96e-46fb-834d-1d0f5f8d2346">docker
+desktop</a>'s vm; as a stand-in, start an <a
+href="https://zk.invalid/65b46bdc-b6be-403f-9321-ada14fbde964">alpine</a>
+container in <a
+href="https://zk.invalid/321c67f6-6149-4006-bf78-6b054a52021a">privileged</a>
+mode with <a
+href="https://zk.invalid/7d5bbb19-b53e-42ce-9b9a-4dd409e993a3">seccomp</a>
+unconfined that borrows the vm's net, ipc, uts, and pid namespaces,
+mount the vm's root filesystem inside it, and <code>t~chroot~t</code>
+into it for a shell like the one ssh would give.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 60</li></ul>

@@ -1,0 +1,13 @@
+<p>each time the <a
+href="https://zk.invalid/53660a30-16da-4798-a790-d81fe57744ac">statefulset</a>
+<a
+href="https://zk.invalid/96133d35-5406-459b-9af1-1abb5534114d">controller</a>
+creates a replica it makes a <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+plus one or more <a
+href="https://zk.invalid/8b1a78d7-793b-47a4-900e-2954927ba91d">persistentvolumeclaims</a>
+from the <code>volumeClaimTemplates</code> in the spec, so the pods of a
+statefulset are not interchangeable copies the way <a
+href="https://zk.invalid/aa9c6da4-b8fd-4ebd-a8ba-12b95b554bca">deployment</a>
+pods are — every pod points at a different set of claims.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 526</li></ul>

@@ -1,0 +1,34 @@
+<p>deploy <a
+href="https://zk.invalid/4aa4c35b-4203-4744-8626-d9baf789024e">prometheus</a>,
+<a
+href="https://zk.invalid/20e629b9-fc29-4853-8f67-e85e443e24ee">grafana</a>,
+and the <a
+href="https://zk.invalid/423f0ebd-6878-47b4-9da0-4939eb72671c">rest</a>
+of the monitoring stack to a cluster with one <a
+href="https://zk.invalid/cbb669de-2f61-47e0-b4ab-4406c4a4fa01">helm</a>
+chart:</p>
+<ol>
+<li>create a namespace for monitoring:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> create ns monitoring</span></code></pre></div>
+<ol>
+<li>add the chart repositories and update them:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">helm</span> repo add prometheus-community https://prometheus-community.github.io/helm-charts</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">helm</span> repo add stable https://charts.helm.sh/stable</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">helm</span> repo update</span></code></pre></div>
+<ol>
+<li>install the chart into the monitoring namespace:</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">helm</span> install <span class="at">--namespace</span> monitoring prometheus prometheus-community/kube-prometheus-stack</span></code></pre></div>
+<ol>
+<li>confirm that all the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+are running:</li>
+</ol>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> get pods <span class="at">-n</span> monitoring</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 71</li></ul>

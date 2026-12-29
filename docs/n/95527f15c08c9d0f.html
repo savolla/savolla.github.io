@@ -1,0 +1,77 @@
+<pre class="elisp"><code>;;; define keybindings for review session (evil-mode)
+(evil-define-minor-mode-key &#39;(normal insert emacs) &#39;org-fc-review-flip-mode
+  (kbd &quot;RET&quot;) &#39;org-fc-review-flip
+  (kbd &quot;n&quot;) &#39;org-fc-review-flip
+  (kbd &quot;s&quot;) &#39;org-fc-review-suspend-card
+  (kbd &quot;q&quot;) &#39;org-fc-review-quit)
+
+(evil-define-minor-mode-key &#39;(normal insert emacs) &#39;org-fc-review-rate-mode
+  (kbd &quot;a&quot;) &#39;org-fc-review-rate-again
+  (kbd &quot;h&quot;) &#39;org-fc-review-rate-hard
+  (kbd &quot;g&quot;) &#39;org-fc-review-rate-good
+  (kbd &quot;e&quot;) &#39;org-fc-review-rate-easy
+  (kbd &quot;s&quot;) &#39;org-fc-review-suspend-card
+  (kbd &quot;q&quot;) &#39;org-fc-review-quit)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>mode</th>
+<th>keybind</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>review</td>
+<td>RET/n</td>
+<td>flip card</td>
+</tr>
+<tr>
+<td>review</td>
+<td>s</td>
+<td>suspend current card</td>
+</tr>
+<tr>
+<td>rate</td>
+<td>a</td>
+<td>review again</td>
+</tr>
+<tr>
+<td>rate</td>
+<td>h</td>
+<td>mark as "hard"</td>
+</tr>
+<tr>
+<td>rate</td>
+<td>g</td>
+<td>mark as "good"</td>
+</tr>
+<tr>
+<td>rate</td>
+<td>e</td>
+<td>mark as "easy"</td>
+</tr>
+<tr>
+<td>rate</td>
+<td>s</td>
+<td>suspend card</td>
+</tr>
+<tr>
+<td>all</td>
+<td>q</td>
+<td>quit session</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a></p>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p><a
+href="https://www.leonrische.me/fc/use_with_evil-mode.html">https://www.leonrische.me/fc/use_with_evil-mode.html</a><a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>

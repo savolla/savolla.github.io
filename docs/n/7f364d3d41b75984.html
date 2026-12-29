@@ -1,0 +1,13 @@
+<p>when a policy could be enforced at several levels — a <a
+href="https://zk.invalid/aa9c6da4-b8fd-4ebd-a8ba-12b95b554bca">deployment</a>,
+the <a
+href="https://zk.invalid/3b12bae3-f777-41e9-adb3-cd4a38b61a6a">replicaset</a>
+it manages, the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+— enforce it at the lowest handoff point before the runtime, the pod.
+the cost: the user who creates the noncompliant deployment does not see
+a friendly error, because the replicaset is what creates the bad pod;
+they must run <code>kubectl describe</code> on the replicaset to find
+it. this matches the behavior of other kubernetes features such as pod
+security.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 225</li></ul>

@@ -1,0 +1,47 @@
+# settings for build_site.py; rebuild after changing
+title = "savolla's zetteltrack"
+home = "Welcome"
+output = "docs/index.html"
+favicon = "favicon.png"
+sources = ["~/resource/notes/org/roam/zettels/**", "~/resource/notes/org/roam/biblio/notes/**"]
+blocked_tags = ["@cred","@journal","kartaca","genyazilim","_jlog","_j","hopi","_job","_r","_f","resource","contact","location","_p","_wlog","_fleeting","_b"]
+
+[ui]
+font_size = 18             # px
+card_width = 680           # px
+header_height = 36         # px
+accent = "#da9921"
+
+[graph]
+mode = "2d"                # "2d" or "3d"
+arrows = true
+particles = false          # animated dots moving along links
+labels = true              # 2d only
+node_size = 4
+link_distance = 40
+repulsion = 60
+
+[tag_colors]
+# names: yellow
+"_term" = "#fabd2f"
+"_abbr" = "#d79921"
+# doing: green and cream
+"_method" = "#b8bb26"
+"_bestpractice" = "#79740e"
+"_template" = "#ebdbb2"
+# problems: red and orange
+"_warning" = "#cc241d"
+"_symptom" = "#d65d0e"
+"_fix" = "#fe8019"
+# understanding: blue and aqua
+"_mechanism" = "#83a598"
+"_usecase" = "#076678"
+"_analogy" = "#8ec07c"
+"_property" = "#458588"
+# weighing: pink and purple
+"_comparison" = "#d3869b"
+"_tradeoff" = "#8f3f71"
+# background information: neutral
+"_fact" = "#a89984"
+"_history" = "#427b58"
+"_reference" = "#504945"

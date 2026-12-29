@@ -1,0 +1,4 @@
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nix</span> run github:nix-community/nixos-generators <span class="at">--</span> <span class="at">-f</span> qcow <span class="at">-c</span> ./vm-frontend-configuration.nix</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">--sparse</span><span class="op">=</span>always /path/to/qcow2-file .</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># open virt-manager and import it then run</span></span></code></pre></div>

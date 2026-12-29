@@ -1,0 +1,16 @@
+<p><code>WARNING: if your master key on a yubikey then this will not work</code></p>
+<ul>
+<li><p><a
+href="https://zk.invalid/300bac5e-adff-4b22-a43b-fbbc74633edd">get gpg
+key id</a></p></li>
+<li><p><a
+href="https://zk.invalid/fa94fc0f-41f3-4cba-b08c-0904b26425df">edit gpg
+key</a> with your key id</p></li>
+<li><p>do the following</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span><span class="op">&gt;</span> adduid</span></code></pre></div></li>
+<li><p>you'll be prompted for a name, email, and comment — fill those
+in, then:</p>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span><span class="op">&gt;</span> save</span></code></pre></div></li>
+</ul>

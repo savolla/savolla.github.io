@@ -1,0 +1,11 @@
+<p>on top of the liveness timing fields
+<code>initialDelaySeconds</code>, <code>periodSeconds</code>,
+<code>failureThreshold</code> and <code>timeoutSeconds</code>, <a
+href="https://zk.invalid/cbc28efb-3622-46e5-a1af-f951b188a8d5">readiness
+probes</a> also take <code>successThreshold</code>: the number of times
+the probe must succeed before the container counts as ready. with a
+threshold above one, a container stays not ready until the probe has
+succeeded that many times in a row.</p>
+<img class="diagram" alt="plantuml diagram" src="img/3480adb9f158dc91.svg">
+
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 383</li></ul>

@@ -1,0 +1,20 @@
+<ol>
+<li>list the priority classes defined in the cluster:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> get priorityclasses</span></code></pre></div>
+<ol>
+<li>specify the class name in the <code>priorityClassName</code> field
+of the <a
+href="https://zk.invalid/fad98645-b8fb-40ee-be96-213700722263">daemonset</a>'s
+<a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+template spec. the <a
+href="https://zk.invalid/b12f01b2-be0c-465b-b1ac-0df5f6a5cb4d">kube-proxy</a>
+daemonset sets <code>system-node-critical</code> because pods on a <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+can't use kubernetes <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">services</a>
+without it.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 586</li></ul>

@@ -1,0 +1,34 @@
+<ol>
+<li>generate the user's private key and certificate-signing request with
+a small go program:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">go</span> run csr-gen.go client <span class="op">&lt;</span>user_name<span class="op">&gt;</span></span></code></pre></div>
+<p>this writes <code>&lt;user_name&gt;-key.pem</code> and a
+<code>.csr</code> file.</p>
+<ol>
+<li>submit the encoded <a
+href="https://zk.invalid/e7cd2df7-7ede-4c17-8a49-873eeb25d5c5">csr</a>
+as a certificatesigningrequest from <a
+href="https://zk.invalid/71105e43-7de9-420d-a022-b9d243db41d5">certificate
+signing request manifest</a> and approve it:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> certificate approve <span class="op">&lt;</span>csr_name<span class="op">&gt;</span></span></code></pre></div>
+<ol>
+<li>download the signed certificate:</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> get csr <span class="op">&lt;</span>csr_name<span class="op">&gt;</span> -o jsonpath=<span class="st">&#39;{.status.certificate}&#39;</span> <span class="kw">|</span> <span class="fu">base64</span> <span class="at">--decode</span> <span class="op">&gt;</span> <span class="op">&lt;</span>user_name<span class="op">&gt;</span>.crt</span></code></pre></div>
+<ol>
+<li>add the <code>client-certificate</code> and <code>client-key</code>
+paths to the user's entry in the <a
+href="https://zk.invalid/ad90564b-5cf1-44f3-859b-827951d4be03">kubeconfig</a>
+file.</li>
+<li>the user has no privileges yet: grant namespace access with <a
+href="https://zk.invalid/cc5dfd26-5fca-42e6-97c1-b4f2f8c4dc2d">rbac</a>
+as in <a
+href="https://zk.invalid/f8c0f5cb-019c-46a2-993b-f03c436d389f">grant a
+user access to a namespace</a>.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 47</li></ul>

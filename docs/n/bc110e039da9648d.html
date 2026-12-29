@@ -1,0 +1,8 @@
+<ul>
+<li><p>from shell</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>\l</span></code></pre></div></li>
+<li><p>from sql</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> datname <span class="kw">FROM</span> pg_database <span class="kw">WHERE</span> <span class="kw">NOT</span> datistemplate <span class="kw">ORDER</span> <span class="kw">BY</span> datname;</span></code></pre></div></li>
+</ul>

@@ -1,0 +1,9 @@
+<p>when a container process cannot read the files of a <a
+href="https://zk.invalid/3d7f46de-6837-4327-a98a-872261cf1bee">volume</a>
+because of restrictive permissions, set the
+<code>securityContext.fsGroup</code> field in the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+kubernetes spec: the volume's group ownership changes to that group, so
+files owned by the group become readable; the field also sets the
+supplemental group of every container in the pod.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 293</li></ul>

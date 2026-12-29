@@ -1,0 +1,19 @@
+<p>entire <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">nodes</a>
+in the cluster can be made to fail: on a cloud-based kubernetes, shut
+down or reboot a machine with the cloud vm apis; on physical
+infrastructure, pull the power plug on the machine or log in and reboot
+it. on both physical and virtual hardware the kernel can also be
+panicked:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> sh <span class="at">-c</span> <span class="st">&#39;echo c &gt; /proc/sysrq-trigger&#39;</span></span></code></pre></div>
+<p>this script randomly panics approximately 10% of the machines in a
+kubernetes cluster:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">NODES</span><span class="op">=</span><span class="va">$(</span><span class="ex">kubectl</span> get nodes <span class="at">-o</span> jsonpath=<span class="st">&#39;{.items[*].status.addresses[0].address}&#39;</span><span class="va">)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> <span class="va">$NODES</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="bu">[</span> $[ <span class="va">$RANDOM</span> % <span class="er">10</span> <span class="ex">]</span> == 0 ]<span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>     <span class="fu">ssh</span> <span class="va">$x</span> sudo sh <span class="at">-c</span> <span class="st">&#39;echo c &gt; /proc/sysrq-trigger&#39;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 341</li></ul>

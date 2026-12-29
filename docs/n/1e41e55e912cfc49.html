@@ -1,0 +1,8 @@
+<p>to let clients reach nodeport <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">services</a>
+on gke, open the <a
+href="https://zk.invalid/16ceb1ac-708b-4427-b3e5-306a388be9dc">node
+port</a> range with a firewall rule:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gcloud</span> compute firewall-rules create gke-allow-nodeports <span class="at">--allow</span><span class="op">=</span>tcp:30000-32767</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 360</li></ul>

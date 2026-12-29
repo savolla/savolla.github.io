@@ -1,0 +1,12 @@
+<p><code>MutatingWebhookConfiguration</code> and
+<code>ValidatingWebhookConfiguration</code> are identical except for
+<code>kind</code> and <code>reinvocationPolicy</code>. only the mutating
+<a
+href="https://zk.invalid/273a075f-49ed-4a7c-922f-fb143d483f21">kind</a>
+lets a webhook return a changed object; a mutating configuration may
+still be used purely for validation, but that carries security
+considerations, so follow the least-privilege rule. the
+<code>reinvocationPolicy</code> field, present only in the mutating
+kind, decides whether a mutating webhook runs again when something else
+mutates the object.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 302</li></ul>

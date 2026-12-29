@@ -1,0 +1,21 @@
+<p><a href="https://zk.invalid/2b047aa6-9b0b-443f-b450-af363b0822fd">get
+list of gpg keys</a> to find your email address attached to the gpg key
+(I'll provide my own mail in the example)</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span> <span class="at">--edit-key</span> <span class="at">--expert</span> kuzey.koc@tutamail.com</span></code></pre></div>
+<p>a new <code class="verbatim">gpg</code> shell will popup. now type
+<code class="verbatim">addkey</code> to add a
+<strong>subkey</strong></p>
+<p>select <code
+class="verbatim">(11) ECC (set your own capabilities)</code></p>
+<p>select <code
+class="verbatim">(A) Toggle the authenticate capability</code></p>
+<p>select <code
+class="verbatim">(S) Toggle the sign capability</code></p>
+<p>select <code class="verbatim">(Q) Finished</code></p>
+<p>select <code class="verbatim">(1) Curve 25519</code></p>
+<p>select <code class="verbatim">0</code> for no expiration</p>
+<p>confirm two questions as "y" and enter your gpg key's password
+after</p>
+<p>press <code class="verbatim">q</code> to quit and <code
+class="verbatim">y</code> to save changes</p>

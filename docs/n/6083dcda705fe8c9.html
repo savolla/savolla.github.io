@@ -1,0 +1,20 @@
+<p><a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+automatically mount the <code>imagePullSecrets</code> of the <a
+href="https://zk.invalid/b76415ea-8918-49a1-818a-2e1b789a0ad9">service
+account</a> they run as, so registry credentials need no declaration in
+<code>pod.spec</code>. to cover every pod in a namespace:</p>
+<ol>
+<li>create the docker-registry <a
+href="https://zk.invalid/c3cbf3b8-c485-4def-b9a2-7e3d4086e1ba">secret</a>:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> create secret docker-registry registryKey <span class="at">--docker-server</span> myreg.azurecr.io <span class="at">--docker-username</span> myreg <span class="at">--docker-password</span> <span class="va">$up3r$3</span>cr3tP@ssw0rd <span class="at">--docker-email</span> ignore@dummy.com</span></code></pre></div>
+<ol>
+<li>patch the default <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+account of the namespace, which adds the secret to all pods in it:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> patch serviceaccount default <span class="at">-p</span> <span class="st">&#39;{&quot;imagePullSecrets&quot;: [{&quot;name&quot;: &quot;registryKey&quot;}]}&#39;</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 94</li></ul>

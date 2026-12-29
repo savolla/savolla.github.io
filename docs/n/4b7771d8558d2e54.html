@@ -1,0 +1,15 @@
+<ol>
+<li>create the <a
+href="https://zk.invalid/e7da52e4-34ff-4f86-a2cf-f0da6f2eab79">gateway</a>
+from <a
+href="https://zk.invalid/3ef91cc1-b377-4562-a23a-124bcc885074">gateway
+tls termination manifest</a>; the https listener sets
+<code>tls.mode</code> to <code>Terminate</code> and
+<code>certificateRefs</code> names the <a
+href="https://zk.invalid/c3cbf3b8-c485-4def-b9a2-7e3d4086e1ba">secret</a>
+holding the certificate and key.</li>
+<li>apply it:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> apply <span class="at">-f</span> gtw.kiada.tls-terminate.yaml</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 448</li></ul>

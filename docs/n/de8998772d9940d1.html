@@ -1,0 +1,41 @@
+<ul>
+<li><p>I finally found the solution. here is how I it</p></li>
+<li><p>remove the mpd service from my nixos configuration
+completely</p></li>
+<li><p>put the following mpd configuration under <code
+class="verbatim">~/.config/mpd/mpd.conf</code></p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">music_directory</span> <span class="st">&quot;~/resource/music&quot;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">playlist_directory</span> <span class="st">&quot;~/.config/mpd/playlists&quot;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">db_file</span> <span class="st">&quot;~/.config/mpd/database&quot;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">log_file</span> <span class="st">&quot;~/.config/mpd/log&quot;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">pid_file</span> <span class="st">&quot;~/.config/mpd/pid&quot;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">state_file</span> <span class="st">&quot;~/.config/mpd/state&quot;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">sticker_file</span> <span class="st">&quot;~/.config/mpd/sticker.sql&quot;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">port</span> <span class="st">&quot;6600&quot;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">log_level</span> <span class="st">&quot;default&quot;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ex">metadata_to_use</span> <span class="st">&quot;artist,album,title,track,name,genre,date,composer,performer,disc&quot;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ex">auto_update</span> <span class="st">&quot;yes&quot;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ex">audio_buffer_size</span> <span class="st">&quot;8192&quot;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="ex">audio_output</span> {</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">type</span>     <span class="st">&quot;pipewire&quot;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="ex">name</span>     <span class="st">&quot;PipeWire Output&quot;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="ex">enabled</span>  <span class="st">&quot;yes&quot;</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="ex">audio_output</span> {</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">type</span>        <span class="st">&quot;fifo&quot;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="ex">name</span>        <span class="st">&quot;rmpc-cava&quot;</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="ex">path</span>        <span class="st">&quot;/tmp/mpd.fifo&quot;</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="ex">format</span>      <span class="st">&quot;44100:16:2&quot;</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="er">}</span></span></code></pre></div></li>
+<li><p>you also have to create those files under <code
+class="verbatim">~/.config/mpd</code> manually</p></li>
+<li><p>start <code class="verbatim">mpd</code> as your current user on
+each session. put the following into your <code
+class="verbatim">~/.xprofile</code></p>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mpd</span> <span class="kw">&amp;</span></span></code></pre></div></li>
+<li><p>restart your computer</p></li>
+</ul>

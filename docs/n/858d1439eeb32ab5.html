@@ -1,0 +1,17 @@
+<p>a <a
+href="https://zk.invalid/561a7260-1922-4d3d-a499-11368c5648b8">constraint</a>
+resource provides the parameters to a <a
+href="https://zk.invalid/39c3c35e-7858-4961-a90b-7f409de6c34c">constraint
+template</a>: its <a
+href="https://zk.invalid/273a075f-49ed-4a7c-922f-fb143d483f21">kind</a>
+matches the <a
+href="https://zk.invalid/2f54dd7d-1aec-492a-b1f9-8067e68022c3">crd</a>
+kind the template declares (<code>K8sAllowedRepos</code>),
+<code>spec.match</code> defines the scope of the policy — kinds and
+namespaces, or <a
+href="https://zk.invalid/c187e73a-fe75-45c5-ac9b-cf6ae49acd5a">label
+selectors</a> — and <code>spec.parameters</code> carries the intent and
+must match the template's schema; here, only images starting with
+<code>openpolicyagent/</code> in the <code>production</code>
+namespace.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 219</li></ul>

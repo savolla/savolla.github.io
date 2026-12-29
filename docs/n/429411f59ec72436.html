@@ -1,0 +1,6 @@
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">7z</span> a <span class="at">-t7z</span> <span class="at">-mx</span><span class="op">=</span>9 <span class="at">-m0</span><span class="op">=</span>lzma2 <span class="at">-md</span><span class="op">=</span>1g <span class="at">-ms</span><span class="op">=</span>on archive.7z your-directory/</span></code></pre></div>
+<p>-t7z → use 7z format -mx=9 → maximum compression -m0=lzma2 → LZMA2
+compression -mfb=273 → maximum number of fast bytes -md=1g → 1.5 GiB
+dictionary -ms=on → solid archive, often significantly better
+compression for many similar files</p>

@@ -1,0 +1,20 @@
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">rabbitmqctl</span> set_permissions <span class="at">-p</span> / readonly_user <span class="st">&quot;^$&quot;</span> <span class="st">&quot;^$&quot;</span> <span class="st">&quot;.*&quot;</span></span></code></pre></div>
+<p>set<sub>permissions</sub> takes three regexes in this order:
+<strong>configure</strong>, <strong>write</strong>,
+<strong>read</strong>.</p>
+<dl>
+<dt>"^$"</dt>
+<dd>
+for configure matches nothing, so the user can’t declare or delete
+queues, exchanges or bindings.
+</dd>
+<dt>"^$"</dt>
+<dd>
+for write matches nothing, so the user can’t publish messages.
+</dd>
+<dt>".*"</dt>
+<dd>
+for read allows consuming from queues and browsing resources.
+</dd>
+</dl>

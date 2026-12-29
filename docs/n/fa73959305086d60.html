@@ -1,0 +1,10 @@
+<p>create a temporary <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+that curls another pod's ip and port —
+<code>t~kubectl run client-pod~t</code> from the
+<code>t~curlimages/curl~t</code> image with
+<code>t</code>–restart=never~t~ and <code>t</code>–rm~t~, so the pod is
+left in completed state when curl exits and is then removed. worth doing
+even when the network looks healthy, because isolation rules can block
+pod-to-pod traffic even if the underlying network works.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 123</li></ul>

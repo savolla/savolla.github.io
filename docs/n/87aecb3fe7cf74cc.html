@@ -1,0 +1,19 @@
+<p>cross-cluster <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+sharing combines the export and import techniques: expose the service in
+one cluster, then consume it as an external service in the other.</p>
+<img class="diagram" alt="plantuml diagram" src="img/28100f3cec708ec8.svg">
+
+<ol>
+<li><a
+href="https://zk.invalid/ee8f958a-9f58-49aa-87f6-b6a456df688d">export
+the service from the first cluster</a> with an internal load balancer,
+which receives a virtual ip address such as 10.1.10.1.</li>
+<li><a
+href="https://zk.invalid/dee7ec49-3eec-4ca1-97e7-16aec0473ab5">import
+the service into the second cluster</a> as a selector-less service whose
+address is that load balancer's virtual ip.</li>
+</ol>
+<p>service discovery and connectivity between the two clusters are then
+integrated.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 253</li></ul>

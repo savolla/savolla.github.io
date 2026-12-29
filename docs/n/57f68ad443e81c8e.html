@@ -1,0 +1,13 @@
+<p>after a failed <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>'s
+<a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+is force-deleted, the replacement may not start because of its <a
+href="https://zk.invalid/3d7f46de-6837-4327-a98a-872261cf1bee">volume</a>:
+with a local volume it stays <code>Pending</code> and scheduling fails
+with a volume node affinity conflict, because the pod can only be
+scheduled where its volume is; with a network-attached volume it can be
+scheduled but stays <code>ContainerCreating</code> with a
+<code>FailedAttachVolume</code> multi-attach error, because the volume
+is still exclusively attached to the failed node.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 541</li></ul>

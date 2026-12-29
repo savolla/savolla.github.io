@@ -1,0 +1,9 @@
+<p>the injected <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+variables describe only the services that exist in the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>'s
+namespace when the container starts; services created afterwards are
+missing from the environment until the container is restarted, which can
+be done by killing its main process, for example
+<code>kubectl exec quote-001 -c nginx -- kill 1</code>.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 354</li></ul>

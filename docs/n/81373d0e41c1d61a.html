@@ -1,0 +1,10 @@
+<ol>
+<li><a
+href="https://zk.invalid/d34bfb28-3d4b-4a2b-b8e7-7bd7b847b635">expose a
+deployment with kubectl expose deployment</a> on port 80.</li>
+<li>set the policy: between 1 and 10 replicas, with scaling triggered
+once cpu usage hits 50%:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> autoscale deployment frontend <span class="at">--cpu-percent</span><span class="op">=</span>50 <span class="at">--min</span><span class="op">=</span>1 <span class="at">--max</span><span class="op">=</span>10</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 170</li></ul>

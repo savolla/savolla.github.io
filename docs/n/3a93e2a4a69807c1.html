@@ -1,0 +1,7 @@
+<p>one image registry is simpler to set up than full replication and can
+suit small applications in a few regions, but it is a single point of
+failure: if a large-scale incident takes the registry offline, the <a
+href="https://zk.invalid/116324d1-022f-4f24-9ee3-12fa04438be6">ci/cd</a>
+pipeline stops and no new code deploys, and every container launch pays
+the bandwidth of pulling from that one location.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 134</li></ul>

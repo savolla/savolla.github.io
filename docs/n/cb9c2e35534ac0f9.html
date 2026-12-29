@@ -1,0 +1,36 @@
+<ul>
+<li><p>check if the package is installed</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">dpkg</span> <span class="at">-l</span> unattended-upgrades <span class="co">#</span></span></code></pre></div></li>
+<li><p>check if the service is enabled</p>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> is-active unattended-upgrades</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> is-enabled unattended-upgrades</span></code></pre></div></li>
+<li><p>check if it is enabled</p>
+<div class="sourceCode" id="cb3" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/apt/apt.conf.d/20auto-upgrades</span></code></pre></div>
+<p>example output:</p></li>
+</ul>
+<pre class="example"><code>APT::Periodic::Update-Package-Lists &quot;1&quot;;
+APT::Periodic::Unattended-Upgrade &quot;1&quot;;
+</code></pre>
+<p>A value of "1" means enabled; "0" means disabled.</p>
+<ul>
+<li><p>Check the main config for what gets updated</p>
+<div class="sourceCode" id="cb5" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/apt/apt.conf.d/50unattended-upgrades</span></code></pre></div>
+<p>Look for the Unattended-Upgrade::Allowed-Origins or
+Unattended-Upgrade::Origins-Pattern block — entries that aren't
+commented out (//) are active.</p>
+<p><a href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a></p></li>
+</ul>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p><a
+href="https://claude.ai/chat/be170309-5df7-4711-a5d7-63d206d4b324">https://claude.ai/chat/be170309-5df7-4711-a5d7-63d206d4b324</a><a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>

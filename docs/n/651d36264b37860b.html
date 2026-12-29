@@ -1,0 +1,10 @@
+<p>the <code>resources.requests.storage</code> field of a <a
+href="https://zk.invalid/8b1a78d7-793b-47a4-900e-2954927ba91d">persistentvolumeclaim</a>
+states the required minimum size of the underlying <a
+href="https://zk.invalid/3d7f46de-6837-4327-a98a-872261cf1bee">volume</a>:
+a dynamically provisioned volume is typically created at exactly the
+requested size, while with static provisioning kubernetes only binds a
+claim to a <a
+href="https://zk.invalid/f7c303ca-6c2f-4103-ab18-a466d3a5bc98">persistentvolume</a>
+that has at least that much capacity to offer.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 309</li></ul>

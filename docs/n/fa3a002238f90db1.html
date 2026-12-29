@@ -1,0 +1,18 @@
+<p>a <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+whose <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+lost network connectivity stays <code>Terminating</code> forever,
+because the control plane waits for the <a
+href="https://zk.invalid/6bcbd0cd-ff2b-47a6-925b-1a8322939076">kubelet</a>
+to confirm the containers have terminated.</p>
+<ol>
+<li>make sure the node has really failed, since the pod's containers may
+still be running on it.</li>
+<li>delete the pod without waiting for confirmation:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> delete pod <span class="op">&lt;</span>pod_name<span class="op">&gt;</span> --force <span class="at">--grace-period</span> 0</span></code></pre></div>
+<p>the command warns that the resource may keep running on the cluster
+indefinitely.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 539</li><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 295</li></ul>

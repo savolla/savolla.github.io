@@ -1,0 +1,10 @@
+<p>scaling a <a
+href="https://zk.invalid/53660a30-16da-4798-a790-d81fe57744ac">statefulset</a>
+down keeps the <a
+href="https://zk.invalid/8b1a78d7-793b-47a4-900e-2954927ba91d">persistentvolumeclaims</a>
+by default, since dropping a claim would also tear down the <a
+href="https://zk.invalid/3d7f46de-6837-4327-a98a-872261cf1bee">volume</a>
+behind it and lose the stored data; the
+<code>persistentVolumeClaimRetentionPolicy</code> field changes this
+default, or the claims can be removed by hand.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 542</li></ul>

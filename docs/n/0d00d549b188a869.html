@@ -1,0 +1,94 @@
+<h1 id="define-global-variables-in-headings">define global variables in
+headings</h1>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">$VAR0</span> <span class="va">$VAR1</span> <span class="va">$VAR2</span></span></code></pre></div>
+<h1 id="reuse-output-of-a-code-block">reuse output of a code block</h1>
+<div class="sourceCode" id="bar" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="bar-1"><a href="#bar-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;hello&quot;</span></span></code></pre></div>
+<pre class="example"><code>hello
+</code></pre>
+<div class="sourceCode" id="cb3" data-org-language="sh"
+data-var="foo=bar"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">$foo</span></span></code></pre></div>
+<h1 id="reuse-code-blocks-using-call">reuse code blocks using call</h1>
+<h2 id="shared-block">shared block</h2>
+<div class="sourceCode" id="getDeployment" data-org-language="sh"
+data-var="K8S_CONTEXT=&quot;&quot;"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="getDeployment-1"><a href="#getDeployment-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> <span class="at">--context</span> <span class="va">$K8S_CONTEXT</span> get pod <span class="at">-l</span> app=<span class="va">$K8S_DEPLOYMENT</span></span></code></pre></div>
+<h2 id="test-environment">test environment</h2>
+<table>
+<tbody>
+<tr>
+<td>NAME</td>
+<td>READY</td>
+<td>STATUS</td>
+<td>RESTARTS</td>
+<td>AGE</td>
+</tr>
+<tr>
+<td>bird-admin-service-6848c846b8-95jgn</td>
+<td>1/1</td>
+<td>Running</td>
+<td>0</td>
+<td>94m</td>
+</tr>
+<tr>
+<td>bird-admin-service-6848c846b8-t2zmk</td>
+<td>1/1</td>
+<td>Running</td>
+<td>0</td>
+<td>90m</td>
+</tr>
+</tbody>
+</table>
+<h2 id="staging-environment">staging environment</h2>
+<table>
+<tbody>
+<tr>
+<td>NAME</td>
+<td>READY</td>
+<td>STATUS</td>
+<td>RESTARTS</td>
+<td>AGE</td>
+</tr>
+<tr>
+<td>bird-admin-service-59c957d586-zz22f</td>
+<td>1/1</td>
+<td>Running</td>
+<td>0</td>
+<td>4d23h</td>
+</tr>
+</tbody>
+</table>
+<h2 id="prod-environment">prod environment</h2>
+<table>
+<tbody>
+<tr>
+<td>NAME</td>
+<td>READY</td>
+<td>STATUS</td>
+<td>RESTARTS</td>
+<td>AGE</td>
+</tr>
+<tr>
+<td>bird-admin-service-588498d6d-478jc</td>
+<td>1/1</td>
+<td>Running</td>
+<td>0</td>
+<td>32h</td>
+</tr>
+<tr>
+<td>bird-admin-service-588498d6d-sxvwm</td>
+<td>1/1</td>
+<td>Running</td>
+<td>0</td>
+<td>32h</td>
+</tr>
+<tr>
+<td>bird-admin-service-588498d6d-xz54b</td>
+<td>1/1</td>
+<td>Running</td>
+<td>0</td>
+<td>32h</td>
+</tr>
+</tbody>
+</table>

@@ -1,0 +1,11 @@
+<p>storage behind a statically provisioned <a
+href="https://zk.invalid/f7c303ca-6c2f-4103-ab18-a466d3a5bc98">persistentvolume</a>
+survives the object's deletion and must be removed by hand to stop
+paying for it:</p>
+<ol>
+<li>list the persistent disks:
+<code>gcloud compute disks list</code>.</li>
+<li>delete each disk that is no longer needed:
+<code>gcloud compute disks delete &lt;name&gt;</code>.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 331</li></ul>

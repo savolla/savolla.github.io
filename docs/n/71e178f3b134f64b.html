@@ -1,0 +1,15 @@
+<ol>
+<li>make sure every <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+in the cluster carries the <code>kubernetes.io/zone</code> label naming
+its zone.</li>
+<li>set the <code>service.kubernetes.io/topology-aware-hints</code>
+annotation of the <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+to <code>Auto</code>.</li>
+<li>once the service has enough <a
+href="https://zk.invalid/28429e36-cee9-4aae-aad2-8ecb320737d8">endpoints</a>,
+check that each endpoint of its <code>EndpointSlice</code> carries a
+<code>hints</code> field listing the zones allowed to consume it.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 381</li></ul>

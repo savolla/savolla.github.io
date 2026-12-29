@@ -1,0 +1,18 @@
+<ul>
+<li><p>doom's <code class="verbatim">:rss</code> flag in <code
+class="verbatim">doom/init.el</code> doesn't work (2025.07.10)</p></li>
+<li><p>instead you need to install those packages in <code
+class="verbatim">doom/packages.el</code> instead</p>
+<pre class="elisp"><code>;; doom/packages.el
+(package! elfeed)
+(package! elfeed-org)
+(package! elfeed-tube)
+(package! elfeed-tube-mpv)
+</code></pre></li>
+<li><p><a
+href="https://zk.invalid/d4865625-f08a-4b1f-bfe2-922931bbc635">refresh
+doom emacs</a></p></li>
+<li><p>restart doom emacs and open <code
+class="verbatim">elfeed</code></p></li>
+<li><p>run <code class="verbatim">elfeed-update</code></p></li>
+</ul>

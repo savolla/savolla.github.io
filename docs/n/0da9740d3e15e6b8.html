@@ -1,0 +1,15 @@
+<ul>
+<li><a
+href="https://zk.invalid/5e92cade-a4f8-468d-b64e-be6c5eb5e070">set gcp
+project</a> to your target project</li>
+<li><a
+href="https://zk.invalid/9ce173a0-99c3-4d65-b86f-a94748f6b8a4">get
+cluster name of a specific gke</a> you can get
+<strong>location</strong>, cluster name etc with this command</li>
+</ul>
+<pre class="shell"><code>gcloud container clusters upgrade CLUSTER_NAME \
+  --node-pool=NODE_POOL_NAME \
+  --project=PROJECT_NAME \
+  --location=europe-west1-b \
+  --cluster-version 1.33.4-gke.1245000
+</code></pre>

@@ -1,0 +1,19 @@
+<ol>
+<li>initialize the project from a new directory that will contain the
+project files:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubebuilder</span> init <span class="at">--domain</span> <span class="op">&lt;</span>domain<span class="op">&gt;</span> --repo <span class="op">&lt;</span>repo<span class="op">&gt;</span> --project-name=<span class="op">&lt;</span>project_name<span class="op">&gt;</span></span></code></pre></div>
+<ol>
+<li>create the api scaffold for the group, version, and <a
+href="https://zk.invalid/273a075f-49ed-4a7c-922f-fb143d483f21">kind</a>:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubebuilder</span> create api <span class="at">--group</span> <span class="op">&lt;</span>group<span class="op">&gt;</span> --version <span class="op">&lt;</span>version<span class="op">&gt;</span> --kind <span class="op">&lt;</span>kind<span class="op">&gt;</span></span></code></pre></div>
+<ol>
+<li>edit the two generated files that define the api and its <a
+href="https://zk.invalid/96133d35-5406-459b-9af1-1abb5534114d">controller</a>:
+<code>api/&lt;version&gt;/&lt;kind&gt;_types.go</code> and
+<code>controllers/&lt;kind&gt;_controller.go</code>.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 356</li></ul>

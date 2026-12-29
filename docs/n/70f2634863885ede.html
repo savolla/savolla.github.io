@@ -1,0 +1,9 @@
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ~/.gnupg/gpg-agent.conf</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">default-cache-ttl</span> 7200 <span class="co"># expire cached password after 2h</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">max-cache-ttl</span> 86400 <span class="co"># the cache is force-expired after 24 hours and you must re-enter your passphrase</span></span></code></pre></div>
+<p><a
+href="https://zk.invalid/b1c65cc6-b694-4448-933f-662d2a7f8807">reload
+gpg configuration</a> to make changes take effect. or you can also <a
+href="https://zk.invalid/a83841d8-6b89-464c-aa6f-a55db1918c31">restart/reset
+gpg agent</a> for hard restart</p>

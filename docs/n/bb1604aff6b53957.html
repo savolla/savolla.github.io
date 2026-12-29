@@ -1,0 +1,18 @@
+<ul>
+<li><p>if you have your <code class="verbatim">configuration.nix</code>
+under <code class="verbatim">/etc/nixos</code> (which normally is the
+case) then use the following</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> nixos-rebuild switch</span></code></pre></div></li>
+<li><p>but if you have your <code
+class="verbatim">configuration.nix</code> file in some other location
+then you need to specify by doing</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> nixos-rebuild switch <span class="at">--install-bootloader</span> <span class="at">-I</span> nixos-config=<span class="st">&quot;/path/to/configuration.nix&quot;</span></span></code></pre></div></li>
+<li><p>use the following if you also want to specify the channel and the
+configuration as well</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> nixos-rebuild switch <span class="at">--install-bootloader</span> <span class="dt">\</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>-I nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos <span class="dt">\</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>-I nixos-config=<span class="va">$PWD</span>/configuration.nix</span></code></pre></div></li>
+</ul>

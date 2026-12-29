@@ -1,0 +1,12 @@
+<h1 id="pwgen">pwgen</h1>
+<div class="sourceCode" id="cb1" data-org-language="sh"
+data-results="output"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pwgen</span> <span class="at">-s</span> <span class="at">-y</span> 64 1</span></code></pre></div>
+<h1 id="openssl">openssl</h1>
+<div class="sourceCode" id="cb2" data-org-language="sh"
+data-results="output"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">openssl</span> rand <span class="at">-hex</span> 32</span></code></pre></div>
+<h1 id="without-external-tools">without external tools</h1>
+<div class="sourceCode" id="cb3" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tr</span> <span class="at">-dc</span> <span class="st">&#39;a-zA-Z0-9&#39;</span> <span class="op">&lt;</span>/dev/urandom <span class="kw">|</span> <span class="fu">head</span> <span class="at">-c</span> 64</span></code></pre></div>
+<h1 id="check-password-strength">check password strength</h1>
+<p><a
+href="https://www.security.org/how-secure-is-my-password/">https://www.security.org/how-secure-is-my-password/</a></p>

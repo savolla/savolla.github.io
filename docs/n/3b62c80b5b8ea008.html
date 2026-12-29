@@ -1,0 +1,7 @@
+<p>find the current stable channel from <a
+href="https://status.nixos.org/">https://status.nixos.org/</a> (it is
+currently 25.1)</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> nix-channel <span class="at">--add</span> https://channels.nixos.org/nixos-25.11 nixos</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> nix-channel <span class="at">--update</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> nixos-rebuild switch <span class="at">--upgrade</span></span></code></pre></div>

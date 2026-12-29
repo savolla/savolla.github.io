@@ -1,0 +1,10 @@
+<p>at <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+shutdown kubernetes signals the regular containers to terminate first
+and only then signals the native <a
+href="https://zk.invalid/91bbce23-b976-4cab-bfad-c4bd0119b4d3">sidecars</a>,
+so a sidecar providing network connectivity or log processing is not
+stopped while the other containers still need it; native sidecars
+terminate in the reverse order of their appearance in the
+<code>t~initcontainers~t</code> list.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. [143, 188]</li></ul>

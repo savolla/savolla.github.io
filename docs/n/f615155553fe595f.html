@@ -1,0 +1,14 @@
+<pre class="shell"><code>(
+  set -x; cd &quot;$(mktemp -d)&quot; &amp;&amp;
+  OS=&quot;$(uname | tr &#39;[:upper:]&#39; &#39;[:lower:]&#39;)&quot; &amp;&amp;
+  ARCH=&quot;$(uname -m | sed -e &#39;s/x86_64/amd64/&#39; -e &#39;s/arm.*$/arm/&#39;)&quot; &amp;&amp;
+  KREW=&quot;krew-${OS}_${ARCH}&quot; &amp;&amp;
+  curl -fsSLO &quot;https://github.com/kubernetes-sigs/krew/releases/latest/download/${KREW}.tar.gz&quot; &amp;&amp;
+  tar zxvf &quot;${KREW}.tar.gz&quot; &amp;&amp;
+  ./&quot;${KREW}&quot; install krew
+)
+</code></pre>
+<p>put the following into your <code class="verbatim">.zshrc</code> or
+<code class="verbatim">.bashrc</code></p>
+<pre class="shell"><code>export PATH=&quot;${KREW_ROOT:-$HOME/.krew}/bin:$PATH&quot;
+</code></pre>

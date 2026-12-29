@@ -1,0 +1,9 @@
+<p>use <code>:results file</code> and <code>:file somefile</code></p>
+<div class="sourceCode" id="cb1" data-org-language="sh"
+data-results="file" data-file="~/logs/logs.json"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gcloud</span> logging read  <span class="at">--order</span><span class="op">=</span>asc <span class="at">--format</span><span class="op">=</span>json <span class="st">&#39;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="st">resource.type=&quot;http_load_balancer&quot;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="st">httpRequest.requestUrl:&quot;/oauth2/access-token&quot;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="st">timestamp&gt;=&quot;2026-11-08T10:34:00Z&quot;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="st">timestamp&lt;=&quot;2026-11-08T10:44:00Z&quot;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="st">&#39;</span></span></code></pre></div>

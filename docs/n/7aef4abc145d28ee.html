@@ -1,0 +1,209 @@
+<p>Notice: this tutorial is only compatible on a NixOS machine. other
+non-NixOS machines will require <code
+class="verbatim">home-manager</code> to function like nixos but you'll
+need extra steps and I'll not talk about those here. If you still want
+to implement this, you should look at the references section down
+below.</p>
+<h1 id="installing-tails-vm">Installing Tails VM</h1>
+<p>the most vulnerable part of the process is the key generation.
+therefore we always need to make sure that the environment we're
+generating the GPG keypair is completely safe. safe computing
+environment, safe place, no internet connection at all! completely fresh
+os. if you're using a vm for this, make sure the hypervisor is based on
+linux. no windows or mac. no Intel CPUs or NVIDIA drivers/GPUs. no
+public wi-fi etc.</p>
+<p>I'll use the latest Tails operating system as one time boot vm using
+<code class="verbatim">qemu</code>. my underlying os is NixOS. I
+completely turned off my modem before generating the key.</p>
+<p>to download tails you'll first need to use a secure dns. I recommend
+<a
+href="https://zk.invalid/099d9dca-f93f-48e3-872f-a2d1803dd008">install/enable
+dnscrypt on nixos</a> first. then access the following url <a
+href="https://tails.net/latest/index.en.html">https://tails.net/latest/index.en.html</a>
+and scroll down. you'll find a section named "For DVDs and virtual
+machines (ISO image)" click on that and download the iso</p>
+<p>validate the hash after the download</p>
+<p>now before booting our tails vm, you need to understand that this
+will be completely isolated environment and even if we successfully
+generate our keys, we'll not be able to retrieve those keys from the vm
+unless you write down those keys on a paper by hand.. therefore we'll
+provide 2 usb devices to our vm. one is a LUKS encrypted flash drive for
+storing our private keys in. other devices is our Yubikey 5C NFC.</p>
+<p>first off just mount those usb devices in. to identify our usb
+devices we need to get vendor and product id of a usb device. once you
+get those numbers then boot tails but pass those ids before running.
+example command below. YOU MUST use <code class="verbatim">sudo</code>
+in order to pass those usb devices through.</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> qemu-system-x86_64 <span class="dt">\</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-enable-kvm</span> <span class="dt">\</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">-cpu</span> qemu64 <span class="dt">\</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">-m</span> 4G <span class="dt">\</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">-cdrom</span> ./tails-amd64-7.8.1.iso <span class="dt">\</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">-boot</span> order=d <span class="dt">\</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">-snapshot</span> <span class="dt">\</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">-nic</span> none <span class="dt">\</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">-device</span> qemu-xhci <span class="dt">\</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">-device</span> usb-host,vendorid=0x0781,productid=0x55ab <span class="dt">\</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">-device</span> usb-host,vendorid=0x1050,productid=0x0407</span></code></pre></div>
+<p>tails nowadays wants at least 3G or memory to function well enought.
+I spared one extra GB so.. also note that we used hexadecimal prefixes
+<code class="verbatim">0x</code> before our ids!
+:@post:gopass:security:gpg:yubikey: once the tails boots setup your
+keyboard language and setup administrator password from additional
+settings. once all done, open terminal from <code
+class="verbatim">Apps -&gt; System Tools -&gt; Console</code></p>
+<h1 id="creating-gpg-keypair">creating gpg keypair</h1>
+<p>I heavily used <a
+href="https://github.com/drduh/yubikey-guide">this</a> guide for this
+tutorial but they're generating RSA keys. But for a personal preference
+I'll use Ed25519 + Curve25519. these are more modern and faster
+algorithms. better suited for yubikeys. (smaller keys and better
+security than RSA)</p>
+<p>I'm going to generate one Certificate key (master key). then will
+generate subkeys for signing, auth and encryption</p>
+<dl>
+<dt>cert key [C]</dt>
+<dd>
+Ed25519
+</dd>
+<dt>sign key [S]</dt>
+<dd>
+Ed25519
+</dd>
+<dt>encr key [E]</dt>
+<dd>
+Curve25519
+</dd>
+<dt>auth key [A]</dt>
+<dd>
+Ed25519
+</dd>
+</dl>
+<h2 id="master-key-generation-c">master key generation [C]</h2>
+<p>tails os has very good <code class="verbatim">gpg.conf</code> default
+config. no need to modify that part. but you can always harden it by
+using <a
+href="https://github.com/drduh/YubiKey-Guide/blob/master/config/gpg.conf">this</a>
+configuration. now go ahead and <a
+href="https://zk.invalid/8e99485c-2efa-44a5-9c2a-b41ae78a63e2">create
+gpg key pair</a></p>
+<p>we setup our master key in a way that it does not expire at all.
+which is good for a master key. but we'll enable rotation for our
+subkeys (1y).</p>
+<p>enabling rotation is very important for subkeys for security reasons.
+when a subkey expires, you cannot do sign, auth and encrypt operations
+with the expired key. so we'll need to refresh our keys.</p>
+<h2 id="sign-subkey-generation-s">sign subkey generation [S]</h2>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span> <span class="at">--expert</span> <span class="at">--edit-key</span> YOUR_EMAIL_ADDRESS</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span><span class="op">&gt;</span> addkey</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># select (10) Sign only</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># select (1) Curve 25519</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># input 1y for expiration</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">save</span></span></code></pre></div>
+<h2 id="encrypt-subkey-generation-e">encrypt subkey generation [E]</h2>
+<div class="sourceCode" id="cb3" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span> <span class="at">--expert</span> <span class="at">--edit-key</span> YOUR_EMAIL_ADDRESS</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span><span class="op">&gt;</span> addkey</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># select (12) Encrypt only</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># select (1) Curve 25519</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># input 1y for expiration</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="ex">save</span></span></code></pre></div>
+<h2 id="auth-subkey-generation-a">auth subkey generation [A]</h2>
+<div class="sourceCode" id="cb4" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span> <span class="at">--expert</span> <span class="at">--edit-key</span> YOUR_EMAIL_ADDRESS</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span><span class="op">&gt;</span> addkey</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># select (11) Select your own capabilities</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># select (S) to remove Sign capability</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># select (A) to enable Auth capability</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co"># select (Q) to save</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># select (1) Curve 25519</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co"># input 1y for expiration</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="ex">save</span></span></code></pre></div>
+<h1 id="export-and-backup-your-keys">export and backup your keys</h1>
+<p>okay now we have our keys setup. it is time to backup our keys to
+somewhere safe. we'll create a LUKS encrypted drive. see <a
+href="https://zk.invalid/326f9d3e-fe07-407e-8a14-62f449f92073">encrypt a
+drive/hdd/ssd using luks on linux</a> then come back here. if you want
+to get creative you can also see my <a
+href="https://zk.invalid/08d9d904-5078-4fa1-a0b5-75ca460afdef">Creating
+a General Purpose USB Drive</a> post.</p>
+<p>now plug your newly encryted usb drive into our tails os vm. mount
+luks encrypted drive and <a
+href="https://zk.invalid/47d65082-6bc5-448e-889c-ef2f1547776f">export
+private gpg key</a> of your newly generated key. copy <code
+class="verbatim">master.asc</code> and <code
+class="verbatim">sub.asc</code> into luks encrypted drive.</p>
+<h1 id="send-keys-to-yubikey-the-juicy-part">send keys to yubikey
+<em>(the juicy part)</em></h1>
+<p>now we have generated our keys, stored them on our encrypted drive
+for backup. we backed up our keys because we cannot extract anything
+from yubikey once we send them in.</p>
+<p>okay now it is time to send them to our yubikey. plug the yubikey
+into tails vm. after you plugged it in;</p>
+<div class="sourceCode" id="cb5" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span> <span class="at">--edit-card</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg/card</span><span class="op">&gt;</span> admin</span></code></pre></div>
+<p>the default admin pin (PUK Code) is 12345678. and default pin is
+123456</p>
+<p>set admin pin</p>
+<div class="sourceCode" id="cb6" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg/card</span><span class="op">&gt;</span> passwd</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># select 3 - change admin pin (enter 12345678)</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># set your new pin. must be 8 digits</span></span></code></pre></div>
+<p>set admin pin</p>
+<div class="sourceCode" id="cb7" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg/card</span><span class="op">&gt;</span> passwd</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># select 1 - change admin pin (enter 123456)</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># set your new pin. must be 6 digits</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># press Q to save and quit</span></span></code></pre></div>
+<p>set your informan</p>
+<div class="sourceCode" id="cb8" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg/card</span><span class="op">&gt;</span> name</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg/card</span><span class="op">&gt;</span> lang <span class="co"># select English by putting &#39;en&#39;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg/card</span><span class="op">&gt;</span> login <span class="co"># for login enter your mail that is attached to GPG key</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ex">quit</span> <span class="co"># to save</span></span></code></pre></div>
+<p>transfer GPG keys into yubikey</p>
+<div class="sourceCode" id="cb9" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span> <span class="at">--edit-key</span> <span class="op">&lt;</span>YOUR_MASTER_KEY_ID<span class="op">&gt;</span></span></code></pre></div>
+<p>select your key</p>
+<div class="sourceCode" id="cb10" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span><span class="op">&gt;</span> key 1 <span class="co"># this is my sign key with [S]</span></span></code></pre></div>
+<p>move to yubikey</p>
+<div class="sourceCode" id="cb11" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span><span class="op">&gt;</span> keytocard</span></code></pre></div>
+<p>select sign key, and you'll need to unlock the GPG key and yubikey
+admin pin</p>
+<p>repeat the process for all the keys. but first unselect the first
+key</p>
+<div class="sourceCode" id="cb12" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span><span class="op">&gt;</span> key 1 <span class="co"># unselect key 1</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span><span class="op">&gt;</span> key 2 <span class="co"># select key 2</span></span></code></pre></div>
+<h1 id="installing-packages">installing packages</h1>
+<h2 id="gopass">gopass</h2>
+<h2 id="tessen-optional">tessen (optional)</h2>
+<p>this is for</p>
+<h1 id="gpg-keypair-generation-w-best-practices">GPG keypair generation
+(w/ best practices)</h1>
+<h1 id="yubikey-integration">yubikey integration</h1>
+<h1
+id="bonus-hide-secretstokenspasswords-in-git-repos-like-a-pro">BONUS: <a
+href="https://zk.invalid/a71b43b0-f9d5-4a8f-9b1f-42bdf6a19379">Hide
+Secrets/Tokens/Passwords in Git Repos Like a Pro</a></h1>
+<h1 id="references">references</h1>
+<p><a href="#fn1" class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a> <a href="#fn2" class="footnote-ref"
+id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p><a
+href="https://woile.dev/blog/sharing-team-secrets.html">https://woile.dev/blog/sharing-team-secrets.html</a><a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a
+href="https://www.youtube.com/watch?v=6i8vPJLAPRs&amp;list=PLPj3KCksGbSZkVpgAZjAFfFp4D0SHLnFw">https://www.youtube.com/watch?v=6i8vPJLAPRs&amp;list=PLPj3KCksGbSZkVpgAZjAFfFp4D0SHLnFw</a><a
+href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>

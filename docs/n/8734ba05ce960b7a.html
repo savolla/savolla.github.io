@@ -1,0 +1,9 @@
+<p>kubernetes has no built-in queue-based processing: when a <a
+href="https://zk.invalid/112817af-05cd-4568-b9ab-9ccfdb408f1a">job</a>
+takes its work from a work queue, both the queue and the component that
+retrieves work items from it must be implemented in your own containers
+— for example a queue implemented in a <a
+href="https://zk.invalid/ba4a7092-78e7-4291-bdfa-76dee7429ba0">mongodb</a>
+database — and the job simply runs those containers in one or more <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 621</li></ul>

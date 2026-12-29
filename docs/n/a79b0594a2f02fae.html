@@ -1,0 +1,7 @@
+<p>changing a <code>ConfigMap</code> does not update the environment
+variables of already-running <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>,
+so restarted or new instances pick up the new values while old ones keep
+the old, leaving instances of the same application configured
+differently.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 242</li></ul>

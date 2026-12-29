@@ -1,0 +1,17 @@
+<p><code>kubectl apply</code> uses the
+<code>kubectl.kubernetes.io/last-applied-configuration</code> annotation
+of the object to calculate the changes to make. to stop reapplying the
+manifest from overwriting the desired replica count of an existing <a
+href="https://zk.invalid/aa9c6da4-b8fd-4ebd-a8ba-12b95b554bca">deployment</a>,
+remove the field from that annotation:</p>
+<ol>
+<li>open the annotation in a text editor:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> apply edit-last-applied deploy kiada</span></code></pre></div>
+<ol>
+<li>remove the replicas field from the annotation, save and close the
+editor; from then on <code>kubectl apply</code> no longer overwrites the
+replica count as long as you don't include the field.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 496</li></ul>

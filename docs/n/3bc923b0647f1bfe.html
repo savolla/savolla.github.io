@@ -1,0 +1,9 @@
+<p>to get a rough <a
+href="https://zk.invalid/7dc65d36-832e-4358-944b-2864c570e4e5">deployment
+manifest</a> file from scratch without posting the object to the api,
+combine <code>kubectl create</code> with the –dry-run=client and -o <a
+href="https://zk.invalid/be41bf63-fe88-4eb9-9169-259be88e318a">yaml</a>
+options, then edit the file to make the final changes:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> create deployment my-app <span class="at">--image</span><span class="op">=</span>my-image <span class="at">--dry-run</span><span class="op">=</span>client <span class="at">-o</span> yaml <span class="op">&gt;</span> deploy.yaml</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 488</li></ul>

@@ -1,0 +1,11 @@
+<p>during a rolling update, a web browser's requests are routed to both
+the old and the new <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>,
+so a single page can be assembled from resources of two versions. if the
+css, javascript or images differ between versions, the html can render
+incorrectly. to avoid this, use session affinity, roll out in two steps
+(new resources first while staying backwards compatible, then the html
+changes), or use a blue/green <a
+href="https://zk.invalid/aa9c6da4-b8fd-4ebd-a8ba-12b95b554bca">deployment</a>
+strategy.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 510</li></ul>

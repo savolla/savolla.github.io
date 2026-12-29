@@ -1,0 +1,11 @@
+<p>in many installations <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+ip addresses are not routable from outside the cluster: tools like
+flannel establish routing only between pods and <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">nodes</a>,
+the pod ip ranges are often distinct from the corporate network's ip
+space, and cloud-to-on-premises links may not advertise pod ips back
+across a vpn or peering, so setting up routing is the key task for
+exporting kubernetes-based <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">services</a>.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 248</li></ul>

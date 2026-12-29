@@ -1,0 +1,28 @@
+<p>when you use your gpg key for encrypting files for yourself, you may
+want to make yourself the "recepient" by default. otherwise you'll
+always specify the recepient using <code class="verbatim">-r</code>
+parameter like</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span> <span class="at">-es</span> <span class="at">-r</span> <span class="va">$YOUR_GPG_PUBLIC_KEY</span> /path/to/file</span></code></pre></div>
+<p>we can set our gpg key as default recepient like this;</p>
+<p>first <a
+href="https://zk.invalid/2b047aa6-9b0b-443f-b450-af363b0822fd">get list
+of gpg keys</a></p>
+<p>mine is <code
+class="verbatim">9330B7C1206224021FBD5EA6F5190B59F4E143E0</code> so I'll
+create <code class="verbatim">~/.gnupg/gpg.conf</code> and put the
+following options in it</p>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ~/.gnupg/gpg.conf</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># use kuzey.koc@tutamail.com private key by default</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">default-key</span> 9330B7C1206224021FBD5EA6F5190B59F4E143E0</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># do not specify the recepient when encrypting files for yourlself</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">default-recipient-self</span></span></code></pre></div>
+<p>save and quit. then <a
+href="https://zk.invalid/a83841d8-6b89-464c-aa6f-a55db1918c31">restart/reset
+gpg agent</a></p>
+<p>now <a
+href="https://zk.invalid/c9794783-d013-4748-a90e-9c82f17fd5cb">encrypt
+files with gpg</a> but don't specify the recepient <code
+class="verbatim">-r</code></p>

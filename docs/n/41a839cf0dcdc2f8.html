@@ -1,0 +1,16 @@
+<p>a kubernetes <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+combines a <code>Service</code> and an <code>Endpoints</code> object
+holding its ip addresses; normally the <a
+href="https://zk.invalid/96133d35-5406-459b-9af1-1abb5534114d">controller</a>
+manager populates the <a
+href="https://zk.invalid/28429e36-cee9-4aae-aad2-8ecb320737d8">endpoints</a>
+from the service's selector. when the external service has neither a
+stable ip nor a stable <a
+href="https://zk.invalid/b3b6a688-6d11-4209-9990-21c6b5f1b049">dns</a>
+name, a control loop must query the infrastructure for its current
+addresses and populate the endpoints; kubernetes then programs the dns
+server and <a
+href="https://zk.invalid/b12f01b2-be0c-465b-b1ac-0df5f6a5cb4d">kube-proxy</a>
+to load-balance traffic to the external service.</p>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 247</li></ul>

@@ -1,0 +1,13 @@
+<p>even after a force delete, a <a
+href="https://zk.invalid/53660a30-16da-4798-a790-d81fe57744ac">statefulset</a>
+<a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+might stay in the <code>Unknown</code> state. remove its <a
+href="https://zk.invalid/0450682e-7f3e-4171-af7b-f1e3e7a7140d">finalizers</a>
+with a patch against the api server: that clears the leftover entry and
+the statefulset <a
+href="https://zk.invalid/96133d35-5406-459b-9af1-1abb5534114d">controller</a>
+provisions a fresh pod.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> patch pod <span class="op">&lt;</span>pod_name<span class="op">&gt;</span> -p <span class="st">&#39;{&quot;metadata&quot;:{&quot;finalizers&quot;:null}}&#39;</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 295</li></ul>

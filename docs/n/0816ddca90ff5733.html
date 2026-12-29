@@ -1,0 +1,29 @@
+<p>when iterating in a development cluster, maintaining availability is
+not a concern, so the easiest way to roll out new code is to delete the
+old <a
+href="https://zk.invalid/aa9c6da4-b8fd-4ebd-a8ba-12b95b554bca">deployment</a>
+and create a new one pointing to the newly built image:</p>
+<ol>
+<li>write a deploy script that deletes the deployment, patches the image
+version, and recreates it:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> delete <span class="at">-f</span> ./my-service/deployment.yaml</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">perl</span> <span class="at">-pi</span> <span class="at">-e</span> <span class="st">&#39;s/${old_version}/${new_version}/&#39;</span> ./my-service/deployment.yaml</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> create <span class="at">-f</span> ./my-service/deployment.yaml</span></code></pre></div>
+<ol>
+<li>integrate the script with the project's language tooling — for a <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>.js
+project, expose it as an npm script in <code>package.json</code> so a
+developer just runs:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run deploy</span></code></pre></div>
+<ol>
+<li>additionally connect the script to a <a
+href="https://zk.invalid/116324d1-022f-4f24-9ee3-12fa04438be6">ci/cd</a>
+pipeline (github actions, azure devops, or jenkins as examples) so later
+automation, like deploying automatically once a pull request merges,
+becomes possible.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 54</li></ul>

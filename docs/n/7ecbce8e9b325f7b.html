@@ -1,0 +1,13 @@
+<p>unlike the job <a
+href="https://zk.invalid/96133d35-5406-459b-9af1-1abb5534114d">controller</a>,
+which labels the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>
+of a job with <code>job-name</code>, the <a
+href="https://zk.invalid/29058323-73b6-4694-9b39-ed0fe9615dfa">cronjob</a>
+controller adds no labels to the <a
+href="https://zk.invalid/112817af-05cd-4568-b9ab-9ccfdb408f1a">jobs</a>
+it creates. to list the jobs and pods belonging to one cronjob, add your
+own labels to the job template and select them:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> get jobs <span class="at">-l</span> <span class="op">&lt;</span>label_selector<span class="op">&gt;</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 634</li></ul>

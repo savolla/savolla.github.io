@@ -1,0 +1,15 @@
+<ol>
+<li>set <code>partition</code> to the number of replicas minus one, so
+only the highest-ordinal <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+is updated:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> patch sts <span class="op">&lt;</span>statefulset_name<span class="op">&gt;</span> -p <span class="st">&#39;{&quot;spec&quot;: {&quot;updateStrategy&quot;: {&quot;rollingUpdate&quot;: {&quot;partition&quot;: &lt;partition_value&gt;}}}}&#39;</span></span></code></pre></div>
+<ol>
+<li>check the canary pod — the only one updated — to see that the new
+version behaves as expected.</li>
+<li>when confident, set <code>partition</code> to 0 with the same
+command to update all remaining pods.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 555</li></ul>

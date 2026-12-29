@@ -1,0 +1,7 @@
+<p>example for <code>zotero</code> link</p>
+<pre class="elisp" data-lexical="no"><code>(after! org
+        :custom
+        (org-link-set-parameters
+         &quot;zotero&quot; :follow (lambda (zpath) (browse-url (format &quot;zotero:%s&quot; zpath)))
+         ))
+</code></pre>

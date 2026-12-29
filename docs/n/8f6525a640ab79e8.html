@@ -1,0 +1,8 @@
+<p>a route kind of the gateway api that matches http requests and
+forwards them to backend services: it references one or more gateways as
+parents through <code>spec.parentRefs</code> and one or more services as
+backends through <code>spec.rules.backendRefs</code>. at the time of
+writing it was the only route kind considered stable, in the v1 api
+version, while other route kinds were v1alpha2. for example, a minimal
+httproute manifest matches requests for a list of hostnames and forwards
+them to a backend service and port.</p>

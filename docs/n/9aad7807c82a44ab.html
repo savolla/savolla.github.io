@@ -1,0 +1,22 @@
+<p>the simplified <a
+href="https://zk.invalid/dfec1796-ab31-4a20-ac2d-e1dc70be1a98">machine
+learning</a> development workflow has four phases:</p>
+<ol>
+<li>dataset preparation — storage, indexing, cataloging and metadata for
+the training dataset, which ranges from hundreds of megabytes to
+hundreds of terabytes or even petabytes and typically needs large-scale
+block and object stores reachable through kubernetes' own storage
+abstractions or through the stores' direct apis.</li>
+<li>model development — data scientists create and jointly work on the
+model code; open source tools like jupyterhub install on kubernetes
+easily because they behave like any other workload.</li>
+<li>training — the model uses the dataset to learn; the resulting
+artifact is usually a checkpoint of the trained model state, and
+training exercises scheduling, specialized hardware, dataset <a
+href="https://zk.invalid/3d7f46de-6837-4327-a98a-872261cf1bee">volume</a>
+management, scaling and networking all at once.</li>
+<li>serving — the trained model is made accessible to client requests so
+it can make an inference on the supplied data, such as deciding whether
+a submitted picture is a dog.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/17aafaef-2af2-4432-9633-d2b130777eb8">burns_kubernetes_2024</a> p. 258</li></ul>

@@ -1,0 +1,12 @@
+<p>a <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>'s
+<code>dnsPolicy</code> field controls <a
+href="https://zk.invalid/b3b6a688-6d11-4209-9990-21c6b5f1b049">dns</a>
+resolution: the default clusterfirst uses the cluster's internal dns
+first and then the <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>'s
+dns, default uses the node's dns, none leaves dns entirely to the pod's
+own <code>dnsConfig</code> field, and clusterfirstwithhostnet is for
+pods that use the host's network. dnspolicy affects how kubernetes
+writes the pod's resolv.conf, and dnsconfig customizes it further.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 354</li></ul>

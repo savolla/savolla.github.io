@@ -1,0 +1,11 @@
+<ul>
+<li><a
+href="https://zk.invalid/9800b363-897d-427c-af97-dffbd3f4d5fe">get list
+of gke clusters</a></li>
+<li><a
+href="https://zk.invalid/74344b63-d9f3-4beb-87a7-f3a87d0d44a5">get zone
+information of the current gke project</a> assign to <code
+class="verbatim">${ZONE}</code></li>
+</ul>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gcloud</span> container clusters describe <span class="va">${CLUSTER}</span> <span class="at">--zone</span> <span class="va">${ZONE}</span> <span class="at">--format</span><span class="op">=</span><span class="st">&quot;value(releaseChannel.channel)&quot;</span></span></code></pre></div>

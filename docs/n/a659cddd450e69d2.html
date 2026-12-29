@@ -1,0 +1,9 @@
+<p>the <a
+href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>
+management policy is not applied when a <a
+href="https://zk.invalid/53660a30-16da-4798-a790-d81fe57744ac">statefulset</a>
+is deleted, so pods do not terminate in order on their own. for an
+ordered shutdown, scale the statefulset down to zero replicas, wait for
+the final pod to terminate, and delete the statefulset only
+afterwards.</p>
+<ul class="cites"><li><a href="https://zk.invalid/8f0c2a4e-6d1b-4c7a-9b3e-5a2d1f7c9e10">luksa_kubernetes_2023</a> p. 551</li></ul>

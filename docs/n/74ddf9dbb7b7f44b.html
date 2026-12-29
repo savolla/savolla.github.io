@@ -1,0 +1,21 @@
+<p><a href="https://zk.invalid/2b047aa6-9b0b-443f-b450-af363b0822fd">get
+list of gpg keys</a> and look for lines start with <code
+class="verbatim">sec</code> see example below</p>
+<pre class="example"><code>/home/savolla/.gnupg/pubring.kbx
+--------------------------------
+sec   ed25519/24B7F5941CEA675D 2025-12-15 [SC]
+      C45C743E2FB7AD9BB8CDC3AF5941CE5D3C296247
+uid                 [ultimate] Kuzey Koç &lt;kuzey.koc@blabla.com&gt;
+ssb   cv25195/B8D37901E6521257 2025-12-15 [E]
+
+sec   rsa4096/3E00BF59F4195E14 2026-05-24 [SC]
+      9336F5190B59F4E00622402B7C121FBD5EA143E0
+uid                 [ultimate] Kuzey Koç (savolla) &lt;kuzey.koc7991@gmail.com&gt;
+ssb   rsa4096/917321CEE58C1959 2026-05-24 [E]
+ssb   ed25519/A34D6D5A5AEC5284 2026-05-25 [A]
+</code></pre>
+<p>if I want to get the key associated with the mail <code
+class="verbatim">kuzey.koc7991@gmail.com</code> then I'll get the 16
+character long string after <code class="verbatim">rsa4096/</code> so
+that is <code class="verbatim">3E00BF59F4195E14</code>. that is your key
+id</p>

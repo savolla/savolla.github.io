@@ -1,0 +1,18 @@
+<p>example operations;</p>
+<div class="sourceCode" id="cb1" data-engine="mysql"
+dir="/ssh:admazely.kartaca.net:" data-dbhost="10.198.80.3"
+data-dbuser="kkoc"
+data-dbpassword="(+pass-get-secret &quot;kartaca/hopi/stag/mysql/kkoc&quot;)"
+data-database="bird_core"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> HEX(wallet_active) <span class="kw">from</span> carrier <span class="kw">where</span> <span class="kw">id</span> <span class="op">=</span> <span class="dv">1977</span>;</span></code></pre></div>
+<p>setting to 0</p>
+<div class="sourceCode" id="cb2" data-engine="mysql"
+dir="/ssh:admazely.kartaca.net:" data-dbhost="10.198.80.3"
+data-dbuser="kkoc"
+data-dbpassword="(+pass-get-secret &quot;kartaca/hopi/stag/mysql/kkoc&quot;)"
+data-database="bird_core"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span> carrier <span class="kw">SET</span> wallet_active <span class="op">=</span> <span class="dv">0</span> <span class="kw">WHERE</span> <span class="kw">id</span> <span class="op">=</span> <span class="dv">1977</span>;</span></code></pre></div>
+<p>verification</p>
+<div class="sourceCode" id="cb3" data-engine="mysql"
+dir="/ssh:admazely.kartaca.net:" data-dbhost="10.198.80.3"
+data-dbuser="kkoc"
+data-dbpassword="(+pass-get-secret &quot;kartaca/hopi/stag/mysql/kkoc&quot;)"
+data-database="bird_core"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">select</span> HEX(wallet_active) <span class="kw">from</span> carrier <span class="kw">where</span> <span class="kw">id</span> <span class="op">=</span> <span class="dv">1977</span>;</span></code></pre></div>

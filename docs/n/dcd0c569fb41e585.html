@@ -1,0 +1,14 @@
+<p>first you need to <a
+href="https://zk.invalid/91a2c2d4-10d9-4eb6-b495-d2a1e47ffbd9">install
+pass, pass-otp, pass-import and other extensions on nixos</a></p>
+<p>you first need <code class="verbatim">otpauth</code> that you'll
+usually get from scanning a QR code. once you got it just create a new
+<code class="verbatim">pass</code> entry but put <code
+class="verbatim">otp</code> in front of it</p>
+<div class="sourceCode" id="cb1" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pass</span> otp insert <span class="va">$YOUR_ENTRY</span></span></code></pre></div>
+<p>it is going to ask for <code class="verbatim">otpauth</code> url.</p>
+<p>now get the OTP value using</p>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pass</span> otp <span class="va">$YOUR_ENTRY</span></span></code></pre></div>
+<p>778905</p>
