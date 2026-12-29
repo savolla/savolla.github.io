@@ -1,0 +1,8 @@
+<p>to complete a transaction across multiple hosts, the transaction
+coordinator drives two rounds of interaction with each node: first the
+prepare phase, then the commit phase. because 2pc locks every associated
+resource, it only fits operations that complete very fast; some
+coordination spans hosts you don't control and can take hours.</p>
+<img class="diagram" alt="plantuml diagram" src="img/a905b5d7ccbeb41b.svg">
+
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 8</li></ul>
