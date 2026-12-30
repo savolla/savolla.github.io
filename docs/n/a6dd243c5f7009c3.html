@@ -1,0 +1,5 @@
+<p>a fast, nondeterministic test of set membership that maps values into
+a bit array with hash functions, using far less memory than the original
+data; it can give false positives but never false negatives. for
+example, cassandra keeps one bloom filter per sstable to skip disk
+access for keys that are certainly absent.</p>

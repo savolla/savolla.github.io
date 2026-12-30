@@ -1,0 +1,6 @@
+<p>when the number of objects stored in a memtable reaches a threshold,
+its contents are flushed to disk as an sstable and a new memtable is
+created. the flush is nonblocking, so a table can have multiple
+memtables at once — one current and the rest waiting to be flushed,
+which should not wait long unless the node is overloaded.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 123</li></ul>

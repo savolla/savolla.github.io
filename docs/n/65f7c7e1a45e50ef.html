@@ -1,0 +1,5 @@
+<p>when a read pulls from several replicas to meet its consistency
+level, cassandra checks whether any of them hold stale values; if too
+few carry the newest version, the laggards get updated on the spot, or
+the fix is deferred to the background once the read has returned.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 119</li></ul>

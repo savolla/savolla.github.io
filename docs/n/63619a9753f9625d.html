@@ -1,0 +1,5 @@
+<p>cassandra's mechanism for staying writable when a replica is down:
+the coordinator stores a hint — a saved copy of the write meant for the
+failed node — and hands it off once gossip shows the node back online.
+for example, a write for a node lost to a network partition is held as a
+hint and delivered when that node recovers.</p>

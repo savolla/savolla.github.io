@@ -1,0 +1,7 @@
+<p>cassandra's implementation inserts two extra phases into basic paxos
+so it supports read-before-write (check-and-set) semantics and can reset
+state between transactions: prepare/promise, read/results,
+propose/accept, commit/ack. a successful transaction therefore takes
+four round-trips between coordinator and replicas, which is more
+expensive than a regular write.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 121</li></ul>

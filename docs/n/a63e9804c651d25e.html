@@ -1,0 +1,5 @@
+<p>a flushed sstable never changes under the application's hand.
+compaction only reshuffles what sits on disk — basically running the
+merge phase of a mergesort into fresh files, then deleting the originals
+once it succeeds.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 124</li></ul>

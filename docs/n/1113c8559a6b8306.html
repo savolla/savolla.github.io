@@ -1,0 +1,5 @@
+<p>a crash-recovery log that records every write before it counts as
+successful on the node; it is replayed on startup so data that never
+reached the memtable is not lost. for example, after an unexpected
+crash, the next start replays the commit log to recover acknowledged
+writes.</p>
