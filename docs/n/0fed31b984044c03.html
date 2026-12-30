@@ -1,0 +1,10 @@
+<p>earlier releases kept prepared statements in a cache; from 3.10 each
+<a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+stores them in a local table so they are still present after the node
+goes down and comes back up. for clusters running releases prior to
+3.10, the driver's
+<code>advanced.prepared-statements.reprepare-on-up</code> option,
+enabled by default, re-prepares statements on nodes that come back
+up.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 164</li></ul>

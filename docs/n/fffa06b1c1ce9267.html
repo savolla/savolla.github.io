@@ -1,0 +1,7 @@
+<p>after the driver prepares a statement on one <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>,
+it prepares it on the other nodes in the cluster, and nodes keep track
+of prepared statements internally; if the driver executes a prepared
+statement on a node where it has not been prepared, it prepares it
+automatically at the cost of an additional round trip.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 164</li></ul>

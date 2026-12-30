@@ -1,0 +1,9 @@
+<p>a <code>CqlSession</code> maintains a pool of tcp connections to each
+<a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+of the cluster, so continually building up and tearing down sessions is
+wasteful; create one session and reuse it throughout the application, or
+one per <a
+href="https://zk.invalid/2ee14ba9-e208-4c81-9165-833064ee4746">keyspace</a>
+when the application accesses multiple keyspaces.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 161</li></ul>
