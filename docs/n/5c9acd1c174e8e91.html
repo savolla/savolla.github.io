@@ -1,0 +1,12 @@
+<p><code>nodetool describecluster</code> prints the cluster name, <a
+href="https://zk.invalid/cfa1af8a-f25c-43af-a131-22b3888407b7">snitch</a>,
+and <a
+href="https://zk.invalid/fa1654ab-abe2-49b0-a15b-74d68f023539">partitioner</a>,
+plus the schema versions each <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+reports. the schema versions portion is especially important for
+spotting disagreements in table definitions between nodes; since schema
+changes are propagated and differences usually resolve quickly,
+lingering differences typically mean a node is down or unreachable and
+needs restarting.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 255</li></ul>

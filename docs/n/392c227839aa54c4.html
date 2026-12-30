@@ -1,0 +1,5 @@
+<p>a cassandra 4.0 feature: views over node and table metadata, queried
+with standard cql, that are not real tables stored through the usual
+write path of memtables and sstables. for example,
+<code>SELECT * FROM settings</code> in the <code>system_views</code>
+keyspace shows a node's configurable parameter values.</p>

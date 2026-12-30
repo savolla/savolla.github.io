@@ -1,0 +1,9 @@
+<p><code>nodetool status</code> organizes <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">nodes</a>
+by data center and rack, and marks each with a two-character code: the
+first character says whether the node is up (available and ready for
+queries) or down, the second its state — normal, leaving, joining, or
+moving. the <code>load</code> column is the byte count of data the node
+holds, and <code>owns</code> the effective percentage of the token range
+it owns, taking replication into account.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 255</li></ul>

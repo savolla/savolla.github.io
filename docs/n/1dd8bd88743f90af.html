@@ -1,0 +1,18 @@
+<p>with the exception of <code>help</code>, every <a
+href="https://zk.invalid/6856a609-036b-4b6d-98ed-8a858d01bbd6">nodetool</a>
+command must connect to a <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+<a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+to access information about that node or the cluster:</p>
+<ol>
+<li>pass the node's ip address with the <code>-h</code> option; with no
+address given, nodetool connects to the default port on the local
+machine.</li>
+<li>against a <a
+href="https://zk.invalid/0a1a85bd-e5f8-4eac-bf3d-d55e8e3fc692">ccm</a>
+cluster, prefix the command with the node name:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ccm</span> node1 nodetool help</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 254</li></ul>
