@@ -1,0 +1,9 @@
+<p>a popular equation says all client reads see the most recent write
+when r + w &gt; rf, with r the read replica count, w the write replica
+count, and rf the <a
+href="https://zk.invalid/33ebb7a9-ca15-482c-905c-33eb30f2fac5">replication
+factor</a>; in <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+the recommended way to achieve strong consistency is to write and read
+using <code>QUORUM</code> or <code>LOCAL_QUORUM</code>.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 116</li></ul>

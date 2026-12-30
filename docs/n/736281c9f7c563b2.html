@@ -1,0 +1,8 @@
+<p><a
+href="https://zk.invalid/93a518ac-2981-4f19-bbf1-62f2344ab651">cql</a>'s
+<code>token()</code> function computes the token for a <a
+href="https://zk.invalid/a56bccb6-4a5b-4988-99a7-dbdf917f4446">partition
+key</a>, so you can see which part of the ring a row falls in:</p>
+<pre class="cql"><code>SELECT last_name, first_name, token(last_name) FROM user;
+</code></pre>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 112</li></ul>

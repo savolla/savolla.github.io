@@ -1,0 +1,5 @@
+<p>one of the many small token ranges a single physical node owns in
+cassandra; instead of one big range per node, the ring is cut into
+pieces and each node has historically held 256 of them. for example, a
+more capable machine gets more vnodes by raising <code>num_tokens</code>
+in <code>cassandra.yaml</code>.</p>

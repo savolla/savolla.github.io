@@ -1,0 +1,13 @@
+<p>once per second each <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>'s
+gossiper picks a random peer and starts a gossip round: the initiator
+sends <code>GossipDigestSyn</code>, the peer replies
+<code>GossipDigestAck</code>, and the initiator completes the round with
+<code>GossipDigestAck2</code>. the
+<code>org.apache.cassandra.gms.Gossiper</code> class manages this for
+the local node and keeps the <a
+href="https://zk.invalid/c19eb88a-3f34-461f-85fc-1cc40b29e715">list</a>
+of nodes it considers alive and dead.</p>
+<img class="diagram" alt="plantuml diagram" src="img/d3a4f3f3034873e6.svg">
+
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 109</li></ul>
