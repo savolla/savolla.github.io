@@ -2,8 +2,9 @@
 href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
 on each change hurts performance in large clusters, so
 <code>EndpointSlice</code> was introduced and <code>Endpoints</code>
-deprecated. a slice holds a single endpoint subset, supports at most
-1000 <a
+deprecated. a <a
+href="https://zk.invalid/0e30654f-0e8d-455f-933b-0aa34d1708a1">slice</a>
+holds a single endpoint subset, supports at most 1000 <a
 href="https://zk.invalid/28429e36-cee9-4aae-aad2-8ecb320737d8">endpoints</a>
 and 100 ports, and by default kubernetes adds up to 100 endpoints per
 slice, so a <a

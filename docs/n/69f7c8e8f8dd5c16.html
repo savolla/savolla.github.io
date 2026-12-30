@@ -1,0 +1,8 @@
+<p>load a csv file into a table from <a
+href="https://zk.invalid/518a5b9d-47b6-493b-bdef-c50f286062cc">cqlsh</a>
+with <code>COPY</code>, skipping the header row with
+<code>WITH HEADER=true</code>:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">COPY</span> available_rooms_by_hotel_date FROM</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;available_rooms.csv&#39;</span> WITH HEADER=true<span class="kw">;</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 206</li></ul>

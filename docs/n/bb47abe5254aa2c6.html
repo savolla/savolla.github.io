@@ -1,0 +1,19 @@
+<p>wrap the statements to run together with the <code>BEGIN BATCH</code>
+and <code>APPLY BATCH</code> keywords in <a
+href="https://zk.invalid/518a5b9d-47b6-493b-bdef-c50f286062cc">cqlsh</a>;
+the <a
+href="https://zk.invalid/66fc94b4-24ba-45ae-aef1-ca31ead83f00">datastax</a>
+java driver instead groups <code>SimpleStatement</code> objects into a
+<code>BatchStatement</code>:</p>
+<pre class="cql"><code>BEGIN BATCH
+  INSERT INTO reservation.reservations_by_confirmation (confirm_number,
+  hotel_id, start_date, end_date, room_number, guest_id)
+  VALUES (&#39;RS2G0Z&#39;, &#39;NY456&#39;, &#39;2020-06-08&#39;, &#39;2020-06-10&#39;, 111,
+  1b4d86f4-ccff-4256-a63d-45c905df2677);
+  INSERT INTO reservation.reservations_by_hotel_date (confirm_number,
+  hotel_id, start_date, end_date, room_number, guest_id)
+  VALUES (&#39;RS2G0Z&#39;, &#39;NY456&#39;, &#39;2020-06-08&#39;, &#39;2020-06-10&#39;, 111,
+  1b4d86f4-ccff-4256-a63d-45c905df2677);
+APPLY BATCH;
+</code></pre>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 197</li></ul>

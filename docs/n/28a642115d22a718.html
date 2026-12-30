@@ -1,0 +1,5 @@
+<p>the copy of a logged batch that the coordinator stores on two other
+nodes in the <code>system.batchlog</code> table so the batch can be
+replayed if the coordinator fails before finishing. for example, a node
+checks its batchlog once a minute and replays any batch older than the
+grace period.</p>

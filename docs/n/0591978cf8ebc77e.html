@@ -1,0 +1,5 @@
+<p>a range of rows read inside a single partition, selected with a
+<code>WHERE</code> clause that fixes the partition key and ranges over
+the clustering columns. for example, selecting every room of one hotel
+where <code>date &gt; '2016-01-05' and date &lt; '2016-01-12'</code>
+reads a slice.</p>

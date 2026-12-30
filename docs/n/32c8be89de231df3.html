@@ -1,0 +1,10 @@
+<p>an unlogged <a
+href="https://zk.invalid/990c8c47-701e-44bb-b310-ab7d2ab3d053">batch</a>
+skips the <a
+href="https://zk.invalid/f595c111-44d6-4a5a-b9e5-9473759660a5">batchlog</a>
+step so the write completes faster, but there is no guarantee that all
+writes to different <a
+href="https://zk.invalid/4c0dfdd4-1296-4b12-9793-d4d30cc65799">partitions</a>
+succeed, which can leave the database inconsistent; that risk disappears
+when the batch touches only a single partition.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 198</li></ul>

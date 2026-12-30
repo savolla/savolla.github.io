@@ -1,0 +1,13 @@
+<p><a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+writes to full replicas first and lets transient replicas accept a write
+only when a full replica is down, counting it toward the <a
+href="https://zk.invalid/ca9d006e-c70a-4f04-8b1c-29e85c30d0f4">consistency
+level</a> as a <a
+href="https://zk.invalid/5df9cfaa-ff3f-4614-bf1a-f9e50cb903ef">cheap
+quorum</a>; incremental repair later returns the data to recovered full
+replicas so the transient copies can be discarded. reads require at
+least one full replica, though any full or transient replica may make up
+the <a
+href="https://zk.invalid/423f0ebd-6878-47b4-9da0-4939eb72671c">rest</a>.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 205</li></ul>

@@ -1,0 +1,6 @@
+<p>a cassandra feature that adds transient replicas, which hold data
+only while full replicas are unavailable and hand it back through
+incremental repair once those return, cutting disk, cpu and i/o cost on
+very large clusters. for example, a keyspace with
+replication<sub>factor</sub> 5/2 keeps three full and two transient
+replicas.</p>

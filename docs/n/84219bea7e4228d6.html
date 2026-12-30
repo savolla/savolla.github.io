@@ -1,0 +1,12 @@
+<p><a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+limits <a
+href="https://zk.invalid/990c8c47-701e-44bb-b310-ab7d2ab3d053">batch</a>
+size by total bytes rather than statement count through two
+<code>cassandra.yaml</code> properties:
+<code>batch_size_warn_threshold_in_kb</code> (default 5 kb) logs a
+warning at the warn level, while
+<code>batch_size_fail_threshold_in_kb</code> (default 50 kb) rejects the
+batch and returns an error to the client. prepared statements count for
+less because only the statement id and parameter values are sent.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 199</li></ul>

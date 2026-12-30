@@ -1,0 +1,10 @@
+<p>once data is gathered from every <a
+href="https://zk.invalid/0d8cf63f-ed24-452e-9c64-860b8de4598f">sstable</a>,
+<a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+reconciles the sstable and <a
+href="https://zk.invalid/d36d86e1-7d66-4ebd-b9ad-e127af8c1a21">memtable</a>
+copies column by column, keeping whichever version of each requested
+column carries the newest timestamp, and may then add the result to the
+row cache before returning it.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 203</li></ul>
