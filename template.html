@@ -82,6 +82,9 @@ strong,b{font-weight:700;color:#fffdf5}
 #gz .scroll{height:100%;padding:36px 28px}.gzx{position:absolute;right:10px;top:8px;z-index:1;background:none;font-size:1.2rem}
 @media(max-width:700px){#gz{left:6px;right:6px;top:auto;width:auto;height:55%;bottom:6px}}
 #gl .ring{position:absolute;left:0;top:0;border:3px solid var(--acc);border-radius:50%;box-shadow:0 0 14px var(--acc)}
+#gl div{background:#1d2021ee;padding:1px 8px;border-radius:6px;box-shadow:0 3px 10px #000,0 0 0 1px #504945;text-shadow:0 2px 3px #000}
+#gl .ring{border-color:#ebdbb2;box-shadow:0 0 14px #000,0 0 8px #ebdbb2}
+#gl div{animation:fade .12s}
 </style>
 <header><b id="site"></b><button id="sb">Search <small>Ctrl K</small></button><button id="gb">Graph</button></header>
 <main id="panes"></main>
@@ -236,7 +239,7 @@ document.addEventListener('click',e=>{const t=e.target,p=t.closest('article'),id
 $('#site').onclick=()=>go([home]);
 let hits=[],cur=0;
 function find(v){close();$('#search').style.display='block';if(v)$('#q').value=v;$('#q').focus();$('#q').select();$('#count').textContent=loaded?'':'loading search index…';loadSearch().then(run)}
-function stopGraph(){hover=sel=aimed=null;clearTimeout(aimTimer);path=[];cancelAnimationFrame(frame);tags.innerHTML='';pane.style.display='';pane.innerHTML='';if(graph){graph._destructor();graph=null}seen.clear();$('#gc').innerHTML=''}
+function stopGraph(){preview=null;hover=sel=aimed=null;clearTimeout(aimTimer);path=[];cancelAnimationFrame(frame);tags.innerHTML='';pane.style.display='';pane.innerHTML='';if(graph){graph._destructor();graph=null}seen.clear();$('#gc').innerHTML=''}
 function close(){editing=null;$('.hint').textContent='Enter opens one · Ctrl+Enter collects all results into a note';stopGraph();for(const o of document.querySelectorAll('.overlay'))o.style.display='none'}
 function match(v){
  let rx=null,bad=false;
@@ -295,41 +298,75 @@ function data(){const hide=G.hide_tags.split(/[ ,]+/).filter(Boolean);let ns=D.n
  if(!G.orphans)ns=ns.filter(n=>n.links.length||n.back.length);
  const ids=new Set(ns.map(n=>n.id));   // reusing node objects keeps their positions
  return{nodes:ns.map(n=>{if(!seen.has(n.id))seen.set(n.id,{id:n.id,name:n.title,c:color(n),v:(1.6+.35*Math.log2(1+n.back.length+n.links.length))**2});const o=seen.get(n.id),
-  [x,y,z]=(G.mode=='3d'?n.q:n.p).map(v=>v*G.spacing);Object.assign(o,{x,y,fx:x,fy:y},z===undefined?{}:{z,fz:z});return o}),links:[...ns.flatMap(n=>n.links.filter(l=>ids.has(l)).map(l=>({source:n.id,target:l}))),...path.slice(1).map((t,i)=>({source:path[i],target:t,path:true})).filter(l=>ids.has(l.source)&&ids.has(l.target))]}}
+  [x,y,z]=(G.mode=='3d'?n.q:n.p).map(v=>v*G.spacing);Object.assign(o,{x,y,fx:x,fy:y},z===undefined?{}:{z,fz:z});return o}),links:[...ns.flatMap(n=>n.links.filter(l=>ids.has(l)).map(l=>({source:n.id,target:l}))),...(G.mode=='3d'?[...path,...(preview?[preview]:[])].slice(1).map((t,i,a)=>({source:i?a[i-1]:path[0],target:t,path:true})):[]).filter(l=>ids.has(l.source)&&ids.has(l.target))]}}
 // links stay hidden until a node is hovered; then they spread hop by hop, fading
-let hover=null,sel=null,path=[];   // path: notes visited by following links in the side note
+let preview=null,hover=null,sel=null,path=[];   // path: notes visited by following links in the side note
 const end=x=>x.id||x,touches=(l,id)=>id&&(end(l.source)==id||end(l.target)==id),GREEN='#b8bb26',BLUE='#83a598',ACC='#da9921';
 const around=id=>id?[id,...N.get(id).links,...N.get(id).back]:[];
-const glow=l=>l.path?GREEN:touches(l,hover)?ACC:BLUE;
-const shown=l=>l.path||touches(l,hover)||touches(l,sel);
-const shade=n=>n.id==sel||n.id==hover?'#fffdf5':path.includes(n.id)?GREEN:hover&&!around(hover).includes(n.id)?'#45403d':n.c;
+const WHITE='#ebdbb2',rim='#1d2021';
+const fade=(hex,a)=>`rgba(${hex.match(/\w\w/g).map(x=>parseInt(x,16))},${a})`;
+let front=new Set();   // the path, the open note and what is under the pointer: everything else steps back
+const flat=()=>G.mode!='3d',trail=()=>path.length>1;
+const glow=l=>l.path?WHITE:touches(l,hover)?ACC:trail()?'rgba(131,165,152,.14)':BLUE;
+const shown=l=>l.path?!flat():touches(l,hover)||touches(l,sel);
+const shade=n=>(!sel&&!hover)||front.has(n.id)?n.c:fade(n.c,!hover&&around(sel).includes(n.id)?.32:.09);
 function light(n){hover=n?n.id:null;style();labels()}
-// glide the camera so the whole path and the pointed node sit in the space beside the side note
-function frameOn(ids){const pts=ids.map(id=>seen.get(id)).filter(Boolean);if(!graph||!pts.length)return;
+let flight;
+const stopFlight=()=>cancelAnimationFrame(flight);
+for(const ev of ['wheel','pointerdown'])$('#gc').addEventListener(ev,stopFlight,{passive:true});
+function frameOn(ids,time=800){const pts=ids.map(id=>seen.get(id)).filter(Boolean);if(!graph||!pts.length)return;stopFlight();
  const W=$('#gc').clientWidth||innerWidth,H=$('#gc').clientHeight||innerHeight,small=innerWidth<=700,
-  left=small?0:pane.offsetWidth+12,bottom=small?pane.offsetHeight:0,w=Math.max(120,W-left-140),h=Math.max(120,H-bottom-140),ms=calm()?0:900;
+  left=small?0:pane.offsetWidth+12,bottom=small?pane.offsetHeight:0,label=Math.max(...pts.map(p=>p.name.length))*8.5,w=Math.max(120,W-left-Math.max(200,label+80)),h=Math.max(120,H-bottom-220),ms=calm()?0:time;
  const span=k=>{const v=pts.map(p=>p[k]||0);return[(Math.min(...v)+Math.max(...v))/2,Math.max(...v)-Math.min(...v)]};
  const [x,dx]=span('x'),[y,dy]=span('y'),[z,dz]=span('z');
- if(G.mode!='3d'){const k=Math.min(3,w/(dx||1),h/(dy||1));graph.zoom(k,ms);graph.centerAt(x-left/2/k,y+bottom/2/k,ms);return}
+ if(flat()){const k0=graph.zoom(),c0=graph.centerAt(),fit=Math.min(1.6,w/(dx||1),h/(dy||1));
+  const inView=pts.every(p=>{const q=graph.graph2ScreenCoords(p.x,p.y);return q.x>left+40&&q.x<W-40&&q.y>40&&q.y<H-bottom-40});
+  if(inView&&k0>=fit*.5)return;
+  const x1=x-left/2/fit,y1=y+bottom/2/fit,t0=performance.now();
+  const step=t=>{if(!graph)return;const p=ms?Math.min(1,Math.max(0,(t-t0)/ms)):1,e=p<.5?4*p*p*p:1-Math.pow(2-2*p,3)/2;
+   graph.zoom(k0*Math.pow(fit/k0,e));graph.centerAt(c0.x+(x1-c0.x)*e,c0.y+(y1-c0.y)*e);if(p<1)flight=requestAnimationFrame(step)};
+  flight=requestAnimationFrame(step);return}
  // 3d: keep the viewing direction, back off until everything fits, shift sideways past the panel
  const eye=graph.cameraPosition(),t=graph.controls().target,d=[eye.x-t.x,eye.y-t.y,eye.z-t.z],len=Math.hypot(...d)||1,u=d.map(v=>v/len),
-  tan=Math.tan(25*Math.PI/180),size=Math.hypot(dx,dy,dz),far=Math.max(150,size/2/tan*Math.max(H/h,H/w)*1.15),
+  tan=Math.tan(25*Math.PI/180),size=Math.hypot(dx,dy,dz),far=Math.max(240,size/2/tan*Math.max(H/h,H/w)*1.15),
   side=Math.hypot(u[2],u[0])||1,right=[u[2]/side,0,-u[0]/side],px=2*far*tan/H,
   look={x:x-right[0]*left/2*px,y:y-bottom/2*px,z:z-right[2]*left/2*px};
  graph.cameraPosition({x:look.x+u[0]*far,y:look.y+u[1]*far,z:look.z+u[2]*far},look,ms)}
+// half a second before lighting up; a short grace on leaving stops flicker between neighbouring links
 let aimed=null,aimTimer;
-function aim(n,fly){const id=n?n.id:null;if(id==aimed)return;aimed=id;clearTimeout(aimTimer);if(hover)light(null);
- if(id)aimTimer=setTimeout(()=>{if(graph&&aimed==id){light(n);if(fly)frameOn([...path,id]);wake()}},500)}
-function style(){graph.nodeColor(shade).nodeRelSize(+G.node_size).linkVisibility(shown).linkColor(glow)
- .linkWidth(l=>G.mode=='3d'?(l.path?1:0):l.path?2.2:touches(l,hover)?1.4:.9).linkDirectionalArrowColor(glow)
- .linkDirectionalArrowLength(l=>l.path?9:G.arrows?2.5:0).linkDirectionalArrowRelPos(l=>l.path?.6:1).linkDirectionalParticles(l=>l.path?4:touches(l,sel)||G.particles?2:0)
- .linkDirectionalParticleWidth(l=>l.path?6:2).linkDirectionalParticleColor(glow)}
+function aim(n,fly){const id=n?n.id:null;if(id==aimed)return;aimed=id;clearTimeout(aimTimer);
+ const act=()=>{if(!graph||aimed!=id)return;const had=preview;preview=fly&&id&&id!=sel?id:null;
+  if(!flat()&&(preview||had))graph.graphData(data());light(id?n:null);
+  if(fly&&id)frameOn([...path,id],380);else if(had&&!id)frameOn(path,380);wake()};
+ if(fly&&id)act();else aimTimer=setTimeout(act,id?500:140)}
+function style(){front=new Set([...path,...(sel?[sel]:[]),...around(hover)]);
+ graph.nodeColor(shade).nodeRelSize(+G.node_size).linkVisibility(shown).linkColor(glow)
+ .linkWidth(l=>flat()?(touches(l,hover)?1.4:.8):l.path?1.5:0).linkDirectionalArrowColor(glow)
+ .linkDirectionalArrowLength(l=>l.path?9:G.arrows&&!trail()?2.5:0).linkDirectionalArrowRelPos(l=>l.path?.6:1)
+ .linkDirectionalParticles(l=>l.path?4:(touches(l,sel)&&!trail())||(G.particles&&touches(l,hover))?2:0)
+ .linkDirectionalParticleWidth(l=>l.path?6:2).linkDirectionalParticleColor(glow);
+ if(flat())graph.autoPauseRedraw(!sel)}
+// 2d only: drawn after every node, so nothing can cover the path or its nodes
+function onTop(c,k){const dot=(x,y,r,colour)=>{c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=colour;c.fill()};
+ for(let i=1;i<path.length;i++){const a=seen.get(path[i-1]),b=seen.get(path[i]);if(!a||!b)continue;
+  const dx=b.x-a.x,dy=b.y-a.y,at=t=>[a.x+dx*t,a.y+dy*t];
+  for(const [w,col] of [[7,rim],[3,WHITE]]){c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.lineWidth=w/k;c.strokeStyle=col;c.stroke()}
+  c.save();c.translate(...at(.6));c.rotate(Math.atan2(dy,dx));c.beginPath();c.moveTo(9/k,0);c.lineTo(-6/k,7/k);c.lineTo(-6/k,-7/k);c.fillStyle=WHITE;c.fill();c.restore();
+  for(let j=0;j<3;j++){const [x,y]=at((performance.now()/1600+j/3)%1);dot(x,y,3.5/k,WHITE)}}
+ const a=seen.get(sel),b=preview&&seen.get(preview);
+ if(a&&b){const dx=b.x-a.x,dy=b.y-a.y;c.setLineDash([9/k,7/k]);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.lineWidth=2.5/k;c.strokeStyle=WHITE;c.stroke();c.setLineDash([]);
+  for(let j=0;j<2;j++){const t=(performance.now()/1100+j/2)%1;c.save();c.translate(a.x+dx*t,a.y+dy*t);c.rotate(Math.atan2(dy,dx));
+   c.beginPath();c.moveTo(9/k,0);c.lineTo(-6/k,7/k);c.lineTo(-6/k,-7/k);c.fillStyle=WHITE;c.fill();c.restore()}}
+ for(const id of front){const n=seen.get(id);if(!n)continue;const r=Math.sqrt(n.v)*G.node_size;
+  dot(n.x,n.y,r+2/k,rim);dot(n.x,n.y,r,n.c);
+  if(id==sel||path.includes(id)){c.beginPath();c.arc(n.x,n.y,r+3.5/k,0,7);c.lineWidth=(id==sel?3:1.8)/k;c.strokeStyle=WHITE;c.stroke()}}}
 // labels are plain text laid over the canvas, the same way in 2d and 3d
-const tags=$('#gl');let frame;
+const tags=$('#gl'),pool=new Map();let frame,halo;
 function labels(){cancelAnimationFrame(frame);const ids=new Set([...around(hover),...path,...(sel?[sel]:[])]);
- tags.innerHTML='';const items=[...ids].map(id=>seen.get(id)).filter(Boolean).map(n=>{const d=tags.appendChild(document.createElement('div'));
-  d.textContent=n.name;d.style.color=path.includes(n.id)&&n.id!=sel?GREEN:n.c;return[n,d]});
- const centre=seen.get(hover),ring=centre&&tags.appendChild(Object.assign(document.createElement('span'),{className:'ring'}));
+ for(const [id,d] of pool)if(!ids.has(id)||!d.isConnected){d.remove();pool.delete(id)}
+ const items=[...ids].map(id=>seen.get(id)).filter(Boolean).map(n=>{let d=pool.get(n.id);
+  if(!d){d=tags.appendChild(document.createElement('div'));d.textContent=n.name;d.style.color=n.c;pool.set(n.id,d)}return[n,d]});
+ const centre=seen.get(hover);halo?.remove();halo=null;const ring=centre&&(halo=tags.appendChild(Object.assign(document.createElement('span'),{className:'ring'})));
  const radius=n=>G.mode=='3d'?8:Math.sqrt(n.v)*G.node_size*(graph.zoom()||1);
  const place=()=>{if(!graph)return;const at=n=>graph.graph2ScreenCoords(n.x,n.y,n.z||0);
   for(const [n,d] of items){const p=at(n);d.style.transform=`translate(${p.x}px,${p.y+Math.max(radius(n),n.id==hover?17:4)+4}px) translateX(-50%)`}
@@ -340,11 +377,11 @@ const pane=$('#gz');
 async function openNote(id,trail){path=trail;sel=id;hover=aimed=null;clearTimeout(aimTimer);await load(id);if(sel!=id)return;const n=N.get(id);
  const el=card(id);el.querySelector('.tools').remove();el.querySelector('.spine').remove();
  pane.innerHTML='<button class="gzx" title="Back / close">✕</button>';pane.append(el.querySelector('.scroll'));pane.style.display='block';pane.querySelector('.scroll').scrollTop=0;
- graph.graphData(data());style();labels();wake()}
+ if(!flat())graph.graphData(data());style();labels();frameOn(path);wake()}
 // a connected note extends the path, a visited one rewinds it, anything else starts a new one
 function visit(id){if(id==sel||!N.has(id))return;const at=path.indexOf(id);
  openNote(id,at>=0?path.slice(0,at+1):sel&&around(sel).includes(id)?[...path,id]:[id])}
-function closeNote(){if(path.length>1)return openNote(path.at(-2),path.slice(0,-1));sel=null;path=[];pane.style.display='';pane.innerHTML='';if(graph){graph.graphData(data());style();labels()}}
+function closeNote(){if(path.length>1)return openNote(path.at(-2),path.slice(0,-1));sel=null;path=[];pane.style.display='';pane.innerHTML='';preview=null;if(graph){if(!flat())graph.graphData(data());style();labels();if(sel)frameOn(path)}}
 pane.addEventListener('click',e=>{e.stopPropagation();const t=e.target;if(t.closest('.gzx'))return closeNote();
  if(t.classList.contains('copy')){navigator.clipboard.writeText((t.parentNode.querySelector('code')||t.parentNode).textContent);return t.textContent='copied'}
  const a=t.closest('[data-go]');if(a){e.preventDefault();visit(a.dataset.go)}});
@@ -362,12 +399,11 @@ function draw(){if($('#graph').style.display!='block')return;   // closed while 
  graph=(three?ForceGraph3D():ForceGraph())(box).backgroundColor('#1d2021').width(innerWidth).height(innerHeight-$('header').offsetHeight)
   .cooldownTicks(0).enableNodeDrag(false).graphData(data()).nodeLabel(()=>'').nodeVal('v').onNodeHover(aim).onNodeClick(n=>visit(n.id));
  hover=null;if(three)graph.linkOpacity(1);
- else graph.nodePointerAreaPaint((n,colour,c,k)=>{c.fillStyle=colour;c.beginPath();c.arc(n.x,n.y,Math.max(Math.sqrt(n.v)*G.node_size,10/k),0,7);c.fill()})
+ else graph.onRenderFramePost(onTop).nodePointerAreaPaint((n,colour,c,k)=>{c.fillStyle=colour;c.beginPath();c.arc(n.x,n.y,Math.max(Math.sqrt(n.v)*G.node_size,10/k),0,7);c.fill()})
   .nodeCanvasObjectMode(()=>'after').nodeCanvasObject((n,c,k)=>{c.beginPath();c.arc(n.x,n.y,Math.sqrt(n.v)*G.node_size,0,7);
-  c.lineWidth=1.6/k;c.strokeStyle='#1d2021';c.stroke();   // a rim keeps overlapping nodes apart
-  if(n.id==sel||path.includes(n.id)){c.beginPath();c.arc(n.x,n.y,Math.sqrt(n.v)*G.node_size+3/k,0,7);c.strokeStyle=n.id==sel?'#fffdf5':GREEN;c.stroke()}});
+  c.lineWidth=1.6/k;c.strokeStyle='#1d202199';c.stroke()});   // a rim keeps overlapping nodes apart
  style();
- setTimeout(()=>graph?.zoomToFit(0,40),50);wake()}
+ setTimeout(()=>graph?.zoomToFit(0,100),50);wake()}
 function apply(k){if(k=='mode'||!graph)return draw();
  if(['local','orphans','hide_tags','spacing'].includes(k))graph.graphData(data());
  style();wake()}
