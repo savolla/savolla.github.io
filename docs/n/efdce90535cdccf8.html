@@ -1,0 +1,7 @@
+<p>writes to <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+append rather than modify in place, so inserting and updating collapse
+into one operation: a row whose primary key already exists is replaced,
+and an update naming a primary key that does not exist creates it. this
+is why cassandra is said to support upsert.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 62</li></ul>

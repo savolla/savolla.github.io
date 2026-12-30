@@ -1,0 +1,10 @@
+<p>besides the automatic stamp, a write can fix its own timestamp
+through the <code>USING TIMESTAMP</code> option of
+<code>UPDATE</code>:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span> <span class="fu">user</span> <span class="kw">USING</span> <span class="dt">TIMESTAMP</span> <span class="dv">1567886623298243</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>   <span class="kw">SET</span> middle_initial <span class="op">=</span> <span class="st">&#39;Q&#39;</span> <span class="kw">WHERE</span> first_name <span class="op">=</span> <span class="st">&#39;Mary&#39;</span> <span class="kw">AND</span> last_name <span class="op">=</span> <span class="st">&#39;Rodriguez&#39;</span>;</span></code></pre></div>
+<p>the value must be later than the timestamp already recorded, or the
+update is ignored. it suits writes where fresh data might be overwritten
+by stale ones, and is advanced enough to use with caution.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 64</li></ul>

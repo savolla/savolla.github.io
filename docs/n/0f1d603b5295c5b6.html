@@ -1,0 +1,8 @@
+<p>to start tracking a new attribute, add the column to the table and
+confirm the new schema:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> <span class="fu">user</span> <span class="kw">ADD</span> middle_initial text;</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>DESCRIBE <span class="kw">TABLE</span> <span class="fu">user</span>;</span></code></pre></div>
+<p>the definition returned shows the added column; a column left unset
+reads back as null.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 61</li></ul>
