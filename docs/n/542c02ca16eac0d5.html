@@ -1,0 +1,16 @@
+<p>the <code>RetryPolicy</code> interface removes the need for retry
+logic in client code: <code>onReadTimeout()</code>,
+<code>onWriteTimeout()</code> and <code>onUnavailable()</code> define
+the behavior for <code>ReadTimeoutException</code>,
+<code>WriteTimeoutException</code> and
+<code>UnavailableException</code>, <code>onErrorResponse()</code> covers
+other recoverable server errors, and <code>onRequestAborted()</code>
+covers requests the driver aborts before the server responds. each
+operation returns a <code>RetryDecision</code> saying whether the query
+should be retried and at what <a
+href="https://zk.invalid/ca9d006e-c70a-4f04-8b1c-29e85c30d0f4">consistency
+level</a>; when the decision is not to retry, the driver either rethrows
+the exception or swallows it, leaving the caller with an empty
+<code>ResultSet</code>. the implementation is overridden via the
+<code>advanced.retry-policy</code> configuration.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 175</li></ul>

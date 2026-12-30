@@ -1,12 +1,13 @@
 <ol>
 <li>annotate a class with <code>@Entity</code> (plus
-<code>@NamingStrategy</code> if needed) to represent a table or
-udt.</li>
+<code>@NamingStrategy</code> if needed) to represent a table or <a
+href="https://zk.invalid/1504fc47-f51f-4e24-ab50-1aa5ad11f5cd">udt</a>.</li>
 <li>declare a <code>@Dao</code> interface whose query methods are marked
 with <code>@Select</code>, <code>@Insert</code>, <code>@Delete</code> or
 <code>@Query</code>.</li>
 <li>declare a <code>@Mapper</code> interface with a
-<code>@DaoFactory</code> method for each dao:</li>
+<code>@DaoFactory</code> method for each <a
+href="https://zk.invalid/cbae3f95-b2de-4641-ae18-552afac2eec9">dao</a>:</li>
 </ol>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Mapper</span></span>

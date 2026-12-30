@@ -1,0 +1,16 @@
+<p>the driver logs through the slf4j api at multiple levels, of which
+<code>ERROR</code>, <code>WARN</code> and <code>INFO</code> are the most
+useful to application developers.</p>
+<ol>
+<li>provide a compliant slf4j implementation on the classpath, such as
+logback or log4j.</li>
+<li>configure a logger for the driver; logback inspects the classpath
+first for <code>logback-test.xml</code> (the test configuration) and
+then for <code>logback.xml</code>:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode xml"><code class="sourceCode xml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">configuration</span>&gt;</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">&lt;!-- other appenders and loggers --&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">logger</span> <span class="ot">name=</span><span class="st">&quot;com.datastax.oss.driver&quot;</span> <span class="ot">level=</span><span class="st">&quot;INFO&quot;</span>/&gt;</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">configuration</span>&gt;</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 180</li></ul>

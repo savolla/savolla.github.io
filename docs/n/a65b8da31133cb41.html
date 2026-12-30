@@ -1,0 +1,13 @@
+<p>speculative execution is off by default via
+<code>NoSpeculativeExecutionPolicy</code>; enable it on a session by
+setting the <code>ConstantSpeculativeExecutionPolicy</code> with a
+maximum number of executions and a constant delay in milliseconds, or
+implement the <code>SpeculativeExecutionPolicy</code> interface for a
+custom policy:</p>
+<pre class="hocon"><code>advanced.speculative-execution-policy {
+  class = ConstantSpeculativeExecutionPolicy
+  max-executions = 3
+  delay = 100 milliseconds
+}
+</code></pre>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 176</li></ul>

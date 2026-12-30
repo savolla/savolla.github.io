@@ -1,0 +1,10 @@
+<p>releases through 3.x had <code>FallthroughRetryPolicy</code>, which
+never recommended retries, and
+<code>DowngradingConsistencyRetryPolicy</code>, which downgraded the <a
+href="https://zk.invalid/ca9d006e-c70a-4f04-8b1c-29e85c30d0f4">consistency
+level</a> on retries as an attempt to make the query succeed; the issue
+with downgrading is that if you accept a lower consistency level under
+some circumstances, do you really require the higher one for the general
+case? 4.0 replaced both with a single opinionated implementation based
+on best practices.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 175</li></ul>

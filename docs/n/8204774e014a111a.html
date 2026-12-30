@@ -1,0 +1,8 @@
+<p>the legacy <code>DCAwareRoundRobinPolicy</code> included remote <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">nodes</a>
+in query plans after local nodes, intended as a reliability mechanism in
+case all local replicas were unavailable; in practice, losing every
+local replica usually signals a data-center-wide outage, and pushing
+traffic across data centers turned out to cause hard-to-debug side
+effects.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 174</li></ul>

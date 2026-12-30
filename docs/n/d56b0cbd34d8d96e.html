@@ -1,8 +1,10 @@
 <p><code>CompletionStage</code> values chain so that dependent stages
 trigger when a stage completes, letting an application assemble
-pipelines of cql queries and code that processes their results — for
-instance, feeding the rows of a select into a subsequent delete, then
-using <code>whenComplete()</code> to check success or error. because
-none of the calls block the caller, independent queries can also be
-fired off in parallel.</p>
+pipelines of <a
+href="https://zk.invalid/93a518ac-2981-4f19-bbf1-62f2344ab651">cql</a>
+queries and code that processes their results — for instance, feeding
+the rows of a select into a subsequent delete, then using
+<code>whenComplete()</code> to check success or error. because none of
+the calls block the caller, independent queries can also be fired off in
+parallel.</p>
 <ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 171</li></ul>
