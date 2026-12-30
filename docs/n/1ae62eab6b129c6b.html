@@ -1,0 +1,22 @@
+<p>when executing a conditional statement with the <a
+href="https://zk.invalid/66fc94b4-24ba-45ae-aef1-ca31ead83f00">datastax</a>
+java driver, check the <code>applied</code> result:</p>
+<ol>
+<li>execute the statement, then call <code>wasApplied()</code> on the
+result:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">ResultSet</span> reservationInsertResult <span class="op">=</span> session<span class="op">.</span><span class="fu">execute</span><span class="op">(</span>reservationInsert<span class="op">);</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dt">boolean</span> wasApplied <span class="op">=</span> reservationInsertResult<span class="op">.</span><span class="fu">wasApplied</span><span class="op">();</span></span></code></pre></div>
+<ol>
+<li>the <code>ResultSet</code> contains a single <code>Row</code> with a
+boolean column named <code>applied</code> telling whether the
+conditional statement succeeded:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>wasApplied<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  Row row <span class="op">=</span> reservationInsertResult<span class="op">.</span><span class="fu">one</span><span class="op">();</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  row<span class="op">.</span><span class="fu">getBool</span><span class="op">(</span><span class="st">&quot;applied&quot;</span><span class="op">);</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 195</li></ul>

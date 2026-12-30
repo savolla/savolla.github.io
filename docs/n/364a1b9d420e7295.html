@@ -1,0 +1,14 @@
+<p>appending <code>IF NOT EXISTS</code> to an insert makes it succeed
+only when no row with that primary key exists yet, protecting existing
+rows from being replaced. <a
+href="https://zk.invalid/518a5b9d-47b6-493b-bdef-c50f286062cc">cqlsh</a>
+answers with an <code>[applied]</code> flag and, when the check fails,
+prints the contents of the row that is already stored. the pattern suits
+places where uniqueness is required, like user identity or accounts, or
+unique reservation records:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> reservation.reservations_by_confirmation (confirm_number,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  hotel_id, start_date, end_date, room_number, guest_id) <span class="kw">VALUES</span> (</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">&#39;RS2G0Z&#39;</span>, <span class="st">&#39;NY456&#39;</span>, <span class="st">&#39;2020-06-08&#39;</span>, <span class="st">&#39;2020-06-10&#39;</span>, <span class="dv">111</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dv">1</span>b4d86f4<span class="op">-</span>ccff<span class="op">-</span><span class="dv">4256</span><span class="op">-</span>a63d<span class="op">-</span><span class="dv">45</span>c905df2677) <span class="cf">IF</span> <span class="kw">NOT</span> <span class="kw">EXISTS</span>;</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 193</li></ul>

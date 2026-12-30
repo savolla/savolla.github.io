@@ -1,0 +1,6 @@
+<p>reads participate in serial consistency too: encountering rows that
+belong to a transaction which has not committed yet causes the read to
+finish that transaction, following the <a
+href="https://zk.invalid/768a21d1-f206-493e-bc79-9d98053b0c66">serial
+consistency level</a> in effect.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 196</li></ul>

@@ -1,0 +1,7 @@
+<p>the consistency level that determines how many nodes must reply in
+the paxos phase of a conditional write, while the participating replicas
+negotiate the proposed write. the choices are <code>SERIAL</code> (the
+default; a quorum must respond) and <code>LOCAL_SERIAL</code> (only
+nodes in the local data center). for example, a conditional update's
+paxos negotiation runs at the serial consistency level, which can be set
+as a cqlsh or driver default and overridden per statement.</p>

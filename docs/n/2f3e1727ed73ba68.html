@@ -1,0 +1,14 @@
+<p>a replica accepts the write by appending it to the <a
+href="https://zk.invalid/04a9dc8b-a73a-48e7-9450-6aa203c2ddef">commit
+log</a> first, then into its <a
+href="https://zk.invalid/d36d86e1-7d66-4ebd-b9ad-e127af8c1a21">memtable</a>,
+and drops the row from the cache if that row was cached. once either
+structure crosses its limit, a flush is scheduled; the write already
+counts as successful at that moment, so the <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+answers the coordinator or client. only afterwards does the node run the
+flush, turning the memtable into <a
+href="https://zk.invalid/0d8cf63f-ed24-452e-9c64-860b8de4598f">sstable</a>
+files and emptying the commit log, followed by a check whether
+compaction is needed and, if so, a compaction.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 190</li></ul>

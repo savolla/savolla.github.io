@@ -1,0 +1,8 @@
+<p>adding <code>IF &lt;conditions&gt;</code> to an update guards the
+write behind column checks — equality, comparison and in <a
+href="https://zk.invalid/df340837-120b-4316-a3fb-81ca33bb3e42">operators</a>
+joined with and — a pattern often used for inventory counts, where the
+row must still hold the expected value. when the guard fails, the result
+carries the row's actual current values, letting the application choose
+between retrying and giving up without issuing another query.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 194</li></ul>

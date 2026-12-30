@@ -1,0 +1,20 @@
+<p>the client sends a write query to a <a
+href="https://zk.invalid/0a233ba5-5228-4bcc-9c82-d6d70d0bd956">coordinator
+node</a>, which uses the <a
+href="https://zk.invalid/fa1654ab-abe2-49b0-a15b-74d68f023539">partitioner</a>
+to identify the replicas for the <a
+href="https://zk.invalid/2ee14ba9-e208-4c81-9165-833064ee4746">keyspace</a>
+and returns an error immediately if it knows too few replicas are up to
+satisfy the <a
+href="https://zk.invalid/ca9d006e-c70a-4f04-8b1c-29e85c30d0f4">consistency
+level</a>. the coordinator sends the write simultaneously to all local
+replicas and, in a multi-datacenter cluster, selects a remote
+coordinator in each other data center to forward the write; remote
+replicas acknowledge directly to the original coordinator. once enough
+replicas have responded, the coordinator acknowledges the write to the
+client; a replica that does not respond within the timeout is presumed
+down and a hint is stored, which counts as a successful replica write
+only at level any.</p>
+<img class="diagram" alt="plantuml diagram" src="img/18bf3cec2dd5179e.svg">
+
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 189</li></ul>

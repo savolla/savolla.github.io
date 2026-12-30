@@ -1,9 +1,13 @@
 <p>on startup a <code>CqlSession</code> opens one control connection, to
-whichever node it reaches first, and rides it to learn the cluster's
-topology and state; every node currently in the cluster gets discovered
-this way. <code>Metadata.getNodes()</code> lists the <code>Node</code>
-objects, <code>Node.getState()</code> reports each one's state, a
-<code>NodeStateListener</code> receives callbacks for nodes joining,
-leaving or changing up/down status, and the same events appear in the
-driver logs.</p>
+whichever <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+it reaches first, and rides it to learn the cluster's topology and
+state; every node currently in the cluster gets discovered this way.
+<code>Metadata.getNodes()</code> <a
+href="https://zk.invalid/c19eb88a-3f34-461f-85fc-1cc40b29e715">lists</a>
+the <code>Node</code> objects, <code>Node.getState()</code> reports each
+one's state, a <code>NodeStateListener</code> receives callbacks for
+nodes joining, leaving or changing up/down status, and the same <a
+href="https://zk.invalid/c0c932ec-7485-4caf-8381-b3d1eb322b33">events</a>
+appear in the driver logs.</p>
 <ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 178</li></ul>
