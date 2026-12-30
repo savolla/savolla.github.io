@@ -1,0 +1,11 @@
+<p>instead of shipping one <a
+href="https://zk.invalid/4c0dfdd4-1296-4b12-9793-d4d30cc65799">partition</a>
+at a time as before, <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+4.0 can stream a whole <a
+href="https://zk.invalid/0d8cf63f-ed24-452e-9c64-860b8de4598f">sstable</a>
+at once through the operating system's zero-copy interfaces, which move
+file data across the network without a detour through the cpu. it ships
+turned on, and measurements suggest streaming got roughly five times
+faster.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 131</li></ul>

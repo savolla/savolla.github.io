@@ -1,0 +1,23 @@
+<p>cql can insert and select rows as json, which is particularly useful
+for web and other javascript applications:</p>
+<ol>
+<li><p>insert a row from a json object, nested structures included:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cqlsh:hotel</span><span class="op">&gt;</span> INSERT INTO hotels JSON <span class="st">&#39;{ &quot;id&quot;: &quot;AZ123&quot;,</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;name&quot;: &quot;Super Hotel Suites at WestWorld&quot;,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;phone&quot;: &quot;1-888-999-9999&quot;,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="st">  &quot;address&quot;: {</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;street&quot;: &quot;10332 E. Bucking Bronco&quot;,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;city&quot;: &quot;Scottsdale&quot;,</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;state_or_province&quot;: &quot;AZ&quot;,</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="st">    &quot;postal_code&quot;: &quot;85255&quot;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="st">  }</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="st">}&#39;</span><span class="kw">;</span></span></code></pre></div></li>
+<li><p>request rows as json; the response is a single text field labeled
+<code>json</code>, unformatted:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cqlsh:hotel</span><span class="op">&gt;</span> SELECT JSON <span class="pp">*</span> FROM hotels WHERE id = <span class="st">&#39;AZ123&#39;</span><span class="kw">;</span></span></code></pre></div></li>
+<li><p>make sure every referenced attribute is defined in the table
+schema — json handling does not remove the schema requirement.</p></li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 142</li></ul>

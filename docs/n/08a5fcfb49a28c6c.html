@@ -1,0 +1,18 @@
+<p>match each service's data characteristics to a database, keeping an
+eye on future extensibility and scalability:</p>
+<ul>
+<li>hotel service: descriptive text that changes infrequently — a
+document database like mongodb, plain cassandra, or a search engine such
+as elasticsearch or solr.</li>
+<li>point-of-interest service: geographic locations and descriptions of
+sites — cassandra or another tabular database with geospatial indexing,
+like datastax enterprise.</li>
+<li>inventory service: how many rooms are free on each day, heavy read
+and write volume — cassandra or another tabular database.</li>
+<li>reservation service: rooms reserved for guests, with less read and
+write traffic than inventory — cassandra or another tabular
+database.</li>
+<li>guest service: identity and contact details for guests, a possible
+stepping stone to fraud analytics — cassandra or a graph database.</li>
+</ul>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 141</li></ul>
