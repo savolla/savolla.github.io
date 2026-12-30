@@ -1,0 +1,17 @@
+<p>create a named cluster with the <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+version to run; <a
+href="https://zk.invalid/0a1a85bd-e5f8-4eac-bf3d-d55e8e3fc692">ccm</a>
+downloads and compiles that version — with modifications that let
+multiple <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">nodes</a>
+run on one machine — and marks the new cluster as current:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ccm</span> create <span class="at">-v</span> 4.0.0 <span class="at">-n</span> 3 reservation_cluster <span class="at">--vnodes</span></span></code></pre></div>
+<p>ccm defaults to single-token nodes, so pass <code>--vnodes</code>
+explicitly to get <a
+href="https://zk.invalid/c16f66c3-631c-4864-9fff-2404adf8a704">virtual
+nodes</a>; <code>ccm create -h</code> <a
+href="https://zk.invalid/c19eb88a-3f34-461f-85fc-1cc40b29e715">lists</a>
+further options.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 215</li></ul>

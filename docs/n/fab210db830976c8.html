@@ -1,0 +1,11 @@
+<p>the <code>RackInferringSnitch</code> assumes <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">nodes</a>
+are laid out in a consistent network scheme: if two hosts share the
+value of the second octet of their ip addresses they are in the same
+datacenter, and if they share the third octet they are in the same rack.
+<a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+is therefore guessing from your addressing plan — it assumes how your
+servers are placed across vlans or subnets shows up in the ip
+octets.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 222</li></ul>

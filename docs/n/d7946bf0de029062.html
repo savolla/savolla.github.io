@@ -1,0 +1,15 @@
+<p><a
+href="https://zk.invalid/0a1a85bd-e5f8-4eac-bf3d-d55e8e3fc692">ccm</a>
+keeps everything it needs for your clusters in <code>.ccm</code> under
+your home directory — the cluster metadata, the generated configuration,
+and the <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+sources for every version you have run. inside a cluster directory,
+<code>cluster.conf</code> <a
+href="https://zk.invalid/c19eb88a-3f34-461f-85fc-1cc40b29e715">lists</a>
+the options selected at creation and each <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+has its own folder; diffing the nodes' conf directories highlights what
+differs — the data, commit-log and output-log directories, the network
+addresses, and the jmx ports.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 216</li></ul>

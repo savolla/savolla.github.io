@@ -1,0 +1,15 @@
+<p>with the rack-aware <code>GossipingPropertyFileSnitch</code> you only
+configure each <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>'s
+own datacenter and rack:</p>
+<pre class="hocon"><code>dc=DC1
+rack=RAC1
+</code></pre>
+<p>the node then exchanges information about its rack and datacenter
+location with other nodes via gossip, and also uses the
+<code>cassandra-topology.properties</code> file if present. it is the
+most commonly used <a
+href="https://zk.invalid/cfa1af8a-f25c-43af-a131-22b3888407b7">snitch</a>
+for multiple datacenter clusters in private clouds, as well as
+multicloud clusters.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 221</li></ul>

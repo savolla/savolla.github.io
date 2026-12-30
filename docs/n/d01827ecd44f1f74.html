@@ -1,0 +1,22 @@
+<p>the topology file <code>PropertyFileSnitch</code> reads: one line per
+<a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+mapping its ip address to a datacenter and rack; nodes not identified
+fall back to the default entry, and these are the same datacenter and
+rack names you use when configuring <code>NetworkTopologyStrategy</code>
+per datacenter for <a
+href="https://zk.invalid/2ee14ba9-e208-4c81-9165-833064ee4746">keyspace</a>
+replication.</p>
+<pre class="hocon"><code># Cassandra Node IP=Data Center:Rack
+175.56.12.105=DC1:RAC1
+175.50.13.200=DC1:RAC1
+175.54.35.197=DC1:RAC1
+
+120.53.24.101=DC1:RAC2
+120.55.16.200=DC1:RAC2
+120.57.102.103=DC1:RAC2
+
+# default for unknown nodes
+default=DC1:RAC1
+</code></pre>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 221</li></ul>

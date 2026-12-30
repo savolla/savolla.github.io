@@ -1,0 +1,23 @@
+<p>add a <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+to a running <a
+href="https://zk.invalid/0a1a85bd-e5f8-4eac-bf3d-d55e8e3fc692">ccm</a>
+cluster:</p>
+<ol>
+<li>create the node with another loopback address and jmx port:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ccm</span> add node4 <span class="at">-i</span> 127.0.0.4 <span class="at">-j</span> 7400</span></code></pre></div>
+<p>the node appears in <code>ccm status</code> as down (not initialized)
+until it is started.</p>
+<ol>
+<li>start it, after double-checking that the additional loopback address
+is enabled:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ccm</span> node4 start</span></code></pre></div>
+<ol>
+<li>check the ring again — the tokens have been reallocated across all
+nodes, including the new one.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 217</li></ul>

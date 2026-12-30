@@ -1,0 +1,18 @@
+<p>bring the cluster up and check its state:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ccm</span> start</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ccm</span> status</span></code></pre></div>
+<p><code>ccm start</code> is the equivalent of running the
+<code>bin/cassandra</code> script on each individual <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>,
+and <code>ccm status</code> then shows every node up. for a per-node
+view:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ccm</span> node1 status</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ccm</span> node1 ring</span></code></pre></div>
+<p><code>ccm node1 status</code> matches <code>nodetool status</code> on
+that node (<code>UN</code> means up normal), and
+<code>ccm node1 ring</code> matches <code>nodetool ring</code>, listing
+the tokens each node owns; the named node only chooses which node
+nodetool connects to for the ring information.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 216</li></ul>

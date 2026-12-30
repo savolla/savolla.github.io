@@ -1,0 +1,14 @@
+<p>to add a new <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+to a cluster by hand:</p>
+<ol>
+<li>configure <code>cassandra.yaml</code> on the new node so it names
+the seeds and matches the cluster's <a
+href="https://zk.invalid/fa1654ab-abe2-49b0-a15b-74d68f023539">partitioner</a>,
+<a
+href="https://zk.invalid/cfa1af8a-f25c-43af-a131-22b3888407b7">snitch</a>
+and network ports.</li>
+<li>if you elected to create single-token nodes, calculate the token
+range for the new node and adjust the ranges of the other nodes.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 217</li></ul>
