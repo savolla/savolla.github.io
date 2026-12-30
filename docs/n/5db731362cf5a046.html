@@ -1,0 +1,9 @@
+<p>to estimate the physical disk a table needs across the cluster,
+multiply the size of one on-disk copy (<code>st</code>, from the
+per-table storage formula) by the <a
+href="https://zk.invalid/2ee14ba9-e208-4c81-9165-833064ee4746">keyspace</a>'s
+<a
+href="https://zk.invalid/33ebb7a9-ca15-482c-905c-33eb30f2fac5">replication
+factor</a> (<code>rfk</code>) and a compaction-strategy factor
+(<code>csft</code>): <code>tt = st × rfk × csft</code>.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 232</li></ul>

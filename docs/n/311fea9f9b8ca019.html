@@ -1,0 +1,8 @@
+<p>data inside a <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+docker container disappears with the container; to keep data beyond the
+container lifecycle, mount a host directory as the cassandra data
+directory:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="op">&lt;</span>other options<span class="op">&gt;</span> -v /path/to/datadir:/var/lib/cassandra cassandra</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 229</li></ul>

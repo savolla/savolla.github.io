@@ -1,0 +1,8 @@
+<p>to take advantage of additional data centers, update the <a
+href="https://zk.invalid/2ee14ba9-e208-4c81-9165-833064ee4746">keyspace</a>
+replication with <code>alter keyspace</code>, for example:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ALTER</span> KEYSPACE reservation</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">WITH</span> REPLICATION = {<span class="st">&#39;class&#39;</span> : <span class="st">&#39;NetworkTopologyStrategy&#39;</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;DC1&#39;</span> : <span class="st">&#39;3&#39;</span>, <span class="st">&#39;DC2&#39;</span> : <span class="st">&#39;3&#39;</span>}<span class="kw">;</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 232</li></ul>

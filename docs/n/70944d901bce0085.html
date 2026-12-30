@@ -1,0 +1,18 @@
+<p>to run a small cluster on one machine, on its own network but
+exposing the <a
+href="https://zk.invalid/93a518ac-2981-4f19-bbf1-62f2344ab651">cql</a>
+port:</p>
+<ol>
+<li><p>create a docker network:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> network create my-network</span></code></pre></div></li>
+<li><p>start the first <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--name</span> node1 <span class="at">--network</span> my-network <span class="at">-p</span> 9042:9042 <span class="at">-d</span> cassandra</span></code></pre></div></li>
+<li><p>start later nodes pointed at the seeds with
+<code>CASSANDRA_SEEDS</code>:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--name</span> node2 <span class="at">-d</span> <span class="at">--network</span> my-network <span class="at">-p</span> 9042:9042 <span class="at">-d</span> <span class="at">-e</span> CASSANDRA_SEEDS=node1 cassandra</span></code></pre></div></li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 228</li></ul>

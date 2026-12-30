@@ -1,0 +1,13 @@
+<p>to fall back to traditional single-token ranges instead of <a
+href="https://zk.invalid/c16f66c3-631c-4864-9fff-2404adf8a704">vnodes</a>:</p>
+<ol>
+<li>set <code>num_tokens</code> to 1 in <code>cassandra.yaml</code>, or
+comment the property out entirely.</li>
+<li>calculate a token for each <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+— geroba.com offers a calculator based on node count and <a
+href="https://zk.invalid/fa1654ab-abe2-49b0-a15b-74d68f023539">partitioner</a>.</li>
+<li>set the <code>initial_token</code> property on each node to the
+range it will own.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 224</li></ul>

@@ -1,6 +1,9 @@
-<p><code>murmur3partitioner</code>, the default partitioner, uses the
-murmur hash so partition keys are spread evenly and randomly across the
-cluster, but the cost is inefficient range queries: keys within a range
-sit in disparate locations and range queries return data in essentially
-random order. new clusters should always use it.</p>
+<p><code>murmur3partitioner</code>, the default <a
+href="https://zk.invalid/fa1654ab-abe2-49b0-a15b-74d68f023539">partitioner</a>,
+uses the murmur hash so <a
+href="https://zk.invalid/a56bccb6-4a5b-4988-99a7-dbdf917f4446">partition
+keys</a> are spread evenly and randomly across the cluster, but the cost
+is inefficient range queries: keys within a range sit in disparate
+locations and range queries return data in essentially random order. new
+clusters should always use it.</p>
 <ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 223</li></ul>
