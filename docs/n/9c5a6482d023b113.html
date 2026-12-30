@@ -1,8 +1,10 @@
-<p>all writes to all tables on a server go into the same commit log,
-which keeps an internal bit flag per table: set to 1 when a write for
-that table arrives, and set to 0 once the table's memtable has been
-flushed, meaning the log no longer has to maintain that data for
-durability. like regular log files, commit logs have a configurable
+<p>all writes to all tables on a server go into the same <a
+href="https://zk.invalid/04a9dc8b-a73a-48e7-9450-6aa203c2ddef">commit
+log</a>, which keeps an internal bit flag per table: set to 1 when a
+write for that table arrives, and set to 0 once the table's <a
+href="https://zk.invalid/d36d86e1-7d66-4ebd-b9ad-e127af8c1a21">memtable</a>
+has been flushed, meaning the log no longer has to maintain that data
+for durability. like regular log files, commit logs have a configurable
 rollover threshold and carry any extant dirty bit flags when they roll
 over.</p>
 <ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 123</li></ul>

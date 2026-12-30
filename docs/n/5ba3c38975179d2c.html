@@ -1,0 +1,5 @@
+<p>a storage design where writes land in memory first and are later
+folded down, via merge-sort, through successive stages of files on disk;
+it was proposed as a better fit than the in-place-updating b-trees that
+dominated storage design before it. for example, cassandra, hbase,
+rocksdb, and leveldb are all lsm-tree databases.</p>

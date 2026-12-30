@@ -1,6 +1,7 @@
-<p>specifying high consistency levels on reads and writes still does not
-prevent race conditions when a client needs to read and then write; for
-example, creating a user record only if it does not already exist
-requires guaranteeing that no other client can modify the data in
-between.</p>
+<p>specifying high <a
+href="https://zk.invalid/ca9d006e-c70a-4f04-8b1c-29e85c30d0f4">consistency
+levels</a> on reads and writes still does not prevent race conditions
+when a client needs to read and then write; for example, creating a user
+record only if it does not already exist requires guaranteeing that no
+other client can modify the data in between.</p>
 <ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 120</li></ul>

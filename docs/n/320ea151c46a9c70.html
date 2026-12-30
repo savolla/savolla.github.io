@@ -1,0 +1,12 @@
+<p>the compaction strategy is an option set for each table and extends
+the <code>AbstractCompactionStrategy</code> class; the available
+strategies include:</p>
+<ul>
+<li><code>SizeTieredCompactionStrategy</code> (stcs): the default,
+recommended for write-intensive tables.</li>
+<li><code>LeveledCompactionStrategy</code> (lcs): recommended for
+read-intensive tables.</li>
+<li><code>TimeWindowCompactionStrategy</code> (twcs): intended for time
+series or otherwise date-based data.</li>
+</ul>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 126</li></ul>

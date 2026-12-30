@@ -1,6 +1,8 @@
 <p><code>nodetool repair</code> runs a manually initiated anti-entropy
 repair as part of regular maintenance. it causes a validation compaction
-in which the server exchanges merkle trees — a hash representing the
-data in the table — with neighboring replicas; if the trees do not
-match, the data must be reconciled to determine the latest values.</p>
+in which the server exchanges <a
+href="https://zk.invalid/01771873-0326-4615-8cff-8969c7587d86">merkle
+trees</a> — a hash representing the data in the table — with neighboring
+replicas; if the trees do not match, the data must be reconciled to
+determine the latest values.</p>
 <ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 119</li></ul>
