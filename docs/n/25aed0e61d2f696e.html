@@ -1,0 +1,9 @@
+<p>testing a <a
+href="https://zk.invalid/4f5ec7f6-c5f2-4ef4-88c0-7e10884e474e">clustering
+column</a> with <code>IN</code> against multiple possible values can be
+slower, because the specified values may correspond to noncontiguous
+areas within the row:</p>
+<pre class="cql"><code>SELECT * FROM available_rooms_by_hotel_date
+  WHERE hotel_id=&#39;AZ123&#39; AND date IN (&#39;2016-01-05&#39;, &#39;2016-01-12&#39;);
+</code></pre>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 208</li></ul>

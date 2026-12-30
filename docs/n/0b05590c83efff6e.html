@@ -1,0 +1,25 @@
+<p>keep the <a
+href="https://zk.invalid/a5a1624f-6e78-4f1b-a996-72439157cd7a">tombstone</a>
+load on a cluster low by:</p>
+<ol>
+<li>preferring the coarsest delete that works — wiping whole <a
+href="https://zk.invalid/4c0dfdd4-1296-4b12-9793-d4d30cc65799">partitions</a>
+at once beats removing rows one at a time;</li>
+<li>for a <a
+href="https://zk.invalid/c19eb88a-3f34-461f-85fc-1cc40b29e715">list</a>,
+set or <a
+href="https://zk.invalid/11f2996e-171a-48d9-bcb9-c3af98e4891b">map</a>,
+changing only the elements that actually differ, since swapping out the
+whole contents leaves a tombstone behind for everything that was there
+before;</li>
+<li>giving inserted data a <a
+href="https://zk.invalid/d197455d-a41d-4c04-9fa4-74dd2519bf4b">ttl</a>
+so <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+expires it on its own;</li>
+<li>choosing <code>TimeWindowCompactionStrategy</code> for time-series
+tables, which can throw away entire <a
+href="https://zk.invalid/0d8cf63f-ed24-452e-9c64-860b8de4598f">sstable</a>
+files in one go.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 212</li></ul>

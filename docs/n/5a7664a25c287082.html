@@ -1,0 +1,6 @@
+<p><code>cqlSession.execute</code> sends the query and receives only the
+first page; as the application loops over the <code>ResultSet</code>,
+the driver silently retrieves the following page once the current one
+runs dry, so application code never has to think about <a
+href="https://zk.invalid/53585a55-ffd6-4a60-ae97-b26caa9ddaa8">paging</a>.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 209</li></ul>

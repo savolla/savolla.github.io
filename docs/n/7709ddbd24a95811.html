@@ -1,0 +1,13 @@
+<p>a stateless <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+that does not sustain a session across invocations can save a query's <a
+href="https://zk.invalid/53585a55-ffd6-4a60-ae97-b26caa9ddaa8">paging</a>
+state and resume from it later: read the opaque state from the
+<code>ResultSet</code>, then set it on a new statement:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">ByteBuffer</span> nextPage <span class="op">=</span> resultSet<span class="op">.</span><span class="fu">getExecutionInfo</span><span class="op">().</span><span class="fu">getPagingState</span><span class="op">();</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>reservationsByHotelDateSelect<span class="op">.</span><span class="fu">setPagingState</span><span class="op">(</span>pagingState<span class="op">);</span></span></code></pre></div>
+<p>the state can be converted to a string with <code>toString()</code>
+or a byte array with <code>array()</code>.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 210</li></ul>

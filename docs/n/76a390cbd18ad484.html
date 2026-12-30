@@ -1,0 +1,11 @@
+<p>a field the user left empty in a ui or api can reach the database
+layer as a null value, and <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+reads a null as a delete; object-mapping layers hide this — spring data
+cassandra and the <a
+href="https://zk.invalid/66fc94b4-24ba-45ae-aef1-ca31ead83f00">datastax</a>
+java driver's mapper can emit nulls, and therefore <a
+href="https://zk.invalid/a5a1624f-6e78-4f1b-a996-72439157cd7a">tombstones</a>,
+without your code ever mentioning them — so check how each framework you
+use handles nulls and configure it deliberately.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 212</li></ul>

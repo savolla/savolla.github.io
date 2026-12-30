@@ -1,0 +1,12 @@
+<p>a <a
+href="https://zk.invalid/93a518ac-2981-4f19-bbf1-62f2344ab651">cql</a>
+<code>WHERE</code> clause must identify every element of the <a
+href="https://zk.invalid/a56bccb6-4a5b-4988-99a7-dbdf917f4446">partition
+key</a>, and a <a
+href="https://zk.invalid/4f5ec7f6-c5f2-4ef4-88c0-7e10884e474e">clustering
+column</a> may only be restricted when all clustering columns before it
+are restricted by equality; the restrictions mirror how rows are stored
+on disk in the clustering order given at <code>CREATE TABLE</code>, so
+only conditions that allow a contiguous ordering of rows are
+accepted.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 207</li></ul>

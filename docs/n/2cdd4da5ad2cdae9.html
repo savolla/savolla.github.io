@@ -1,0 +1,9 @@
+<p>before release 2.0 the client itself had to keep each request small,
+since an oversized result set could exhaust both the cluster <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">nodes</a>
+and the client, even up to an out-of-memory failure; release 2.0
+introduced automatic <a
+href="https://zk.invalid/53585a55-ffd6-4a60-ae97-b26caa9ddaa8">paging</a>,
+where the client asks for only part of a result and the server splits it
+into pages handed over as the client asks for them.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 208</li></ul>
