@@ -1,0 +1,14 @@
+<p><a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+registers a columnfamilystorembean for each table under
+org.apache.cassandra.db &gt; tables. its getsstablecountperlevel() <a
+href="https://zk.invalid/c19eb88a-3f34-461f-85fc-1cc40b29e715">lists</a>
+how many <a
+href="https://zk.invalid/0d8cf63f-ed24-452e-9c64-860b8de4598f">sstables</a>
+sit in each tier and estimatekeys() estimates the <a
+href="https://zk.invalid/4c0dfdd4-1296-4b12-9793-d4d30cc65799">partitions</a>
+stored on this <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>;
+together they indicate whether forcemajorcompaction() might free space
+and increase read performance.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 249</li></ul>

@@ -1,0 +1,9 @@
+<p>attributes are simple values: some have getter and setter operations,
+like <code>coreCompactorThreads</code>, while read-only ones such as
+<code>compactionSummary</code> and <code>compactionHistory</code> are
+derived from <a
+href="https://zk.invalid/c0c932ec-7485-4caf-8381-b3d1eb322b33">events</a>
+inside the jvm and can only be refreshed. operations are methods a <a
+href="https://zk.invalid/e3eaf6cf-b422-4a4a-b1fd-bc46ebdaa148">jmx</a>
+client invokes to act, such as forcing or stopping a compaction.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 246</li></ul>
