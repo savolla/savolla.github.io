@@ -1,0 +1,20 @@
+<p>approximate the uncompressed on-disk size of a <a
+href="https://zk.invalid/4c0dfdd4-1296-4b12-9793-d4d30cc65799">partition</a>:</p>
+<ol>
+<li>sum the <code>sizeOf()</code> byte sizes of the <a
+href="https://zk.invalid/a56bccb6-4a5b-4988-99a7-dbdf917f4446">partition
+key</a> columns and of the <a
+href="https://zk.invalid/a8f2bccc-acb0-44b4-9cd4-71ab3b97724a">static
+columns</a>.</li>
+<li>multiply the sum of the regular column and <a
+href="https://zk.invalid/4f5ec7f6-c5f2-4ef4-88c0-7e10884e474e">clustering
+column</a> sizes by the number of rows (<code>Nr</code>).</li>
+<li>add the cell count from <a
+href="https://zk.invalid/a27ed3bc-d5aa-48f1-8842-5e325a19e6aa">estimate
+cells in a partition</a> (<code>Nv</code>) times the average metadata
+bytes per cell (typically 8).</li>
+</ol>
+<p>the result is an approximation accurate enough to be useful; <a
+href="https://zk.invalid/0d8cf63f-ed24-452e-9c64-860b8de4598f">sstable</a>
+compression reduces the space required.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 98</li></ul>

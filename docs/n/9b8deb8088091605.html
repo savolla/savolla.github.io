@@ -1,6 +1,11 @@
 <p>an rdbms returns records in write order by default and any query can
-re-sort with <code>ORDER BY</code> on any list of columns; in cassandra,
-sorting is a design decision: the sort order is fixed by the clustering
-columns chosen in <code>CREATE TABLE</code>, and <code>ORDER BY</code>
-can only retrieve in that order, ascending or descending.</p>
+re-sort with <code>ORDER BY</code> on any <a
+href="https://zk.invalid/c19eb88a-3f34-461f-85fc-1cc40b29e715">list</a>
+of columns; in <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>,
+sorting is a design decision: the sort order is fixed by the <a
+href="https://zk.invalid/4f5ec7f6-c5f2-4ef4-88c0-7e10884e474e">clustering
+columns</a> chosen in <code>CREATE TABLE</code>, and
+<code>ORDER BY</code> can only retrieve in that order, ascending or
+descending.</p>
 <ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 86</li></ul>

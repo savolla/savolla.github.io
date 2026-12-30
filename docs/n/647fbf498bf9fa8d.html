@@ -1,0 +1,4 @@
+<p>what deleted data becomes in cassandra: reads must scan past
+tombstones, so a growing number of them degrades read performance. for
+example, a design that deletes queue items after reading them leaves
+tombstones at the front of the partition.</p>
