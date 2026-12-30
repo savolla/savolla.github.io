@@ -1,0 +1,17 @@
+<p>pick the <a
+href="https://zk.invalid/eac5b285-1420-4464-8067-f799153e88c9">aws</a>
+<a
+href="https://zk.invalid/cfa1af8a-f25c-43af-a131-22b3888407b7">snitch</a>
+from how the cluster's regions are connected:</p>
+<ol>
+<li>single-region <a
+href="https://zk.invalid/aa9c6da4-b8fd-4ebd-a8ba-12b95b554bca">deployment</a>,
+or multiregion deployment using <a
+href="https://zk.invalid/98e6b6da-48a8-4d74-846d-b910f654a442">vpc</a>
+peering: use <code>Ec2Snitch</code>.</li>
+<li>multiregion deployment that uses public ips between regions: use
+<code>Ec2MultiRegionSnitch</code>.</li>
+<li>the cluster is anticipated to include data centers outside aws: use
+<code>GossipingPropertyFileSnitch</code>.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 238</li></ul>
