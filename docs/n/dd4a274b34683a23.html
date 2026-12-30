@@ -1,0 +1,10 @@
+<p>keep the counter in a table whose only non-key column is the counter,
+then increment it and read it back like any column:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> user_visits (</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  user_id uuid <span class="kw">PRIMARY</span> <span class="kw">KEY</span>, visits counter);</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span> user_visits <span class="kw">SET</span> visits <span class="op">=</span> visits <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">WHERE</span> user_id<span class="op">=</span>ebf87fee<span class="op">-</span>b372<span class="op">-</span><span class="dv">4104</span><span class="op">-</span><span class="dv">8</span>a22<span class="op">-</span><span class="dv">00</span>c1252e3e05;</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> visits <span class="kw">from</span> user_visits <span class="kw">WHERE</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  user_id<span class="op">=</span>ebf87fee<span class="op">-</span>b372<span class="op">-</span><span class="dv">4104</span><span class="op">-</span><span class="dv">8</span>a22<span class="op">-</span><span class="dv">00</span>c1252e3e05;</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 71</li></ul>
