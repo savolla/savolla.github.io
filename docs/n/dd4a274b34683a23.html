@@ -1,5 +1,7 @@
-<p>keep the counter in a table whose only non-key column is the counter,
-then increment it and read it back like any column:</p>
+<p>keep the <a
+href="https://zk.invalid/e5147160-a326-49b4-9525-cf4171771c35">counter</a>
+in a table whose only non-key column is the counter, then increment it
+and read it back like any column:</p>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> user_visits (</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  user_id uuid <span class="kw">PRIMARY</span> <span class="kw">KEY</span>, visits counter);</span>

@@ -1,0 +1,16 @@
+<p>the primary key design determines how much data lands in each
+partition and how it is organized on disk, which in turn affects how
+quickly cassandra processes read queries.</p>
+<ol>
+<li><a
+href="https://zk.invalid/6708b2c6-86e1-4466-b028-71dee55597e0">name the
+table after the entity being queried</a>.</li>
+<li>add partition key columns based on the attributes the query
+requires.</li>
+<li>add clustering columns to guarantee uniqueness and support the
+desired sort ordering.</li>
+<li>add the query's remaining attributes, marking a column <a
+href="https://zk.invalid/a8f2bccc-acb0-44b4-9cd4-71ab3b97724a">static</a>
+when its value is the same for every row of the partition.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 88</li></ul>

@@ -15,8 +15,10 @@ class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="
 href="https://zk.invalid/eac5b285-1420-4464-8067-f799153e88c9">aws</a>
 the annotation is
 <code>service.beta.kubernetes.io/aws-load-balancer-internal: 0.0.0.0/0</code>.</li>
-<li>the internal load balancer maps a virtual ip drawn from the vnet's
-internal address space (e.g. 10.0.0.0/24) to the <a
+<li>the internal load balancer <a
+href="https://zk.invalid/11f2996e-171a-48d9-bcb9-c3af98e4891b">maps</a>
+a virtual ip drawn from the vnet's internal address space (e.g.
+10.0.0.0/24) to the <a
 href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pods</a>,
 routable only from within that virtual network.</li>
 <li>reach the exported <a

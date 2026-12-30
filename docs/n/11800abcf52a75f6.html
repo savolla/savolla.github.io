@@ -3,9 +3,10 @@ href="https://zk.invalid/f67c1909-28f9-4e4c-b97d-d1483f8011fe">init
 container</a> whose <code>t~restartpolicy~t</code> is set to
 <code>t~always~t</code> becomes a native <a
 href="https://zk.invalid/91bbce23-b976-4cab-bfad-c4bd0119b4d3">sidecar</a>:
-it is defined in the <code>t~initcontainers~t</code> list and starts
-during the init phase, but kubernetes does not wait for it to terminate
-— it keeps running for the <a
+it is defined in the <code>t~initcontainers~t</code> <a
+href="https://zk.invalid/c19eb88a-3f34-461f-85fc-1cc40b29e715">list</a>
+and starts during the init phase, but kubernetes does not wait for it to
+terminate — it keeps running for the <a
 href="https://zk.invalid/ae6ca016-310a-4099-81bd-de2a02bc2c4a">pod</a>'s
 entire lifetime, providing <a
 href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">services</a>
