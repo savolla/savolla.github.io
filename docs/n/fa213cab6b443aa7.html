@@ -1,0 +1,6 @@
+<p>an experimental alternative implementation of cassandra's secondary
+index, developed by apple and released as open source, in which the
+index is calculated and stored as part of each sstable file instead of
+in separate hidden tables. for example, a sasi index on
+<code>hotels (name)</code> is created with
+<code>CREATE CUSTOM INDEX ... USING 'org.apache.cassandra.index.sasi.SASIIndex'</code>.</p>

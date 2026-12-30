@@ -1,0 +1,14 @@
+<ol>
+<li><p>create the index on the column, optionally giving it a name with
+<code>CREATE INDEX &lt;name&gt; ON</code>:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">CREATE</span> INDEX ON hotels <span class="er">(</span> <span class="ex">name</span> <span class="kw">);</span></span></code></pre></div></li>
+<li><p>if no name is given, <a
+href="https://zk.invalid/518a5b9d-47b6-493b-bdef-c50f286062cc">cqlsh</a>
+names the index <code>&lt;table_name&gt;_&lt;column_name&gt;_idx</code>;
+<code>DESCRIBE KEYSPACE</code> reveals the generated name.</p></li>
+<li><p>drop it later by name:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">DROP</span> INDEX hotels_name_idx<span class="kw">;</span></span></code></pre></div></li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 145</li></ul>
