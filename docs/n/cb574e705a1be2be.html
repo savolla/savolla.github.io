@@ -1,0 +1,13 @@
+<p><a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+caches permissions, roles, and login credentials as a performance
+optimization, because retrieving them from internal tables or external
+sources on each call is expensive. each cache
+(<code>PermissionsCache</code>, <code>RolesCache</code>,
+<code>CredentialsCache</code>) is configured by a validity property such
+as <code>permissions_validity_in_ms</code> — default 2,000 ms, and 0
+disables the cache — plus an update interval property such as
+<code>permissions_update_interval_in_ms</code>, defaulting to the same
+value; after the interval passes, accessing an entry triggers an
+asynchronous reload of the latest value.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 356</li></ul>

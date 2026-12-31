@@ -1,0 +1,13 @@
+<p>compaction strategy choice turns on the read/write ratio: <a
+href="https://zk.invalid/8ebeb122-27e8-4090-9f4a-40f7c646e3bc">lcs</a>
+fits when reads make up more than 90% of traffic or predictable latency
+is required, but avoid it when the cluster is already i/o bound or
+writes dominate; <a
+href="https://zk.invalid/d255d26e-26db-4931-8955-e7060426de15">stcs</a>
+is the safe default for write-heavy tables, though a row's data can end
+up spread across an average of around 10 <a
+href="https://zk.invalid/0d8cf63f-ed24-452e-9c64-860b8de4598f">sstables</a>;
+<a
+href="https://zk.invalid/b2108030-33aa-4e76-aeb9-96fa9d846c74">twcs</a>
+belongs to time-series data.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 325</li></ul>

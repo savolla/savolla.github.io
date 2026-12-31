@@ -4380,20 +4380,69 @@ class="sourceCode commonlisp"><code class="sourceCode commonlisp"><span id="cb22
 <span id="cb220-6"><a href="#cb220-6" aria-hidden="true" tabindex="-1"></a>(org-babel-do-load-languages</span>
 <span id="cb220-7"><a href="#cb220-7" aria-hidden="true" tabindex="-1"></a> <span class="dt">&#39;org-babel-load-languages</span></span>
 <span id="cb220-8"><a href="#cb220-8" aria-hidden="true" tabindex="-1"></a> &#39;(</span>
-<span id="cb220-9"><a href="#cb220-9" aria-hidden="true" tabindex="-1"></a>   (sql . <span class="kw">t</span>)</span>
-<span id="cb220-10"><a href="#cb220-10" aria-hidden="true" tabindex="-1"></a>   (<span class="kw">go</span> . <span class="kw">t</span>)</span>
-<span id="cb220-11"><a href="#cb220-11" aria-hidden="true" tabindex="-1"></a>   (plantuml . <span class="kw">t</span>)</span>
-<span id="cb220-12"><a href="#cb220-12" aria-hidden="true" tabindex="-1"></a>   (emacs-lisp . <span class="kw">t</span>)</span>
-<span id="cb220-13"><a href="#cb220-13" aria-hidden="true" tabindex="-1"></a>   (python . <span class="kw">t</span>)</span>
-<span id="cb220-14"><a href="#cb220-14" aria-hidden="true" tabindex="-1"></a>   (mermaid . <span class="kw">t</span>)</span>
-<span id="cb220-15"><a href="#cb220-15" aria-hidden="true" tabindex="-1"></a>   (graphql . <span class="kw">t</span>)</span>
-<span id="cb220-16"><a href="#cb220-16" aria-hidden="true" tabindex="-1"></a>   (shell . <span class="kw">t</span>)</span>
-<span id="cb220-17"><a href="#cb220-17" aria-hidden="true" tabindex="-1"></a>   (calc . <span class="kw">t</span>)</span>
-<span id="cb220-18"><a href="#cb220-18" aria-hidden="true" tabindex="-1"></a>   (verb . <span class="kw">t</span>)</span>
-<span id="cb220-19"><a href="#cb220-19" aria-hidden="true" tabindex="-1"></a>   ))</span>
-<span id="cb220-20"><a href="#cb220-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb220-21"><a href="#cb220-21" aria-hidden="true" tabindex="-1"></a><span class="co">;; Automatically display inline images after babel execution</span></span>
-<span id="cb220-22"><a href="#cb220-22" aria-hidden="true" tabindex="-1"></a>(add-hook <span class="dt">&#39;org-babel-after-execute-hook</span> <span class="dt">&#39;org-display-inline-images</span> <span class="dt">&#39;append</span>)</span></code></pre></div>
+<span id="cb220-9"><a href="#cb220-9" aria-hidden="true" tabindex="-1"></a>   <span class="co">;; Core programming</span></span>
+<span id="cb220-10"><a href="#cb220-10" aria-hidden="true" tabindex="-1"></a>   (emacs-lisp . <span class="kw">t</span>)</span>
+<span id="cb220-11"><a href="#cb220-11" aria-hidden="true" tabindex="-1"></a>   (python . <span class="kw">t</span>)</span>
+<span id="cb220-12"><a href="#cb220-12" aria-hidden="true" tabindex="-1"></a>   (shell . <span class="kw">t</span>)</span>
+<span id="cb220-13"><a href="#cb220-13" aria-hidden="true" tabindex="-1"></a>   (js . <span class="kw">t</span>)</span>
+<span id="cb220-14"><a href="#cb220-14" aria-hidden="true" tabindex="-1"></a>   (typescript . <span class="kw">t</span>)</span>
+<span id="cb220-15"><a href="#cb220-15" aria-hidden="true" tabindex="-1"></a>   (<span class="kw">go</span> . <span class="kw">t</span>)</span>
+<span id="cb220-16"><a href="#cb220-16" aria-hidden="true" tabindex="-1"></a>   (rust . <span class="kw">t</span>)</span>
+<span id="cb220-17"><a href="#cb220-17" aria-hidden="true" tabindex="-1"></a>   (C . <span class="kw">t</span>)</span>
+<span id="cb220-18"><a href="#cb220-18" aria-hidden="true" tabindex="-1"></a>   (java . <span class="kw">t</span>)</span>
+<span id="cb220-19"><a href="#cb220-19" aria-hidden="true" tabindex="-1"></a>   (ruby . <span class="kw">t</span>)</span>
+<span id="cb220-20"><a href="#cb220-20" aria-hidden="true" tabindex="-1"></a>   (perl . <span class="kw">t</span>)</span>
+<span id="cb220-21"><a href="#cb220-21" aria-hidden="true" tabindex="-1"></a>   (lua . <span class="kw">t</span>)</span>
+<span id="cb220-22"><a href="#cb220-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb220-23"><a href="#cb220-23" aria-hidden="true" tabindex="-1"></a>   <span class="co">;; Data and databases</span></span>
+<span id="cb220-24"><a href="#cb220-24" aria-hidden="true" tabindex="-1"></a>   (sql . <span class="kw">t</span>)</span>
+<span id="cb220-25"><a href="#cb220-25" aria-hidden="true" tabindex="-1"></a>   (sqlite . <span class="kw">t</span>)</span>
+<span id="cb220-26"><a href="#cb220-26" aria-hidden="true" tabindex="-1"></a>   (postgres . <span class="kw">t</span>)</span>
+<span id="cb220-27"><a href="#cb220-27" aria-hidden="true" tabindex="-1"></a>   (R . <span class="kw">t</span>)</span>
+<span id="cb220-28"><a href="#cb220-28" aria-hidden="true" tabindex="-1"></a>   (calc . <span class="kw">t</span>)</span>
+<span id="cb220-29"><a href="#cb220-29" aria-hidden="true" tabindex="-1"></a>   (gnuplot . <span class="kw">t</span>)</span>
+<span id="cb220-30"><a href="#cb220-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb220-31"><a href="#cb220-31" aria-hidden="true" tabindex="-1"></a>   <span class="co">;; Data formats</span></span>
+<span id="cb220-32"><a href="#cb220-32" aria-hidden="true" tabindex="-1"></a>   (json . <span class="kw">t</span>)</span>
+<span id="cb220-33"><a href="#cb220-33" aria-hidden="true" tabindex="-1"></a>   (yaml . <span class="kw">t</span>)</span>
+<span id="cb220-34"><a href="#cb220-34" aria-hidden="true" tabindex="-1"></a>   (toml . <span class="kw">t</span>)</span>
+<span id="cb220-35"><a href="#cb220-35" aria-hidden="true" tabindex="-1"></a>   (xml . <span class="kw">t</span>)</span>
+<span id="cb220-36"><a href="#cb220-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb220-37"><a href="#cb220-37" aria-hidden="true" tabindex="-1"></a>   <span class="co">;; API and web</span></span>
+<span id="cb220-38"><a href="#cb220-38" aria-hidden="true" tabindex="-1"></a>   (graphql . <span class="kw">t</span>)</span>
+<span id="cb220-39"><a href="#cb220-39" aria-hidden="true" tabindex="-1"></a>   (http . <span class="kw">t</span>)</span>
+<span id="cb220-40"><a href="#cb220-40" aria-hidden="true" tabindex="-1"></a>   (restclient . <span class="kw">t</span>)</span>
+<span id="cb220-41"><a href="#cb220-41" aria-hidden="true" tabindex="-1"></a>   (verb . <span class="kw">t</span>)</span>
+<span id="cb220-42"><a href="#cb220-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb220-43"><a href="#cb220-43" aria-hidden="true" tabindex="-1"></a>   <span class="co">;; Documentation and diagrams</span></span>
+<span id="cb220-44"><a href="#cb220-44" aria-hidden="true" tabindex="-1"></a>   (plantuml . <span class="kw">t</span>)</span>
+<span id="cb220-45"><a href="#cb220-45" aria-hidden="true" tabindex="-1"></a>   (mermaid . <span class="kw">t</span>)</span>
+<span id="cb220-46"><a href="#cb220-46" aria-hidden="true" tabindex="-1"></a>   (dot . <span class="kw">t</span>)</span>
+<span id="cb220-47"><a href="#cb220-47" aria-hidden="true" tabindex="-1"></a>   (ditaa . <span class="kw">t</span>)</span>
+<span id="cb220-48"><a href="#cb220-48" aria-hidden="true" tabindex="-1"></a>   (latex . <span class="kw">t</span>)</span>
+<span id="cb220-49"><a href="#cb220-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb220-50"><a href="#cb220-50" aria-hidden="true" tabindex="-1"></a>   <span class="co">;; DevOps and infrastructure</span></span>
+<span id="cb220-51"><a href="#cb220-51" aria-hidden="true" tabindex="-1"></a>   (docker . <span class="kw">t</span>)</span>
+<span id="cb220-52"><a href="#cb220-52" aria-hidden="true" tabindex="-1"></a>   (terraform . <span class="kw">t</span>)</span>
+<span id="cb220-53"><a href="#cb220-53" aria-hidden="true" tabindex="-1"></a>   (ansible . <span class="kw">t</span>)</span>
+<span id="cb220-54"><a href="#cb220-54" aria-hidden="true" tabindex="-1"></a>   (makefile . <span class="kw">t</span>)</span>
+<span id="cb220-55"><a href="#cb220-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb220-56"><a href="#cb220-56" aria-hidden="true" tabindex="-1"></a>   <span class="co">;; Functional and scientific</span></span>
+<span id="cb220-57"><a href="#cb220-57" aria-hidden="true" tabindex="-1"></a>   (haskell . <span class="kw">t</span>)</span>
+<span id="cb220-58"><a href="#cb220-58" aria-hidden="true" tabindex="-1"></a>   (ocaml . <span class="kw">t</span>)</span>
+<span id="cb220-59"><a href="#cb220-59" aria-hidden="true" tabindex="-1"></a>   (clojure . <span class="kw">t</span>)</span>
+<span id="cb220-60"><a href="#cb220-60" aria-hidden="true" tabindex="-1"></a>   (scheme . <span class="kw">t</span>)</span>
+<span id="cb220-61"><a href="#cb220-61" aria-hidden="true" tabindex="-1"></a>   (octave . <span class="kw">t</span>)</span>
+<span id="cb220-62"><a href="#cb220-62" aria-hidden="true" tabindex="-1"></a>   (matlab . <span class="kw">t</span>)</span>
+<span id="cb220-63"><a href="#cb220-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb220-64"><a href="#cb220-64" aria-hidden="true" tabindex="-1"></a>   <span class="co">;; Other useful tools</span></span>
+<span id="cb220-65"><a href="#cb220-65" aria-hidden="true" tabindex="-1"></a>   (ledger . <span class="kw">t</span>)</span>
+<span id="cb220-66"><a href="#cb220-66" aria-hidden="true" tabindex="-1"></a>   (awk . <span class="kw">t</span>)</span>
+<span id="cb220-67"><a href="#cb220-67" aria-hidden="true" tabindex="-1"></a>   (sed . <span class="kw">t</span>)</span>
+<span id="cb220-68"><a href="#cb220-68" aria-hidden="true" tabindex="-1"></a>   ))</span>
+<span id="cb220-69"><a href="#cb220-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb220-70"><a href="#cb220-70" aria-hidden="true" tabindex="-1"></a><span class="co">;; Automatically display inline images after babel execution</span></span>
+<span id="cb220-71"><a href="#cb220-71" aria-hidden="true" tabindex="-1"></a>(add-hook <span class="dt">&#39;org-babel-after-execute-hook</span> <span class="dt">&#39;org-display-inline-images</span> <span class="dt">&#39;append</span>)</span></code></pre></div>
 <h6 id="valign">valign</h6>
 <p>better org table views <a
 href="https://github.com/casouri/valign">https://github.com/casouri/valign</a></p>
@@ -6902,27 +6951,37 @@ class="sourceCode commonlisp"><code class="sourceCode commonlisp"><span id="cb34
 <span id="cb341-26"><a href="#cb341-26" aria-hidden="true" tabindex="-1"></a>                 <span class="co">;; (Authorization . &quot;Bearer ghp_xxx&quot;) ; optional token</span></span>
 <span id="cb341-27"><a href="#cb341-27" aria-hidden="true" tabindex="-1"></a>                 ))</span>
 <span id="cb341-28"><a href="#cb341-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb341-29"><a href="#cb341-29" aria-hidden="true" tabindex="-1"></a>   (<span class="bu">:name</span> <span class="st">&quot;bird.test.sme-be-web&quot;</span></span>
-<span id="cb341-30"><a href="#cb341-30" aria-hidden="true" tabindex="-1"></a>    :json <span class="st">&quot;https://bird.test.kartaca.com/sme-be-web/swagger-ui-json&quot;</span></span>
+<span id="cb341-29"><a href="#cb341-29" aria-hidden="true" tabindex="-1"></a>   (<span class="bu">:name</span> <span class="st">&quot;bird.test.bird-mobile&quot;</span></span>
+<span id="cb341-30"><a href="#cb341-30" aria-hidden="true" tabindex="-1"></a>    :json <span class="st">&quot;https://bird.test.kartaca.com/bird-mobile/v3/api-docs&quot;</span></span>
 <span id="cb341-31"><a href="#cb341-31" aria-hidden="true" tabindex="-1"></a>    <span class="bu">:base</span> <span class="st">&quot;https://bird.test.kartaca.com&quot;</span></span>
 <span id="cb341-32"><a href="#cb341-32" aria-hidden="true" tabindex="-1"></a>    :header-all ((<span class="st">&quot;Accept&quot;</span> . <span class="st">&quot;application/json&quot;</span>)))</span>
 <span id="cb341-33"><a href="#cb341-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb341-34"><a href="#cb341-34" aria-hidden="true" tabindex="-1"></a>   (<span class="bu">:name</span> <span class="st">&quot;bird.test.sme-be-mobile&quot;</span></span>
-<span id="cb341-35"><a href="#cb341-35" aria-hidden="true" tabindex="-1"></a>    :json <span class="st">&quot;https://bird.test.kartaca.com/sme-be-mobile/swagger-ui-json&quot;</span></span>
+<span id="cb341-34"><a href="#cb341-34" aria-hidden="true" tabindex="-1"></a>   (<span class="bu">:name</span> <span class="st">&quot;bird.test.bird-user-context&quot;</span></span>
+<span id="cb341-35"><a href="#cb341-35" aria-hidden="true" tabindex="-1"></a>    :json <span class="st">&quot;https://bird.test.kartaca.com/bird-user-context/docs/doc.json&quot;</span></span>
 <span id="cb341-36"><a href="#cb341-36" aria-hidden="true" tabindex="-1"></a>    <span class="bu">:base</span> <span class="st">&quot;https://bird.test.kartaca.com&quot;</span></span>
 <span id="cb341-37"><a href="#cb341-37" aria-hidden="true" tabindex="-1"></a>    :header-all ((<span class="st">&quot;Accept&quot;</span> . <span class="st">&quot;application/json&quot;</span>)))</span>
 <span id="cb341-38"><a href="#cb341-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb341-39"><a href="#cb341-39" aria-hidden="true" tabindex="-1"></a>   (<span class="bu">:name</span> <span class="st">&quot;bird.test.sme-be-accounting&quot;</span></span>
-<span id="cb341-40"><a href="#cb341-40" aria-hidden="true" tabindex="-1"></a>    :json <span class="st">&quot;https://bird.test.kartaca.com/sme-be-accounting/swagger-ui-json&quot;</span></span>
+<span id="cb341-39"><a href="#cb341-39" aria-hidden="true" tabindex="-1"></a>   (<span class="bu">:name</span> <span class="st">&quot;bird.test.sme-be-web&quot;</span></span>
+<span id="cb341-40"><a href="#cb341-40" aria-hidden="true" tabindex="-1"></a>    :json <span class="st">&quot;https://bird.test.kartaca.com/sme-be-web/swagger-ui-json&quot;</span></span>
 <span id="cb341-41"><a href="#cb341-41" aria-hidden="true" tabindex="-1"></a>    <span class="bu">:base</span> <span class="st">&quot;https://bird.test.kartaca.com&quot;</span></span>
 <span id="cb341-42"><a href="#cb341-42" aria-hidden="true" tabindex="-1"></a>    :header-all ((<span class="st">&quot;Accept&quot;</span> . <span class="st">&quot;application/json&quot;</span>)))</span>
 <span id="cb341-43"><a href="#cb341-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb341-44"><a href="#cb341-44" aria-hidden="true" tabindex="-1"></a>   (<span class="bu">:name</span> <span class="st">&quot;bird.test.sme-be-admin&quot;</span></span>
-<span id="cb341-45"><a href="#cb341-45" aria-hidden="true" tabindex="-1"></a>    :json <span class="st">&quot;https://bird.test.kartaca.com/sme-be-admin/swagger-ui-json&quot;</span></span>
+<span id="cb341-44"><a href="#cb341-44" aria-hidden="true" tabindex="-1"></a>   (<span class="bu">:name</span> <span class="st">&quot;bird.test.sme-be-mobile&quot;</span></span>
+<span id="cb341-45"><a href="#cb341-45" aria-hidden="true" tabindex="-1"></a>    :json <span class="st">&quot;https://bird.test.kartaca.com/sme-be-mobile/swagger-ui-json&quot;</span></span>
 <span id="cb341-46"><a href="#cb341-46" aria-hidden="true" tabindex="-1"></a>    <span class="bu">:base</span> <span class="st">&quot;https://bird.test.kartaca.com&quot;</span></span>
 <span id="cb341-47"><a href="#cb341-47" aria-hidden="true" tabindex="-1"></a>    :header-all ((<span class="st">&quot;Accept&quot;</span> . <span class="st">&quot;application/json&quot;</span>)))</span>
 <span id="cb341-48"><a href="#cb341-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb341-49"><a href="#cb341-49" aria-hidden="true" tabindex="-1"></a>                 ))</span></code></pre></div>
+<span id="cb341-49"><a href="#cb341-49" aria-hidden="true" tabindex="-1"></a>   (<span class="bu">:name</span> <span class="st">&quot;bird.test.sme-be-accounting&quot;</span></span>
+<span id="cb341-50"><a href="#cb341-50" aria-hidden="true" tabindex="-1"></a>    :json <span class="st">&quot;https://bird.test.kartaca.com/sme-be-accounting/swagger-ui-json&quot;</span></span>
+<span id="cb341-51"><a href="#cb341-51" aria-hidden="true" tabindex="-1"></a>    <span class="bu">:base</span> <span class="st">&quot;https://bird.test.kartaca.com&quot;</span></span>
+<span id="cb341-52"><a href="#cb341-52" aria-hidden="true" tabindex="-1"></a>    :header-all ((<span class="st">&quot;Accept&quot;</span> . <span class="st">&quot;application/json&quot;</span>)))</span>
+<span id="cb341-53"><a href="#cb341-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb341-54"><a href="#cb341-54" aria-hidden="true" tabindex="-1"></a>   (<span class="bu">:name</span> <span class="st">&quot;bird.test.sme-be-admin&quot;</span></span>
+<span id="cb341-55"><a href="#cb341-55" aria-hidden="true" tabindex="-1"></a>    :json <span class="st">&quot;https://bird.test.kartaca.com/sme-be-admin/swagger-ui-json&quot;</span></span>
+<span id="cb341-56"><a href="#cb341-56" aria-hidden="true" tabindex="-1"></a>    <span class="bu">:base</span> <span class="st">&quot;https://bird.test.kartaca.com&quot;</span></span>
+<span id="cb341-57"><a href="#cb341-57" aria-hidden="true" tabindex="-1"></a>    :header-all ((<span class="st">&quot;Accept&quot;</span> . <span class="st">&quot;application/json&quot;</span>)))</span>
+<span id="cb341-58"><a href="#cb341-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb341-59"><a href="#cb341-59" aria-hidden="true" tabindex="-1"></a>                 ))</span></code></pre></div>
 <div class="sourceCode" id="cb342" data-org-language="emacs-lisp"><pre
 class="sourceCode commonlisp"><code class="sourceCode commonlisp"><span id="cb342-1"><a href="#cb342-1" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
 <h5 id="verb">verb</h5>

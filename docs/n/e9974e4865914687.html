@@ -1,0 +1,11 @@
+<p>when reading <a
+href="https://zk.invalid/0d8cf63f-ed24-452e-9c64-860b8de4598f">sstables</a>,
+<a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+sets aside 32 mb of off-heap memory as a buffer cache (buffer pool) to
+reduce file i/o, part of a larger file cache sized by
+<code>file_cache_size_in_mb</code> (default 512 mb or one-quarter of the
+heap, whichever is smaller). set
+<code>buffer_pool_use_heap_if_exhausted</code> to true to let the java
+heap serve file buffers once the off-heap cache fills.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 323</li></ul>

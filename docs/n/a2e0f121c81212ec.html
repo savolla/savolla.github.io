@@ -1,0 +1,13 @@
+<ul>
+<li><p>close the emulator.</p></li>
+<li><p>open
+<code>~/.android/avd/&lt;your-avd-name&gt;.avd/config.ini</code>.
+emulator <code>-list-avds</code> shows the names</p></li>
+<li><p>add this line, or change the existing one:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode conf"><code class="sourceCode toml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">hw.keyboard</span><span class="op">=</span><span class="dt">yes</span></span></code></pre></div></li>
+<li><p>start it with a cold boot, so an old snapshot doesn't restore the
+previous setting:</p>
+<div class="sourceCode" id="cb2" data-org-language="sh"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">emulator</span> <span class="at">-avd</span> <span class="op">&lt;</span>your-avd-name<span class="op">&gt;</span> -no-snapshot-load</span></code></pre></div></li>
+</ul>

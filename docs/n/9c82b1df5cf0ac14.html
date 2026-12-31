@@ -1,0 +1,19 @@
+<p>when a <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+fails, first determine how long it has been down, then act:</p>
+<ol>
+<li>down for less than the hints delivery window set by
+<code>max_hint_window_in_ms</code>: <a
+href="https://zk.invalid/15cd28f2-bcdf-40dc-b4dc-a51dc11d5d2f">hinted
+handoff</a> should recover the node — restart it and watch its logs or
+<code>nodetool status</code> for progress.</li>
+<li>down longer than the hints window but less than the repair window
+(the lowest <code>gc_grace_seconds</code> of any of its contained
+tables): restart it, and if it comes up successfully run
+<code>nodetool repair</code>.</li>
+<li>down longer than the repair window: rebuild or replace the node to
+avoid <a
+href="https://zk.invalid/a5a1624f-6e78-4f1b-a996-72439157cd7a">tombstone</a>
+resurrection.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 285</li></ul>

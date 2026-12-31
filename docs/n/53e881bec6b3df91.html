@@ -1,0 +1,8 @@
+<p>besides loading data in, <code>COPY</code> unloads a table to a csv
+file; <code>TO</code> names the file to write and
+<code>HEADER=TRUE</code> prints the column names into it:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">COPY</span> reservations_by_confirmation TO <span class="st">&#39;reservations.csv&#39;</span> WITH HEADER=TRUE<span class="kw">;</span></span></code></pre></div>
+<p>other options configure how quotes, escapes, and times are
+represented.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 377</li></ul>

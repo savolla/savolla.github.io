@@ -1,0 +1,10 @@
+<p>under <a
+href="https://zk.invalid/2cb05fe9-262e-4fa9-8319-2535baebf8dd">logback</a>'s
+<code>sizeandtimebasedrollingpolicy</code>, each log gets archived once
+it grows past 50 mb or when midnight arrives, whichever comes first, and
+all system logs together stay under a 5 gb cap. archives are zipped,
+carry a date and an index in the name (like
+<code>system.log.2020-05-30.0.zip</code>), and seven days of them are
+kept by default (<code>maxhistory</code> 7, <code>totalsizecap</code>
+5gb).</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 267</li></ul>

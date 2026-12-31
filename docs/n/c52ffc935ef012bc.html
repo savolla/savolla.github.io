@@ -1,0 +1,34 @@
+<p>restore a <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+from backups:</p>
+<ol>
+<li>collect the most recent <a
+href="https://zk.invalid/bf6c7f08-a241-4c2a-9207-7772e5cf992d">snapshot</a>
+plus any incremental backups taken since it — restore treats snapshot
+and backup datafiles the same.</li>
+<li>make sure the schema is in place first: <a
+href="https://zk.invalid/ce3d0e10-5c1e-4a58-99d3-9515b69242ea">snapshots
+and backups exclude the schema</a>.</li>
+<li>truncate the tables: <a
+href="https://zk.invalid/bb58d921-9ad1-4144-9d1e-14cc43301b3d">truncate
+tables before restoring</a>.</li>
+<li>if the topology, token ranges and <a
+href="https://zk.invalid/33ebb7a9-ca15-482c-905c-33eb30f2fac5">replication
+factor</a> are unchanged from when the snapshots were taken, copy the <a
+href="https://zk.invalid/0d8cf63f-ed24-452e-9c64-860b8de4598f">sstable</a>
+datafiles into the data directory of each node and load them:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nodetool</span> import</span></code></pre></div>
+<p>in releases prior to <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+4.0 the load command was <code>nodetool refresh</code>.</p>
+<ol>
+<li>if topology, token ranges or replication changed, load the data with
+<a
+href="https://zk.invalid/4aafdd67-eef3-4868-9423-85ab5b951538">sstableloader</a>
+instead, so the cluster's <a
+href="https://zk.invalid/fa1654ab-abe2-49b0-a15b-74d68f023539">partitioner</a>
+and replication strategy do their work.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 295</li></ul>

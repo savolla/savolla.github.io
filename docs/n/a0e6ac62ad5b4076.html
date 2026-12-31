@@ -1,0 +1,15 @@
+<p>to make clients prove who they are, replace the permissive default
+authenticator:</p>
+<ol>
+<li>stop the cluster so the security settings can change.</li>
+<li>in <code>cassandra.yaml</code>, set the authenticator line:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">authenticator</span><span class="kw">:</span><span class="at"> PasswordAuthenticator</span></span></code></pre></div>
+<ol>
+<li>repeat on every <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>,
+then restart; from 2.2 on, this authenticator needs the
+<code>CassandraRoleManager</code> for authorization.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 339</li></ul>

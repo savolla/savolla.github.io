@@ -1,0 +1,12 @@
+<p>a <a
+href="https://zk.invalid/8ea5b0da-682e-40f6-a191-09926a0fe330">uda</a>
+aggregates across multiple rows using two <a
+href="https://zk.invalid/9803ccaf-bfad-44df-9f9e-002bfdf13ed5">udfs</a>:
+a state function, executed against every row, and an optional final
+function that operates on the results of the state function. the state
+function takes the accumulated value as its first parameter, and for a
+udf to serve as a state function its first parameter type and return
+type must match; the aggregate's <code>STYPE</code> accumulates results
+and must be the same as that type, while <code>INITCOND</code> sets the
+accumulated value's starting point.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 372</li></ul>

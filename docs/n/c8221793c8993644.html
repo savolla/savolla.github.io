@@ -1,0 +1,15 @@
+<p>after the authorizer is on, a new user is denied even reads, so a
+superuser grants the needed rights:</p>
+<ol>
+<li>switch to a superuser.</li>
+<li>grant read and write on the <a
+href="https://zk.invalid/2ee14ba9-e208-4c81-9165-833064ee4746">keyspace</a>:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">GRANT</span> SELECT ON KEYSPACE <span class="op">&lt;</span>keyspace<span class="op">&gt;</span> TO <span class="op">&lt;</span>user<span class="op">&gt;</span><span class="kw">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">GRANT</span> MODIFY ON KEYSPACE <span class="op">&lt;</span>keyspace<span class="op">&gt;</span> TO <span class="op">&lt;</span>user<span class="op">&gt;</span><span class="kw">;</span></span></code></pre></div>
+<ol>
+<li>to scope access to one table, grant <code>SELECT ON TABLE</code> or
+<code>MODIFY ON TABLE</code> instead.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 343</li></ul>

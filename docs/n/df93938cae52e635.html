@@ -1,0 +1,9 @@
+<p>because <a
+href="https://zk.invalid/b2108030-33aa-4e76-aeb9-96fa9d846c74">twcs</a>
+is designed for time-series data, give every inserted row a <a
+href="https://zk.invalid/d197455d-a41d-4c04-9fa4-74dd2519bf4b">ttl</a>,
+never update rows in place, and let expiry retire data instead of
+issuing explicit deletes; also tune <code>compaction_window_unit</code>
+and <code>compaction_window_size</code> so roughly 20-30 windows are
+open at once.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 326</li></ul>

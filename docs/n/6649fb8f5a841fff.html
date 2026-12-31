@@ -1,0 +1,15 @@
+<p>after building its trees, the <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+exchanges them with neighboring nodes in a
+<code>TreeRequest~/~TreeResponse</code> conversation. if the trees don't
+match, they are reconciled to settle on the latest values, and peers
+then copy data just for the ranges whose hashes disagree; whatever
+arrives as repair data lands in fresh <a
+href="https://zk.invalid/0d8cf63f-ed24-452e-9c64-860b8de4598f">sstables</a>.
+node by node, <a
+href="https://zk.invalid/2ee14ba9-e208-4c81-9165-833064ee4746">keyspace</a>
+by keyspace, table by table, this repeats until every token range in the
+cluster has been repaired.</p>
+<img class="diagram" alt="plantuml diagram" src="img/6474e931fa210068.svg">
+
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 277</li></ul>

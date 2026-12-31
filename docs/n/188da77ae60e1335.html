@@ -1,0 +1,23 @@
+<p>extending a cluster with a whole new datacenter:</p>
+<ol>
+<li>configure the new <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">nodes</a>
+like any node addition — an appropriate <code>endpoint_snitch</code> and
+a per-datacenter <code>seeds</code> <a
+href="https://zk.invalid/c19eb88a-3f34-461f-85fc-1cc40b29e715">list</a>
+— and bring them online.</li>
+<li>once they are up, add the datacenter to every <a
+href="https://zk.invalid/2ee14ba9-e208-4c81-9165-833064ee4746">keyspace</a>
+you want replicated there: <a
+href="https://zk.invalid/97cfed2c-cd84-49db-bfe9-341225603fba">alter
+keyspace</a> switches a keyspace to <a
+href="https://zk.invalid/c4419b49-3576-456a-838d-f698aa13606e">networktopologystrategy</a>
+with a <a
+href="https://zk.invalid/33ebb7a9-ca15-482c-905c-33eb30f2fac5">replication
+factor</a> per datacenter.</li>
+<li>populate the new datacenter by streaming from an existing one: <a
+href="https://zk.invalid/19267886-4fec-44d5-9fae-80545a4ca5e7">rebuild
+it with nodetool rebuild</a>; the datacenter is ready to use once
+rebuilding completes.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 283</li></ul>

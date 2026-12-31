@@ -1,0 +1,31 @@
+<p>try a different compaction strategy without changing the whole
+cluster:</p>
+<ol>
+<li>add these options to the test <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>'s
+<code>jvm.options</code> file:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">JVM_OPTS</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$JVM_OPTS</span><span class="st"> -Dcassandra.write_survey=true&quot;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">JVM_OPTS</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$JVM_OPTS</span><span class="st"> -Djoin_ring=false&quot;</span></span></code></pre></div>
+<ol>
+<li>once the node is up, open the <code>ColumnFamilyStoreMBean</code>
+for the table under <code>org.apache.cassandra.db &gt; Tables</code> and
+set its <code>CompactionParameters</code> attribute to the strategy
+options you want to test, as a <a
+href="https://zk.invalid/11f2996e-171a-48d9-bcb9-c3af98e4891b">map</a>
+of parameter names and values like a create or alter table compaction
+clause.</li>
+<li>add the node to the ring with <code>nodetool join</code> so it
+starts receiving writes; writes to the test node add minimal load and do
+not count toward <a
+href="https://zk.invalid/ca9d006e-c70a-4f04-8b1c-29e85c30d0f4">consistency
+levels</a>.</li>
+<li>monitor write performance with <code>nodetool tablestats</code> and
+<a
+href="https://zk.invalid/3e4d49ce-2d87-49cc-b087-4bb2b126a23c">inspect
+table latency with nodetool tablehistograms</a>.</li>
+<li>to test the impact on reads, stop the node, bring it up as a
+standalone machine, and test read performance on it.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 326</li></ul>

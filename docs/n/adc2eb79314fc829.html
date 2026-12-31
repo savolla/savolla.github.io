@@ -1,0 +1,8 @@
+<p><code>hinted_handoff_throttle_in_kb</code> (default 1,024 = 1 mb/s,
+adjustable at runtime with
+<code>nodetool sethintedhandoffthrottlekb</code>) caps hint delivery
+bandwidth. in a three-node cluster, each of two <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">nodes</a>
+sending hints to a third throttles to half that, 512 kb/s; keep these
+values identical across the cluster.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 324</li></ul>

@@ -1,0 +1,6 @@
+<p>because secondary indexes can't be repaired, rebuild them from
+scratch with <code>nodetool rebuild_index</code> after repairing the
+table on which an index is based — the columns the index is based on
+could have been among the repaired values. like repair, rebuilding
+indexes is cpu- and i/o-intensive.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 281</li></ul>

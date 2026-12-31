@@ -1,0 +1,8 @@
+<p>the repair runs on a <a
+href="https://zk.invalid/0a233ba5-5228-4bcc-9c82-d6d70d0bd956">coordinator
+node</a> whose
+<code>org.apache.cassandra.service.ActiveRepairService</code> first
+performs a validation compaction — a major compaction in read-only mode
+— which walks the local data store; this phase tends to be heavy on disk
+i/o and memory.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 277</li></ul>

@@ -1,0 +1,8 @@
+<p><code>sstablescrub</code> does what <code>nodetool scrub</code> does,
+but with the <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+offline — a position that lets it strip corrupted data from <a
+href="https://zk.invalid/0d8cf63f-ed24-452e-9c64-860b8de4598f">sstable</a>
+files more aggressively. when it drops corrupt rows, follow up with a
+repair.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 296</li></ul>

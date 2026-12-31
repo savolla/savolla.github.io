@@ -1,0 +1,5 @@
+<p>writes sstables that all share one fixed size — 160 mb unless changed
+— and stacks them into levels where each level holds ten times as many
+sstables as the one before it. it guarantees a row appears in at most
+one sstable per level and spends extra i/o to keep the average number of
+sstables for a given row at 1.11.</p>

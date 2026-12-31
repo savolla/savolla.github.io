@@ -1,0 +1,15 @@
+<p>a zero-downtime migration keeps both databases current until the
+cutover:</p>
+<img class="diagram" alt="plantuml diagram" src="img/fad73bf405773dd5.svg">
+
+<ol>
+<li>deploy an application version that writes every change to both the
+old database and the new one, so new data is captured in both while the
+migration runs.</li>
+<li>move the pre-existing data over with a bulk loading tool.</li>
+<li>if the migration fails, roll back: the legacy database still has all
+the data.</li>
+<li>when everything has moved, stop writing to the legacy database and
+maybe retire the old application.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 376</li></ul>

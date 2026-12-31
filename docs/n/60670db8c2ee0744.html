@@ -1,0 +1,13 @@
+<p>since <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+4.0 certificate files can be swapped without downtime: <a
+href="https://zk.invalid/9f45b334-fd88-4257-af1f-4b1ad07758cf">keystore</a>
+and <a
+href="https://zk.invalid/73b316eb-bc05-4efc-a262-64eda5c1c8e2">truststore</a>
+settings are picked up automatically every ten minutes, and
+<code>nodetool reloadssl</code> applies them immediately. rotation
+matters because since 2018 <a
+href="https://zk.invalid/ddf86411-9105-4f45-ae1b-042b8de5db70">ssl</a>
+certificates have been recommended to live at most two years, with many
+environments enforcing even shorter periods.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 350</li></ul>

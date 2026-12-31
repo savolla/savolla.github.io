@@ -1,0 +1,14 @@
+<p>with <a
+href="https://zk.invalid/c16f66c3-631c-4864-9fff-2404adf8a704">vnodes</a>
+(the default configuration since 2.0), <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+handles assigning token ranges to <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">nodes</a>,
+including when nodes are added or removed; single-token clusters need it
+by hand. recalculate the token ranges for each node, then assign the new
+start token:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nodetool</span> move <span class="op">&lt;</span>new_start_token<span class="op">&gt;</span></span></code></pre></div>
+<p>after adjusting each node's token, finish by running
+<code>nodetool cleanup</code> on each node.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 281</li></ul>

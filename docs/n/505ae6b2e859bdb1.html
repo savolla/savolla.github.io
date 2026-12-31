@@ -1,0 +1,6 @@
+<p>when a <a
+href="https://zk.invalid/9803ccaf-bfad-44df-9f9e-002bfdf13ed5">udf</a>
+fails, execution of the query is aborted, so udfs should guard against
+undefined values with a null check such as
+<code>RETURNS NULL ON NULL INPUT</code>.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 371</li></ul>

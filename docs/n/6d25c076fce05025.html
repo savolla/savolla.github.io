@@ -1,0 +1,17 @@
+<ol>
+<li><p>enable <a
+href="https://zk.invalid/9803ccaf-bfad-44df-9f9e-002bfdf13ed5">udfs</a>
+in <code>cassandra.yaml</code> on every <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">enable_user_defined_functions</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div></li>
+<li><p>create the function with <code>CREATE FUNCTION</code>; the
+definition propagates to every node in the cluster, and the function is
+applied to each row of a query result:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">CREATE</span> FUNCTION count_if_true<span class="er">(</span><span class="ex">input</span> boolean<span class="kw">)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">RETURNS</span> NULL ON NULL INPUT</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">RETURNS</span> int</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="ex">LANGUAGE</span> java AS <span class="st">&#39;if (input) return 1; else return 0;&#39;</span><span class="kw">;</span></span></code></pre></div></li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 371</li></ul>

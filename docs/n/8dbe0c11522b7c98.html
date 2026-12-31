@@ -1,0 +1,18 @@
+<ol>
+<li><p>create a state function whose first parameter and return type
+match the accumulated state type:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">CREATE</span> FUNCTION state_count_if_true<span class="er">(</span><span class="ex">total</span> int, input boolean<span class="kw">)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">RETURNS</span> NULL ON NULL INPUT</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">RETURNS</span> int</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="ex">LANGUAGE</span> java AS <span class="st">&#39;if (input) return total+1; else return total;&#39;</span><span class="kw">;</span></span></code></pre></div></li>
+<li><p>create the aggregate, naming the state function with
+<code>SFUNC</code>, the accumulation type with <code>STYPE</code>, and
+the initial value with <code>INITCOND</code>:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">CREATE</span> AGGREGATE total_available <span class="er">(</span><span class="ex">boolean</span><span class="kw">)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">SFUNC</span> state_count_if_true</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">STYPE</span> int</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="ex">INITCOND</span> 0<span class="kw">;</span></span></code></pre></div></li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 373</li></ul>

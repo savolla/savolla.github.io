@@ -1,0 +1,7 @@
+<p>set <code>-xms</code> and <code>-xmx</code> to the same value so the
+entire heap can be locked in memory and not swapped out by the os, and
+avoid a heap larger than 12 gb when using the cms <a
+href="https://zk.invalid/0e15cd28-3c75-436a-9974-7e26f96d0076">garbage
+collector</a>, since larger heaps tend to lead to longer
+garbage-collection pauses.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 332</li></ul>

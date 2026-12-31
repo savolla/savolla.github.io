@@ -1,0 +1,12 @@
+<p>after a <a
+href="https://zk.invalid/2ee14ba9-e208-4c81-9165-833064ee4746">keyspace</a>'s
+replication is extended to a new datacenter, populate it by streaming
+data from an existing one. run on each <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+of the new datacenter:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nodetool</span> rebuild <span class="at">--</span> <span class="op">&lt;</span>dc_name<span class="op">&gt;</span></span></code></pre></div>
+<p>multiple nodes can be rebuilt in parallel if desired, remembering the
+impact on the cluster; a rebuild in progress can be stopped with
+<code>nodetool abortrebuild</code>.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 284</li></ul>

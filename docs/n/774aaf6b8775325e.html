@@ -1,0 +1,14 @@
+<ol>
+<li>enable <a
+href="https://zk.invalid/db0a454a-ec25-464c-b8dc-c2486f56359b">cdc</a>
+for the cluster in <code>cassandra.yaml</code>: set
+<code>cdc_enabled</code> to true and give the desired location for
+archived <a
+href="https://zk.invalid/04a9dc8b-a73a-48e7-9450-6aa203c2ddef">commit
+log</a> segments via <code>cdc_raw_directory</code>.</li>
+<li>specify the individual tables to capture with an alter table
+command:</li>
+</ol>
+<pre class="cql"><code>ALTER TABLE reservation.reservations_by_confirmation WITH cdc=true;
+</code></pre>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 381</li></ul>

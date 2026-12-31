@@ -1,0 +1,18 @@
+<p>remove-and-re-add streams far more data than necessary; instead,
+bring up a fresh <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+that inherits the dead node's token ranges:</p>
+<ol>
+<li>follow the procedure for adding a node, but first edit the new
+node's <code>jvm.options</code> file, filling &lt;address&gt; with the
+address of the node being swapped out:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">JVM_OPTS</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$JVM_OPTS</span><span class="st"> -Dcassandra.replace_address_first_boot=&lt;address&gt;&quot;</span></span></code></pre></div>
+<ol>
+<li>monitor the bootstrapping progress with
+<code>nodetool netstats</code> on the replacement node.</li>
+<li>remove the option after bootstrapping finishes; later restarts of
+the node do not need it.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 286</li></ul>

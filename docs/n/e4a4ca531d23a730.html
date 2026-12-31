@@ -1,0 +1,24 @@
+<p>to debug a <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+that is up but misbehaving, without stopping the process:</p>
+<ol>
+<li>disable gossip and the <a
+href="https://zk.invalid/93a518ac-2981-4f19-bbf1-62f2344ab651">cql</a>
+protocol so the node appears down to the cluster:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nodetool</span> disablegossip</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nodetool</span> disablebinary</span></code></pre></div>
+<ol>
+<li>keep diagnosing and fixing it over <a
+href="https://zk.invalid/e3eaf6cf-b422-4a4a-b1fd-bc46ebdaa148">jmx</a>,
+which stays accessible while it appears down.</li>
+<li>optionally control its <a
+href="https://zk.invalid/15cd28f2-bcdf-40dc-b4dc-a51dc11d5d2f">hinted
+handoff</a> participation with
+<code>nodetool enablehandoff~/~nodetool disablehandoff</code> and
+<code>nodetool enablehintsfordc~/~nodetool disablehintsfordc</code>.</li>
+<li>re-enable it with <code>nodetool enablegossip</code> and
+<code>nodetool enablebinary</code>.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 285</li></ul>

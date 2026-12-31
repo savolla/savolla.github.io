@@ -1,0 +1,12 @@
+<p>of all the knobs, the data model matters most for <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+cluster performance. a table design whose <a
+href="https://zk.invalid/4c0dfdd4-1296-4b12-9793-d4d30cc65799">partitions</a>
+keep accumulating rows can slow the whole cluster down, showing up as
+failed repairs or streaming failures when new <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">nodes</a>
+join; on the other hand, overly restrictive <a
+href="https://zk.invalid/a56bccb6-4a5b-4988-99a7-dbdf917f4446">partition
+keys</a> make rows so narrow that a simple query must read many
+partitions.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 313</li></ul>

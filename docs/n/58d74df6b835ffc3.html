@@ -1,0 +1,12 @@
+<ol>
+<li>create a table whose key design mirrors the relational key the
+application uses to fetch the entity.</li>
+<li>for each attribute the application also searches on, create a
+denormalized table with that attribute as the <a
+href="https://zk.invalid/a56bccb6-4a5b-4988-99a7-dbdf917f4446">partition
+key</a> and the entity's id as a <a
+href="https://zk.invalid/4f5ec7f6-c5f2-4ef4-88c0-7e10884e474e">clustering
+column</a>, so rows stay unique when two entities share the attribute
+value.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 364</li></ul>

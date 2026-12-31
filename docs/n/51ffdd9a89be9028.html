@@ -1,0 +1,12 @@
+<p>a superuser creates an account with a username and an optional but
+recommended password, then checks that it shows up:</p>
+<ol>
+<li>create the user:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">CREATE</span> USER <span class="op">&lt;</span>username<span class="op">&gt;</span> WITH PASSWORD <span class="st">&#39;&lt;password&gt;&#39;</span><span class="kw">;</span></span></code></pre></div>
+<ol>
+<li>confirm with <code>LIST USERS</code>; add <code>IF NOT EXISTS</code>
+to avoid an error when running it more than once.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 341</li></ul>

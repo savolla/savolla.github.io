@@ -1,0 +1,15 @@
+<p>a sequential repair (<code>-seq</code>) works through one <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+at a time: <a
+href="https://zk.invalid/bf6c7f08-a241-4c2a-9207-7772e5cf992d">snapshots</a>
+are captured on the coordinator and on every replica, the <a
+href="https://zk.invalid/01771873-0326-4615-8cff-8969c7587d86">merkle
+trees</a> are built from those snapshots, and the coordinator then
+repairs replica by replica; replicas sitting out the current repair
+answer faster, so the dynamic <a
+href="https://zk.invalid/cfa1af8a-f25c-43af-a131-22b3888407b7">snitch</a>
+steers requests their way. a parallel repair (<code>-par</code>) puts
+every replica to work at once and needs no snapshots — heavier on the
+cluster but finished sooner. sequential was the default through 2.1;
+parallel became the default in 2.2.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 278</li></ul>

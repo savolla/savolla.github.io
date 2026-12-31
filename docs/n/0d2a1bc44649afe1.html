@@ -1,0 +1,25 @@
+<p>a <a
+href="https://zk.invalid/769bda40-978e-4ff3-a84e-32131e89170f">spark</a>
+<a
+href="https://zk.invalid/aa9c6da4-b8fd-4ebd-a8ba-12b95b554bca">deployment</a>
+pairs a cluster manager with workers; job submissions arrive through
+sparkcontext objects and the manager spreads the work across executors
+running on the <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">nodes</a>.
+putting a spark worker beside every <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+node lets <a
+href="https://zk.invalid/112817af-05cd-4568-b9ab-9ccfdb408f1a">jobs</a>
+lean on the ring's token-based split of data: each executor pulls what
+it needs from local storage via <a
+href="https://zk.invalid/04b78520-de82-4c96-a6fe-75a1c815e860">spark-cassandra-connector</a>,
+reduces its node's <a
+href="https://zk.invalid/0e30654f-0e8d-455f-933b-0aa34d1708a1">slice</a>
+of the table (a count, say), and only crosses the network to combine
+partial answers. throughput rises, resource use falls, and the larger
+the cluster the bigger the payoff; <a
+href="https://zk.invalid/66fc94b4-24ba-45ae-aef1-ca31ead83f00">datastax</a>
+enterprise analytics is built on this layout.</p>
+<img class="diagram" alt="plantuml diagram" src="img/d68b7ee918bb5fc2.svg">
+
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 384</li></ul>

@@ -1,0 +1,21 @@
+<p>get an idea of the performance to expect from the cluster before
+production:</p>
+<ol>
+<li>from the <code>&lt;cassandra-home&gt;/tools/bin</code> directory,
+insert one million rows:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cassandra-stress</span> write n=1000000</span></code></pre></div>
+<ol>
+<li>on a local <code>ccm</code> cluster, run the same test on a <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+instead:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ccm</span> node1 stress write n=1000000</span></code></pre></div>
+<p>the tool creates a sample <a
+href="https://zk.invalid/2ee14ba9-e208-4c81-9165-833064ee4746">keyspace</a>
+and table, warms up with 50,000 writes, then writes one million rows
+using a pool of threads (200 by default), and prints a summary of op
+rate and latency percentiles.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 308</li></ul>

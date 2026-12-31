@@ -1,0 +1,11 @@
+<p>the data directory is organized into <a
+href="https://zk.invalid/2ee14ba9-e208-4c81-9165-833064ee4746">keyspace</a>
+and table subdirectories; under each table sits a <code>snapshots</code>
+directory whose entries are named for the timestamp at which each <a
+href="https://zk.invalid/bf6c7f08-a241-4c2a-9207-7772e5cf992d">snapshot</a>
+was taken. every snapshot contains a <code>manifest.json</code> listing
+the <a
+href="https://zk.invalid/0d8cf63f-ed24-452e-9c64-860b8de4598f">sstable</a>
+files it includes, used to make sure the snapshot's contents are all
+present.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 294</li></ul>

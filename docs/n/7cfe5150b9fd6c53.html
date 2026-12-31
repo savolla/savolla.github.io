@@ -1,0 +1,34 @@
+<p>for a small development cluster, make your own certificates instead
+of using a certificate authority:</p>
+<ol>
+<li>generate a public/private key pair for each <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+with <code>keytool -genkey</code>; use the host's ip address as the
+<code>CN</code>. giving fewer attributes on the command line and letting
+keytool prompt for the <a
+href="https://zk.invalid/423f0ebd-6878-47b4-9da0-4939eb72671c">rest</a>
+is more secure for passwords:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">keytool</span> <span class="at">-genkey</span> <span class="at">-keyalg</span> RSA <span class="at">-alias</span> <span class="op">&lt;</span>node_name<span class="op">&gt;</span> -keystore <span class="op">&lt;</span>node_name<span class="op">&gt;</span>.keystore <span class="at">-storepass</span> <span class="op">&lt;</span>keystore_password<span class="op">&gt;</span> -keypass <span class="op">&lt;</span>key_password<span class="op">&gt;</span> -dname <span class="st">&quot;CN=&lt;host_ip&gt;, OU=None, O=None, L=&lt;city&gt;, C=&lt;country&gt;&quot;</span></span></code></pre></div>
+<ol>
+<li>export each node's public key to its own file:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">keytool</span> <span class="at">-export</span> <span class="at">-alias</span> <span class="op">&lt;</span>node_name<span class="op">&gt;</span> -file <span class="op">&lt;</span>node_name<span class="op">&gt;</span>.cer <span class="at">-keystore</span> <span class="op">&lt;</span>node_name<span class="op">&gt;</span>.keystore</span></code></pre></div>
+<ol>
+<li>import each certificate into the <a
+href="https://zk.invalid/73b316eb-bc05-4efc-a262-64eda5c1c8e2">truststore</a>
+of every other node:</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">keytool</span> <span class="at">-import</span> <span class="at">-v</span> <span class="at">-trustcacerts</span> <span class="at">-alias</span> <span class="op">&lt;</span>node_name<span class="op">&gt;</span> -file <span class="op">&lt;</span>node_name<span class="op">&gt;</span>.cer <span class="at">-keystore</span> <span class="op">&lt;</span>peer_node<span class="op">&gt;</span>.truststore</span></code></pre></div>
+<ol>
+<li>copy the <a
+href="https://zk.invalid/9f45b334-fd88-4257-af1f-4b1ad07758cf">keystore</a>
+and truststore files to each node with scp or a similar tool. if clients
+should also present certificates, generate their keystores and
+truststores the same way and add the client public certificates to the
+server truststores.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 348</li></ul>

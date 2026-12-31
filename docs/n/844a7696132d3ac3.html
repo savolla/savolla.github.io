@@ -1,0 +1,5 @@
+<p>cassandra's default compaction strategy. it groups sstables into
+tiers organized by size and, once a tier holds a sufficient number of
+them (4 or more by default), compacts them into a larger sstable; as
+data grows, more tiers appear. it performs especially well for
+write-intensive tables.</p>

@@ -1,0 +1,12 @@
+<p>the java <a
+href="https://zk.invalid/9f45b334-fd88-4257-af1f-4b1ad07758cf">keystore</a>
+(<code>JKS</code>) format is typically sufficient for certificates in
+development clusters, but <a
+href="https://zk.invalid/518a5b9d-47b6-493b-bdef-c50f286062cc">cqlsh</a>
+and clients written in languages that don't support jks need the server
+public keys imported into a pkcs12 (<code>.pfx</code>) <a
+href="https://zk.invalid/73b316eb-bc05-4efc-a262-64eda5c1c8e2">truststore</a>
+for client use. <code>keytool -importkeystore</code> with
+<code>-deststoretype pkcs12</code> migrates a keystore to the
+industry-standard format.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 348</li></ul>

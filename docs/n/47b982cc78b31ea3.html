@@ -1,0 +1,18 @@
+<p>upgrade a cluster one <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+at a time while it remains operational:</p>
+<ol>
+<li>drain the node to flush pending writes to disk and stop it receiving
+new writes — see <a
+href="https://zk.invalid/33b6d5b9-f2f7-4ec8-8619-f22b098da50d">drain
+flushes and stops listening for shutdown</a>.</li>
+<li>stop the node.</li>
+<li>make a backup copy of configuration files such as
+<code>cassandra.yaml</code>, <code>jvm.options</code>, and
+<code>cassandra-env.sh</code> so they do not get overwritten.</li>
+<li>install the new version.</li>
+<li>update the configuration files to match your specific <a
+href="https://zk.invalid/aa9c6da4-b8fd-4ebd-a8ba-12b95b554bca">deployment</a>.</li>
+</ol>
+<p>these steps are repeated for each node in the cluster.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 290</li></ul>

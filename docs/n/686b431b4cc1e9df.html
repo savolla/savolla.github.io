@@ -1,0 +1,6 @@
+<p>a per-table setting that bounds how long a node can miss deletions
+before they come back: a node that is down when a deletion occurs and
+remains offline longer than the table's <code>gc_grace_seconds</code>
+can resurrect the deleted data when it is brought back online. for
+example, a replica that missed a deletion and stayed down past this
+window brings the deleted rows back with it.</p>

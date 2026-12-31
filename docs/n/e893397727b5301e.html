@@ -1,0 +1,7 @@
+<p>repair behavior in which merkle tree resolution does not go down to
+the individual partition, so groups of partitions get streamed together
+even when only one of them needs repair; the streaming is expensive in
+network i/o and can duplicate storage of data that did not need repair.
+for example, a node with a million partitions may have merkle tree
+leaves covering about 30 partitions each, and all 30 stream together
+when a single one requires repair.</p>

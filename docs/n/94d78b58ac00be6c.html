@@ -1,0 +1,14 @@
+<p>the compaction threshold is the number of <a
+href="https://zk.invalid/0d8cf63f-ed24-452e-9c64-860b8de4598f">sstables</a>
+queued for compaction before a minor compaction kicks off; the defaults
+are min 4 and max 32. too small and <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+fights clients for resources on many frequent, unnecessary compactions;
+too large and it runs many compactions at once, leaving fewer resources
+for clients. set it per table with create or alter table, or inspect and
+override it per <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nodetool</span> getcompactionthreshold reservation reservations_by_confirmation</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">nodetool</span> setcompactionthreshold reservation reservations_by_confirmation 8 32</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 327</li></ul>

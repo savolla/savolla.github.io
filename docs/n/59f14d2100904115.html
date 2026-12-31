@@ -1,0 +1,13 @@
+<p>in releases prior to 2.1, a repair examined all <a
+href="https://zk.invalid/0d8cf63f-ed24-452e-9c64-860b8de4598f">sstables</a>
+in a <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+— what is now called a full repair. the 2.1 release introduced
+incremental repair, which relies on anti-compaction to keep repaired
+data separate from unrepaired data; with fewer sstables to search, <a
+href="https://zk.invalid/01771873-0326-4615-8cff-8969c7587d86">merkle
+trees</a> are smaller and <a
+href="https://zk.invalid/cf025f31-98a5-49fe-a102-3d55c52adab1">overstreaming</a>
+is reduced. incremental repair became the default in 2.2, and the
+<code>-full</code> option requests a full repair.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 278</li></ul>

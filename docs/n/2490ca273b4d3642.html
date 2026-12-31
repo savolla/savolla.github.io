@@ -1,0 +1,8 @@
+<p><code>stream_throughput_outbound_megabits_per_sec</code> and
+<code>inter_dc_stream_throughput_outbound_megabits_per_sec</code> cap
+bandwidth per streaming thread, separately for peers inside the local
+data center and peers in remote ones; the cap keeps <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+from saturating the network, at the price of transfers taking
+longer.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 330</li></ul>

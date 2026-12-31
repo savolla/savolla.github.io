@@ -1,0 +1,16 @@
+<p>to reduce cluster capacity by eliminating an entire datacenter:</p>
+<ol>
+<li>make sure no clients are connecting to the cluster — query the
+<code>system_views.clients</code> virtual table on each <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>.</li>
+<li>run a full repair so all data from the departing datacenter is
+preserved.</li>
+<li>alter every <a
+href="https://zk.invalid/2ee14ba9-e208-4c81-9165-833064ee4746">keyspace</a>
+that references the datacenter, changing its <a
+href="https://zk.invalid/33ebb7a9-ca15-482c-905c-33eb30f2fac5">replication
+factor</a> for that datacenter to zero.</li>
+<li>stop each of the nodes.</li>
+<li>check your work with <code>nodetool status</code>.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 290</li></ul>

@@ -1,0 +1,24 @@
+<ol>
+<li><a
+href="https://zk.invalid/2e7a59fb-e65e-4f5a-90a1-1623cfe380c5">read the
+source table into a dataframe</a>.</li>
+<li>transform the <a
+href="https://zk.invalid/583ae58f-8827-4546-ab33-0a7eb8c57b3c">dataframe</a>
+in place; for example, group by end date and count departures:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode scala"><code class="sourceCode scala"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">val</span> departureReport <span class="op">=</span> reservationDf<span class="op">.</span><span class="fu">groupBy</span><span class="op">(</span><span class="st">&quot;end_date&quot;</span><span class="op">)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">agg</span><span class="op">(</span><span class="ex">Map</span><span class="op">(</span><span class="st">&quot;*&quot;</span> <span class="op">-&gt;</span> <span class="st">&quot;count&quot;</span><span class="op">))</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">withColumnRenamed</span><span class="op">(</span><span class="st">&quot;COUNT(1)&quot;</span><span class="op">,</span> <span class="st">&quot;total_departures&quot;</span><span class="op">)</span></span></code></pre></div>
+<ol>
+<li>create the target table and write the results into it:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode scala"><code class="sourceCode scala"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>departureReport<span class="op">.</span><span class="fu">createCassandraTable</span><span class="op">(</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;reservation&quot;</span><span class="op">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;departures_by_date&quot;</span><span class="op">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  partitionKeyColumns <span class="op">=</span> <span class="bu">Some</span><span class="op">(</span><span class="bu">Seq</span><span class="op">(</span><span class="st">&quot;end_date&quot;</span><span class="op">)))</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>departureReport<span class="op">.</span>write<span class="op">.</span><span class="fu">cassandraFormat</span><span class="op">(</span><span class="st">&quot;departures_by_date&quot;</span><span class="op">,</span> <span class="st">&quot;reservation&quot;</span><span class="op">)</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">save</span><span class="op">()</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 388</li></ul>

@@ -1,0 +1,35 @@
+<p>to capture the exact <a
+href="https://zk.invalid/93a518ac-2981-4f19-bbf1-62f2344ab651">cql</a>
+queries a <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+handles:</p>
+<ol>
+<li>create a directory to hold the logs and point
+<code>full_query_logging_options</code> at it in
+<code>cassandra.yaml</code>:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">full_query_logging_options</span><span class="kw">:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">log_dir</span><span class="kw">:</span><span class="at"> /var/tmp/fql_logs</span></span></code></pre></div>
+<p>other options control how often the log rolls to a new file (hourly
+by default), a command used to archive the log files, and a limit for
+full query logs.</p>
+<ol>
+<li>enable capture on the node — the <a
+href="https://zk.invalid/be41bf63-fe88-4eb9-9169-259be88e318a">yaml</a>
+setting alone does not turn the log on:</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nodetool</span> enablefullquerylog</span></code></pre></div>
+<ol>
+<li>dump the captured queries with the <a
+href="https://zk.invalid/c4499554-3924-4081-926d-e4a2510a95ac">fqltool</a>:</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">tools/bin/fqltool</span> dump /var/tmp/fql_logs</span></code></pre></div>
+<ol>
+<li>when done collecting full query logs, disable capture:</li>
+</ol>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nodetool</span> disablefullquerylog</span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 270</li></ul>

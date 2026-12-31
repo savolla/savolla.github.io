@@ -1,0 +1,17 @@
+<p>use metrics and logging to narrow a performance problem down to a
+specific table and query, then trace to see the communications between
+clients and <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">nodes</a>
+and the time spent in each step:</p>
+<ol>
+<li>enable tracing in <code>cqlsh</code>:</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">TRACING</span> ON</span></code></pre></div>
+<ol>
+<li>run the query; <code>cqlsh</code> prints a tracing session id
+followed by a table of activities with timestamps, source, and
+<code>source_elapsed</code>, such as preparing statements, read repair,
+and key cache searches.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 314</li></ul>

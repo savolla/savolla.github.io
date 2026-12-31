@@ -1,0 +1,13 @@
+<p>for production clusters, and larger development clusters,
+certificates should come from a certificate authority — for example a
+self-signed root ca created with openssl — rather than being made per <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+with keytool. use the node's or client's fqdn as the <code>CN</code> and
+its ip address as a subject alternative name (san), and ensure each node
+has a <a
+href="https://zk.invalid/73b316eb-bc05-4efc-a262-64eda5c1c8e2">truststore</a>
+providing the chain of trust for the ca. with a public ca the root
+certificate is likely already in the jdk's default truststore; with a
+self-signed ca, a common practice is to install the ca on the nodes with
+the operating system's package manager.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 350</li></ul>

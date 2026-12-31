@@ -1,0 +1,9 @@
+<p><a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+ships with a built-in superuser named <code>cassandra</code> whose
+password is also <code>cassandra</code>, so replace it with a strong <a
+href="https://zk.invalid/c3cbf3b8-c485-4def-b9a2-7e3d4086e1ba">secret</a>
+and store it safely:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ALTER</span> USER cassandra WITH PASSWORD <span class="st">&#39;&lt;new_password&gt;&#39;</span><span class="kw">;</span></span></code></pre></div>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 340</li></ul>

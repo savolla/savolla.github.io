@@ -1,0 +1,11 @@
+<p>a connection begins with the client listing the <a
+href="https://zk.invalid/93a78260-72fe-466a-9927-ae852c015ca3">cipher
+suites</a> it can use; the server answers with one from that <a
+href="https://zk.invalid/c19eb88a-3f34-461f-85fc-1cc40b29e715">list</a>
+it also supports, plus a certificate carrying its public key. the client
+checks that key, and the server may demand the client's key too so both
+sides authenticate. using the server's public key the client then agrees
+on a symmetric session key, and the <a
+href="https://zk.invalid/423f0ebd-6878-47b4-9da0-4939eb72671c">rest</a>
+of the conversation is encrypted with it.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 347</li></ul>

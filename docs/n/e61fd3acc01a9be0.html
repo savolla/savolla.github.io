@@ -1,0 +1,15 @@
+<p>the coordinator timeouts in <code>cassandra.yaml</code>, generally
+acceptable but worth slight adjustment for your network environment:
+<code>read_request_timeout_in_ms</code> 5000 (reads),
+<code>range_request_timeout_in_ms</code> 10000 (range reads),
+<code>write_request_timeout_in_ms</code> 2000 (writes),
+<code>counter_write_request_timeout_in_ms</code> 5000 (<a
+href="https://zk.invalid/e5147160-a326-49b4-9525-cf4171771c35">counter</a>
+writes), <code>cas_contention_timeout_in_ms</code> 1000 (retrying a <a
+href="https://zk.invalid/aa12f58d-a6a6-46ad-9629-955ed69911e3">lightweight
+transaction</a>), <code>truncate_request_timeout_in_ms</code> 60000
+(truncates including <a
+href="https://zk.invalid/bf6c7f08-a241-4c2a-9207-7772e5cf992d">snapshot</a>),
+<code>streaming_socket_timeout_in_ms</code> 3600000 (streaming),
+<code>request_timeout_in_ms</code> 10000 (miscellaneous operations).</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 330</li></ul>

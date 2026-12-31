@@ -1,0 +1,15 @@
+<p>a common <a
+href="https://zk.invalid/486358a8-bbcf-45ea-a3e2-89d48c56f911">microservice</a>
+pattern: the <a
+href="https://zk.invalid/c810be89-4da2-4df6-a0e6-ac51e67934a8">service</a>
+receives an api request, persists the change to <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>,
+and then produces a message to a <a
+href="https://zk.invalid/6fa31a2b-bf64-432a-a283-615691843f04">kafka</a>
+topic; other services consume the topic and act on each message, such as
+an inventory service marking dates as reserved or an email service
+thanking the guest. cassandra and kafka are not connected directly but
+are used in a complementary fashion:</p>
+<img class="diagram" alt="plantuml diagram" src="img/dc153ebef90b7ab8.svg">
+
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 379</li></ul>

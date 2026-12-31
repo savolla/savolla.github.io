@@ -1,0 +1,11 @@
+<p>a plain <code>nodetool repair</code> on a <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+repairs every token range for which it is a replica, which fits a single
+node coming back online after downtime. for regular preventative
+repairs, repairing all ranges of every node means multiple repairs over
+each range; the <code>-pr</code> option repairs only the node's primary
+(<a
+href="https://zk.invalid/fa1654ab-abe2-49b0-a15b-74d68f023539">partitioner</a>)
+range, and repairing each node's primary range covers the whole
+ring.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 279</li></ul>

@@ -1,0 +1,12 @@
+<p>once a disk failure has been detected:</p>
+<ol>
+<li>try restarting the <a
+href="https://zk.invalid/2cdfd6a5-9852-4972-8e90-f666d32eb672">cassandra</a>
+process, or rebooting the server.</li>
+<li>if the failure persists, replace the disk.</li>
+<li>empty the <code>data/system</code> directory on the remaining disks
+so a restarted <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">node</a>
+comes back in a consistent state.</li>
+</ol>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 286</li></ul>

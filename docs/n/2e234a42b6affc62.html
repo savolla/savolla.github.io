@@ -1,0 +1,10 @@
+<p>the z <a
+href="https://zk.invalid/0e15cd28-3c75-436a-9974-7e26f96d0076">garbage
+collector</a> (zgc), developed at oracle and introduced in jdk 11, aims
+for pause times of 10 ms or less and heaps in the multiple-terabyte
+range; it drops the young/old generation split, dividing the heap into
+regions and copying data into spare regions so collections run in
+parallel while the application executes — hence "concurrent compactor" —
+and it needs heap headroom for the copied data. it was linux-only until
+jdk 14.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 334</li></ul>

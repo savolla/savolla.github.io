@@ -1,0 +1,6 @@
+<p>a tool that loads sstable files into a cluster without registering
+itself as a node: it uses gossip to learn the cluster and cassandra's
+streaming libraries to push the data, so the partitioner and replication
+strategy place it. for example, use it to restore data after topology,
+token range or replication changes, or to move data between
+clusters.</p>

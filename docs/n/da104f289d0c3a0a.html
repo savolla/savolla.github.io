@@ -1,0 +1,10 @@
+<p>one pattern gives a relationship a table of its own, sitting
+alongside the entity tables it connects. the other folds one side of the
+relationship into the other as a set of <a
+href="https://zk.invalid/1504fc47-f51f-4e24-ab50-1aa5ad11f5cd">udt</a>
+values held in a column of the containing table. folding lets a single
+query pull a room together with all its amenities, at the cost of
+updating that room's amenity set whenever an amenity changes; a separate
+table avoids that per-room update work. both can appear in one model,
+picked per access pattern.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 366</li></ul>

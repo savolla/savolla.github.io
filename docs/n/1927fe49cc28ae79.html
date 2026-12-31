@@ -1,0 +1,4 @@
+<p>introduced in cassandra 3.8 to improve read performance for
+time-series data. it files sstables into windows according to when the
+data was written and compacts only inside the newest window, reusing
+stcs; an sstable from one bucket never merges with one from another.</p>

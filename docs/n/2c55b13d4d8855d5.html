@@ -1,0 +1,10 @@
+<p>writes at <a
+href="https://zk.invalid/ca9d006e-c70a-4f04-8b1c-29e85c30d0f4">consistency
+levels</a> less than <code>all</code> may succeed even if some <a
+href="https://zk.invalid/02854fc5-ee7f-4ce3-8777-6add6c214177">nodes</a>
+don't respond, especially under heavy load, and a node that is down or
+unreachable longer than the hint storage window misses its mutations;
+the result is that different replicas of one <a
+href="https://zk.invalid/4c0dfdd4-1296-4b12-9793-d4d30cc65799">partition</a>
+can hold different versions of the data.</p>
+<ul class="cites"><li><a href="https://zk.invalid/eeda2588-d13f-4b42-b641-32a493f7de3b">hewitt_cassandra_2022</a> p. 276</li></ul>
